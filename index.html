@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jan-Louis Bolze</title>
-<meta name="description" content="Jan-Louis Bolze builds brands, software and audiences. CEO of Glowframe. 4.2M+ views in 90 days.">
+<meta name="description" content="Jan-Louis Bolze. I build things. CEO of Glowframe, 4.2M+ views in 90 days.">
 <meta name="theme-color" content="#07080b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://janlouisbolze.com/">
@@ -17,13 +17,12 @@
 <link rel="preload" href="/assets/fonts/ibm-plex-serif-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 <style>
 /* VOICE: calm, confident, a builder showing his work
    IDEA: the site is a circuit board; Jan-Louis is the core chip, every venture is a component he powers
    PICTURE: JB chip with traces routing to six venture chips, lit in each venture's colour
    COLOUR/TYPE: near-black PCB ground, one colour per venture; Plex Serif greeting, Space Grotesk UI, Plex Mono labels
-   LAYOUT: centred greeting like the old site, board below, then numbers, ventures, contact */
+   LAYOUT: one ultra clean screen: centred greeting and board; details live in the chips, contact opens in a dialog */
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
 :root{--bg:#07080b;--bg2:#0d0f14;--bg3:#12151c;--ink:#eef1f6;--mute:#939baa;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.16);
@@ -44,7 +43,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn.primary:hover{transform:translateY(-2px);background:#fff}
 .btn.ghost{border:1px solid var(--line2)}
 .btn.ghost:hover{border-color:var(--ink)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -71,35 +69,49 @@ nav.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center
 @media (max-width:900px){nav.top .wrap{grid-template-columns:auto 1fr;gap:10px}.navl{display:none}.logo svg{height:36px}}
 @media (max-width:480px){.navcta{display:none}}
 </style>
+<style>
+nav.top{position:sticky;top:0;z-index:40;background:rgba(7,8,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
+.logo{grid-column:2;display:grid;place-items:center}
+.logo svg{height:44px;width:auto}
+.navr{grid-column:3;display:flex;justify-content:flex-end}
+.lang{display:flex;border:1px solid var(--line2);border-radius:999px;padding:3px;font-family:var(--mono);font-size:11px}
+.lang button{padding:6px 10px;border-radius:999px;color:var(--mute);min-width:40px;min-height:32px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media (max-width:600px){.logo svg{height:36px}}
+</style>
 <nav class="top" aria-label="Main">
   <div class="wrap">
-    <div class="navl"><a href="#numbers" data-i="nav_numbers">Numbers</a><a href="#ventures" data-i="nav_ventures">Ventures</a><a href="#contact" data-i="nav_contact">Contact</a></div>
     <a href="/" class="logo" aria-label="Jan-Louis Bolze, home"><svg viewBox="0 0 175.8 409" aria-hidden="true"><use href="#jb" fill="url(#chrome)"/></svg></a>
     <div class="navr">
       <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div>
-      <a href="#contact" class="btn primary navcta" data-i="cta_work">Work with me</a>
     </div>
   </div>
 </nav>
 
 <main id="main">
 <style>
-.hero{padding:56px 0 24px;text-align:center}
+.hero{padding:56px 0 40px;text-align:center;min-height:calc(100svh - 72px - 110px);display:flex;flex-direction:column;justify-content:center}
 .hey{font-family:var(--serif);font-weight:600;font-size:clamp(68px,9vw,128px);line-height:.95;letter-spacing:-.02em}
-.line{font-family:var(--mono);font-size:clamp(15px,1.5vw,18px);color:var(--mute);margin-top:18px;min-height:1.6em}
+.line{font-family:var(--mono);font-size:clamp(15px,1.5vw,18px);color:var(--mute);margin-top:18px;min-height:1.6em;white-space:nowrap}
 .line b{color:var(--ink);font-weight:500}
-.tw{color:var(--ink);border-right:2px solid var(--li);padding-right:1px;animation:caret 1s steps(1) infinite}
-@keyframes caret{50%{border-color:transparent}}
+.tw{color:var(--ink)}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--li);vertical-align:-.18em;margin-left:2px;animation:caret 1s steps(1) infinite}
+.typing .caret{animation:none}
+@keyframes caret{50%{opacity:0}}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;justify-content:center}
-.board{position:relative;height:440px;margin-top:40px}
+.board{position:relative;height:440px;margin-top:44px}
 .board canvas{position:absolute;inset:0;width:100%;height:100%}
-.chip{position:absolute;transform:translate(-50%,-50%);width:168px;padding:12px 14px;border:1px solid var(--line2);border-radius:8px;background:var(--bg2);text-align:left;transition:border-color .5s,opacity .5s,background .3s;opacity:.55}
-.chip .n{font-weight:600;font-size:15px}
-.chip .m{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.06em;margin-top:2px}
+.chip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:168px;padding:12px 14px;border:1px solid var(--line2);border-radius:8px;background:var(--bg2);text-align:left;transition:border-color .5s,opacity .5s,background .3s,box-shadow .3s;opacity:.55;cursor:pointer}
+.chip .n{font-weight:600;font-size:15px;display:block}
+.chip .m{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.06em;margin-top:2px;display:block}
 .chip .pin{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:2px;background:var(--line2);transition:background .5s,box-shadow .5s}
 .powered .chip{opacity:1;border-color:color-mix(in srgb,var(--c) 55%,transparent)}
 .powered .chip .pin{background:var(--c);box-shadow:0 0 10px var(--c)}
-.powered a.chip:hover{background:color-mix(in srgb,var(--c) 10%,var(--bg2))}
+.powered .chip:hover,.chip[aria-expanded="true"]{background:color-mix(in srgb,var(--c) 12%,var(--bg2))}
+.chip[aria-expanded="true"]{box-shadow:0 0 0 1px var(--c)}
+.chip.ping{animation:ping .7s ease-out}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--c)}100%{box-shadow:0 0 0 14px transparent}}
 .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:132px;height:132px;border:1px solid var(--line2);border-radius:14px;background:var(--bg3);display:grid;place-items:center}
 .core svg{height:78px;width:auto}
 .core::before,.core::after{content:"";position:absolute;inset:-7px;border:1px dashed var(--line2);border-radius:18px}
@@ -112,133 +124,106 @@ nav.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center
 .power .hint{animation:blink 1.4s ease-in-out infinite}
 .powered .power .hint{animation:none}
 @keyframes blink{50%{opacity:.4}}
-@media (max-width:900px){.board{height:560px}.chip{width:40%;padding:10px 12px}}
-@media (max-width:480px){.wrap{width:calc(100% - 32px)}.ctas .btn{flex:1;padding:0 14px}}
+.tap{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mute);opacity:0;transition:opacity .6s}
+.powered .tap{opacity:1}
+/* chip detail popover */
+.pop{position:absolute;z-index:20;width:300px;background:var(--bg2);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:10px;padding:18px;text-align:left;box-shadow:0 30px 60px -20px rgba(0,0,0,.9);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .2s}
+.pop.open{opacity:1;transform:none;pointer-events:auto}
+.pop .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.pop .role{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pop .role i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+.pop .x{width:44px;height:44px;margin:-12px -12px -12px 0;display:grid;place-items:center;color:var(--mute)}
+.pop .x:hover{color:var(--ink)}
+.pop h3{font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
+.pop p{color:var(--mute);font-size:14px}
+.pop .go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--c);border-bottom:1px solid var(--c);padding-bottom:2px}
+.pop .go + .go{margin-left:14px}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:12px}
+.st div{background:var(--bg3);padding:10px 12px}
+.st b{display:block;font-size:22px;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.st span{font-size:11px;color:var(--mute)}
+.pb{margin-top:12px;display:grid;gap:7px}
+.pb .r{display:grid;grid-template-columns:72px 1fr auto;gap:8px;align-items:center;font-size:12px}
+.pb .r span:last-child{font-family:var(--mono);color:var(--mute);font-size:11px}
+.pb .t{height:5px;background:var(--line);border-radius:9px;overflow:hidden}
+.pb .t i{display:block;height:100%;border-radius:9px}
+@media (max-width:900px){.board{height:560px}.chip{width:40%;padding:10px 12px}.tap{bottom:auto;top:204px}
+  .pop{position:fixed;left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto;max-height:70svh;overflow:auto}}
+@media (max-width:480px){.wrap{width:calc(100% - 32px)}.ctas .btn{flex:1;padding:0 14px}.line{white-space:normal}}
 </style>
 <header class="hero" id="top"><div class="wrap">
   <h1 class="hey">Hey,</h1>
-  <p class="line" id="line"><span data-i="im">I'm</span> <b>Jan-Louis</b>. <span data-i="ibuild">I build</span> <span class="tw" id="tw"></span>.</p>
-  <div class="ctas"><a href="#contact" class="btn primary" data-i="cta_work">Work with me</a><a href="#ventures" class="btn ghost" data-i="cta_ventures">See what I build</a></div>
+  <p class="line" id="line" aria-live="off"><span id="im">I'm</span> <b>Jan-Louis</b>. <span class="tw" id="tw"></span><span class="caret" aria-hidden="true"></span></p>
+  <div class="ctas"><button type="button" class="btn primary" id="openContact" data-i="cta_work">Work with me</button><button type="button" class="btn ghost" id="seeBuild" data-i="cta_ventures">See what I build</button></div>
   <div class="board" id="board">
     <canvas id="cD" aria-hidden="true"></canvas>
     <div class="core"><svg viewBox="0 0 175.8 409" aria-hidden="true"><use href="#jb" fill="url(#chrome)"/></svg></div>
     <div id="chips"></div>
     <button type="button" class="power" id="power" aria-pressed="false"><span class="sw"></span><span class="hint" data-i="power">Power it</span></button>
+    <span class="tap" data-i="tap">Tap a chip</span>
+    <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="popTitle"></div>
   </div>
 </div></header>
+</main>
 
 <style>
-section.blk{padding:96px 0}
-.sechead{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:36px;flex-wrap:wrap}
-h2{font-family:var(--sans);font-weight:700;font-size:clamp(30px,4vw,50px);letter-spacing:-.03em;line-height:1.05}
-h2 .s{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em}
-.sechead p{color:var(--mute);max-width:420px;font-size:15px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.stat{background:var(--bg2);padding:26px 22px 22px;min-height:190px;display:flex;flex-direction:column;position:relative}
-.stat::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:var(--c)}
-.stat .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:20px}
-.stat .tag{color:#07080b;background:var(--c);padding:2px 7px;border-radius:3px;font-weight:600}
-.stat .v{font-weight:700;font-size:clamp(28px,4vw,54px);letter-spacing:-.04em;line-height:1;color:var(--c);font-variant-numeric:tabular-nums;white-space:nowrap}
-.stat .l{margin-top:10px;font-size:15px}
-.stat .f{margin-top:auto;padding-top:16px;font-size:12px;color:var(--mute);font-family:var(--mono)}
-.charts{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:14px}
-.panel{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:22px;position:relative}
-.panel .ph{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase;margin-bottom:14px}
-.panel canvas{display:block;width:100%;height:260px}
-.bars{display:flex;flex-direction:column;gap:16px}
-.bar .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
-.bar .row span:last-child{font-family:var(--mono);color:var(--mute);font-size:13px}
-.bar .tr{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
-.bar .fill{height:100%;width:0;border-radius:99px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.tip{position:absolute;pointer-events:none;font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line2);padding:6px 9px;border-radius:4px;opacity:0;transition:opacity .15s;white-space:nowrap}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
-@media (max-width:900px){section.blk{padding:64px 0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-height:160px;padding:20px 16px}.charts{grid-template-columns:1fr}}
-</style>
-<section class="blk" id="numbers"><div class="wrap">
-  <div class="sechead reveal"><h2 data-i="num_title" data-html="1">Numbers, <span class="s">not</span> promises.</h2><p data-i="num_sub">Short-form across five platforms, built from zero.</p></div>
-  <div class="stats reveal">
-    <div class="stat" style="--c:var(--cy)"><div class="k"><span data-i="s1k">Reach</span></div><div class="v" data-count="4.2" data-fmt="M+">4.2M+</div><div class="l" data-i="s1l">views in 90 days</div><div class="f">TikTok · IG · FB · Snap · YT</div></div>
-    <div class="stat" style="--c:var(--pk)"><div class="k"><span data-i="s2k">Peak</span><span class="tag" data-i="record">Record</span></div><div class="v" data-count="2.9" data-fmt="M">2.9M</div><div class="l" data-i="s2l">views in a single month</div><div class="f" data-i="s2f">best 30 days so far</div></div>
-    <div class="stat" style="--c:var(--am)"><div class="k"><span data-i="s3k">Revenue</span></div><div class="v" data-count="13" data-fmt="$K+">$13K+</div><div class="l" data-i="s3l">earned in 30 days</div><div class="f" data-i="s3f">UGC for AI brands</div></div>
-    <div class="stat" style="--c:var(--vi)"><div class="k"><span data-i="s4k">Growth</span></div><div class="v" data-count="8814" data-fmt="+%">+8,814%</div><div class="l" data-i="s4l">revenue vs. the month before</div><div class="f" data-i="s4f">month over month</div></div>
-  </div>
-  <div class="charts reveal">
-    <div class="panel"><div class="ph"><span data-i="chart1">Cumulative views · first 90 days</span><span>4,220,480</span></div><canvas id="growth" role="img" aria-label="Cumulative views rising from 0 to 4.2 million over 13 weeks"></canvas><div class="tip" id="tip"></div></div>
-    <div class="panel"><div class="ph"><span data-i="chart2">Views by platform · 90 days</span></div><div class="bars" id="bars"></div></div>
-  </div>
-</div></section>
-
-<style>
-.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:24px;min-height:210px;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
-a.card:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent);transform:translateY(-3px)}
-.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:auto}
-.card .role{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.card .role i{width:8px;height:8px;border-radius:2px;background:var(--c)}
-.card .arrow{width:34px;height:34px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;transition:transform .3s,background .3s}
-a.card:hover .arrow{transform:rotate(-45deg);background:var(--c);border-color:var(--c)}
-.card .arrow svg{width:14px;height:14px;stroke:var(--ink);fill:none;stroke-width:2}
-a.card:hover .arrow svg{stroke:#07080b}
-.card h3{font-size:25px;letter-spacing:-.02em;margin:30px 0 8px;font-weight:700}
-.card p{color:var(--mute);font-size:15px}
-.card .meta{margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--c)}
-@media (max-width:900px){.vgrid{grid-template-columns:1fr}}
-</style>
-<section class="blk" id="ventures"><div class="wrap">
-  <div class="sechead reveal"><h2 data-i="ven_title" data-html="1">What I'm <span class="s">building</span>.</h2><p data-i="ven_sub">Brands, software and audiences. Each one built from scratch.</p></div>
-  <div class="vgrid" id="vgrid"></div>
-</div></section>
-
-<style>
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-form{display:grid;gap:14px}
-label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);display:grid;gap:8px}
-input,textarea{font-family:var(--sans);font-size:16px;color:var(--ink);background:var(--bg2);border:1px solid var(--line2);border-radius:6px;padding:14px 16px;outline:none}
-textarea{min-height:130px;resize:vertical}
+dialog.contact{margin:auto;width:min(560px,100% - 24px);max-height:calc(100svh - 24px);background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:14px;padding:28px;box-shadow:0 40px 80px -20px rgba(0,0,0,.9)}
+dialog.contact::backdrop{background:rgba(7,8,11,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog.contact[open]{animation:dlg .25s ease-out}
+@keyframes dlg{from{opacity:0;transform:translateY(10px)}}
+.dh{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:6px}
+.dh h2{font-size:clamp(26px,4vw,34px);letter-spacing:-.03em;line-height:1.1}
+.dh h2 .s{font-family:var(--serif);font-style:italic;font-weight:500}
+.dh .x{width:44px;height:44px;margin:-10px -10px 0 0;display:grid;place-items:center;color:var(--mute);flex:none}
+.dh .x:hover{color:var(--ink)}
+.dsub{color:var(--mute);font-size:15px;margin-bottom:20px}
+form{display:grid;gap:12px}
+label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+input,textarea{font-family:var(--sans);font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:6px;padding:13px 15px;outline:none;width:100%}
+textarea{min-height:120px;resize:vertical}
 input:focus,textarea:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(92,225,255,.2)}
 .hp{position:absolute;left:-9999px}
-.mail{display:inline-flex;margin-top:22px;font-family:var(--mono);font-size:14px;border-bottom:1px solid var(--li);padding-bottom:3px}
 .consent{font-size:13px;color:var(--mute)}
 .consent a{text-decoration:underline}
-@media (max-width:900px){.contact{grid-template-columns:1fr}}
+.mail{font-family:var(--mono);font-size:13px;color:var(--mute);margin-top:4px}
+.mail a{color:var(--ink);border-bottom:1px solid var(--li)}
 </style>
-<section class="blk" id="contact"><div class="wrap contact">
-  <div class="reveal"><h2 data-i="con_title" data-html="1">Let's build <span class="s">something</span>.</h2>
-    <p style="color:var(--mute);margin-top:16px;max-width:440px" data-i="con_sub">Brands, collabs, projects, ideas. Every serious message gets read.</p>
-    <a class="mail" href="mailto:jan-louis@bolze.de">jan-louis@bolze.de</a></div>
-  <form class="reveal" action="https://formsubmit.co/jan-louis@bolze.de" method="POST">
+<dialog class="contact" id="contact" aria-labelledby="conTitle">
+  <div class="dh"><h2 id="conTitle" data-i="con_title" data-html="1">Let's build <span class="s">something</span>.</h2>
+    <button type="button" class="x" id="closeContact" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
+  <p class="dsub" data-i="con_sub">Brands, collabs, projects, ideas. Every serious message gets read.</p>
+  <form action="https://formsubmit.co/jan-louis@bolze.de" method="POST">
     <input type="hidden" name="_subject" value="New message via janlouisbolze.com">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_captcha" value="false">
     <input type="hidden" name="_next" value="https://janlouisbolze.com/danke">
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label for="f-name"><span data-i="f_name">Name</span></label><input id="f-name" name="name" required autocomplete="name">
-    <label for="f-mail"><span data-i="f_mail">Email</span></label><input id="f-mail" name="email" type="email" required autocomplete="email">
-    <label for="f-msg"><span data-i="f_msg">What do you have in mind?</span></label><textarea id="f-msg" name="message" required></textarea>
+    <label for="f-name" data-i="f_name">Name</label><input id="f-name" name="name" required autocomplete="name">
+    <label for="f-mail" data-i="f_mail">Email</label><input id="f-mail" name="email" type="email" required autocomplete="email">
+    <label for="f-msg" data-i="f_msg">What do you have in mind?</label><textarea id="f-msg" name="message" required></textarea>
     <p class="consent" data-i="consent" data-html="1">Your details are only used to answer your message. <a href="/datenschutz">Privacy</a></p>
-    <button class="btn primary" type="submit" style="justify-self:start"><span data-i="f_send">Send message</span></button>
+    <button class="btn primary" type="submit" data-i="f_send">Send message</button>
+    <p class="mail"><span data-i="ormail">or email</span> <a href="mailto:jan-louis@bolze.de">jan-louis@bolze.de</a></p>
   </form>
-</div></section>
-</main>
+</dialog>
 
 <style>
-footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--mute);font-size:13px}
-footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-footer .legal{display:flex;gap:18px}
-footer .legal a:hover{color:var(--ink)}
-footer .soc{display:flex;gap:10px;margin-left:auto}
-footer .soc a{width:44px;height:44px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center}
+footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+footer .soc{display:flex;gap:10px;justify-content:center}
+footer .soc a{width:44px;height:44px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;transition:border-color .2s}
 footer .soc a:hover{border-color:var(--ink)}
 footer .soc svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.8}
+footer .legal{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+footer .legal a:hover{color:var(--ink)}
 </style>
 <footer><div class="wrap">
-  <span>© <span id="yr">2026</span> Jan-Louis Bolze</span>
-  <div class="legal"><a href="/impressum" data-i="imprint">Imprint</a><a href="/datenschutz" data-i="privacy">Privacy</a></div>
   <div class="soc">
-    <a href="https://www.instagram.com/raw_jano/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+    <a href="https://www.instagram.com/raw_jano/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></a>
     <a href="https://www.youtube.com/@janlouis_business" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+    <a href="mailto:jan-louis@bolze.de" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
   </div>
+  <div class="legal"><span>© <span id="yr">2026</span> Jan-Louis Bolze</span><a href="/impressum" data-i="imprint">Imprint</a><a href="/datenschutz" data-i="privacy">Privacy</a></div>
 </div></footer>
 
 <script src="/assets/site.js"></script>

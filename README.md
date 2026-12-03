@@ -4,7 +4,7 @@ Personal site of Jan-Louis Bolze. Plain HTML, CSS and JS, no build step.
 
 ## Files
 
-- `index.html` – the site (hero with the circuit board, numbers, ventures, contact)
+- `index.html` – the site (one clean screen: greeting, circuit board, chip details, contact dialog)
 - `assets/site.js` – texts EN/DE, ventures, numbers, circuit animation, charts
 - `assets/fonts.css`, `assets/fonts/` – self-hosted fonts (no Google requests)
 - `impressum.html`, `datenschutz.html` – legal pages (German)
@@ -15,8 +15,8 @@ Personal site of Jan-Louis Bolze. Plain HTML, CSS and JS, no build step.
 ## Change things
 
 - Texts: `T.en` / `T.de` at the top of `assets/site.js`
-- Ventures (name, colour, link, text): `VENT` in `assets/site.js`
-- Numbers: the four `.stat` blocks in `index.html` (`data-count`) and `PLAT` / `CURVE` in `assets/site.js`
+- Chips (name, colour, text, links): `VENT` in `assets/site.js`; rotating lines: `lines` in `T`
+- Numbers: UGC chip popover in `popHTML` and `PLAT` in `assets/site.js`
 - Contact form goes to `jan-louis@bolze.de` via FormSubmit. The very first message triggers an activation email from FormSubmit, confirm it once.
 
 ## Deploy (Netlify)
