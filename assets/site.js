@@ -17,7 +17,7 @@ const T={
   imprint:"Impressum",privacy:"Datenschutz",
   s1:"Views in 90 Tagen",s2:"Views in einem Monat (Rekord)",s3:"in 30 Tagen verdient",s4:"Umsatz zum Vormonat",plat:"Views nach Plattform · 90 Tage"}
 };
-/* left column: Glowframe, Growth OS, Nexus · right column: UGC, Instagram, YouTube */
+/* left column: Glowframe, Growth OS, Nexus · right column: UGC, Instagram */
 const VENT=[
  {id:"glowframe",n:"Glowframe",c:"--pk",role:{en:"CEO",de:"CEO"},m:{en:"CEO",de:"CEO"},
   d:{en:"Faceless reel systems that run on Claude. Content on autopilot.",de:"Faceless-Reel-Systeme, die auf Claude laufen. Content auf Autopilot."},
@@ -25,16 +25,14 @@ const VENT=[
  {id:"growthos",n:"Growth OS",c:"--vi",role:{en:"Software",de:"Software"},m:{en:"Client software",de:"Client-Software"},
   d:{en:"The system my 1:1 clients run their business on. Numbers, tasks and funnels in one place.",de:"Das System, mit dem meine 1:1-Clients ihr Business steuern. Zahlen, Aufgaben und Funnel an einem Ort."},
   links:[["app.janlouisbolze.com","https://app.janlouisbolze.com/"]]},
- {id:"nexus",n:"Nexus",c:"--li",role:{en:"Game",de:"Spiel"},m:{en:"Coming soon",de:"Bald live"},
-  d:{en:"My own game. Launching soon.",de:"Mein eigenes Spiel. Bald live."},links:[]},
+ {id:"nexus",n:"Nexus",c:"--li",role:{en:"Game",de:"Spiel"},m:{en:"My game",de:"Mein Spiel"},
+  d:{en:"My own game. Built because I love tech.",de:"Mein eigenes Spiel. Gebaut, weil ich Tech liebe."},
+  links:[["nexus.glowframe.dev","https://nexus.glowframe.dev/"]]},
  {id:"ugc",n:"UGC",c:"--cy",role:{en:"Creator",de:"Creator"},m:{en:"4.2M views",de:"4,2 Mio. Views"},
   d:{en:"Short-form for AI brands. Built from zero across five platforms.",de:"Short-Form für AI-Brands. Von null aufgebaut, auf fünf Plattformen."},links:[],stats:true},
  {id:"instagram",n:"Instagram",c:"--am",role:{en:"Journey",de:"Journey"},m:{en:"@raw_jano",de:"@raw_jano"},
   d:{en:"My journey, unfiltered. Body, business and everything in between.",de:"Meine Journey, ungefiltert. Körper, Business und alles dazwischen."},
-  links:[["@raw_jano","https://www.instagram.com/raw_jano/"]]},
- {id:"youtube",n:"YouTube",c:"--si",role:{en:"Media",de:"Media"},m:{en:"2 channels",de:"2 Kanäle"},
-  d:{en:"Funnel breakdowns, systems and the journey.",de:"Funnel-Breakdowns, Systeme und die Journey."},
-  links:[["@janlouis_business","https://www.youtube.com/@janlouis_business"],["@raw_jano","https://www.youtube.com/@raw_jano"]]}
+  links:[["@raw_jano","https://www.instagram.com/raw_jano/"]]}
 ];
 const PLAT=[["TikTok",3700000,"--cy"],["Instagram",262408,"--pk"],["Facebook",129249,"--vi"],["Snapchat",62261,"--am"],["YouTube",26715,"--li"]];
 const shot=location.search.includes('shot');
@@ -77,8 +75,11 @@ function fit(c){const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio|
 /* ---------- circuit board ---------- */
 let powered=false,powerT=0,routes=[],lastW=0,lastH=0;
 function chipPos(w,h){
-  if(w>=700){const xs=[.13,.87],ys=[.17,.5,.83];return VENT.map((v,i)=>({x:w*xs[i<3?0:1],y:h*ys[i%3],side:i<3?-1:1,k:i%3}))}
-  const ys=[.62,.78,.94];return VENT.map((v,i)=>({x:w*(i<3?.26:.74),y:h*ys[i%3],side:i<3?-1:1,k:i%3}));
+  /* 3 chips left, 2 right; o = vertical offset where the trace leaves the core */
+  if(w>=700){const L=[.17,.5,.83],R=[.3,.7],OL=[-30,0,30],OR=[-18,18];
+    return VENT.map((v,i)=>i<3?{x:w*.13,y:h*L[i],side:-1,k:i,o:OL[i]}:{x:w*.87,y:h*R[i-3],side:1,k:i-3,o:OR[i-3]})}
+  /* mobile: two rows of pairs, Nexus centered in the last row */
+  const ys=[.62,.78,.94];return VENT.map((v,i)=>i===2?{x:w*.5,y:h*ys[2],side:-1,k:2,mid:1}:{x:w*(i<3?.26:.74),y:h*ys[i<3?i:i-3],side:i<3?-1:1,k:i<3?i:i-3});
 }
 function renderChips(){
   $('#chips').innerHTML=VENT.map(v=>`<button type="button" class="chip" style="--c:var(${v.c})" data-id="${v.id}" aria-expanded="${openId===v.id}" aria-controls="pop"><span class="pin"></span><span class="n">${esc(v.n)}</span><span class="m">${esc(v.m[lang])}</span></button>`).join('');
@@ -92,8 +93,8 @@ function layoutD(force){
   const cy=narrow?70:h/2,cx=w/2,P=chipPos(w,h);
   $$('.chip').forEach((c,i)=>{c.style.left=P[i].x+'px';c.style.top=P[i].y+'px'});
   routes=P.map(p=>{
-    if(!narrow){const sx=cx+p.side*66,sy=cy+(p.k-1)*30,ex=p.x-p.side*84,ey=p.y,b1=[sx+p.side*30,sy],dy=Math.abs(ey-sy);return [[sx,sy],b1,[b1[0]+p.side*dy,ey],[ex,ey]]}
-    const sx=cx+p.side*(4+p.k*5),sy=cy+66,ex=p.x-p.side*w*.2;return [[sx,sy],[sx,p.y],[ex,p.y]]});
+    if(!narrow){const sx=cx+p.side*66,sy=cy+p.o,ex=p.x-p.side*84,ey=p.y,b1=[sx+p.side*30,sy],dy=Math.abs(ey-sy);return [[sx,sy],b1,[b1[0]+p.side*dy,ey],[ex,ey]]}
+    const sx=cx+p.side*(4+p.k*5),sy=cy+66;if(p.mid)return [[sx,sy],[sx,p.y-30]];const ex=p.x-p.side*w*.2;return [[sx,sy],[sx,p.y],[ex,p.y]]});
   routes.forEach(r=>{let L=0;for(let i=1;i<r.length;i++)L+=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);r.L=L});
   if(openId)placePop();
 }

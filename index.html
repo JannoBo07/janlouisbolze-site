@@ -57,21 +57,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <style>
 nav.top{position:sticky;top:0;z-index:40;background:rgba(7,8,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
-.navl{display:flex;gap:24px;font-size:14px;color:var(--mute)}
-.navl a:hover{color:var(--ink)}
-.logo{display:grid;place-items:center}
-.logo svg{height:44px;width:auto}
-.navr{display:flex;justify-content:flex-end;gap:10px;align-items:center}
-.lang{display:flex;border:1px solid var(--line2);border-radius:999px;padding:3px;font-family:var(--mono);font-size:11px}
-.lang button{padding:6px 10px;border-radius:999px;color:var(--mute);min-width:40px;min-height:32px}
-.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.navcta{height:38px;padding:0 14px;font-size:13px}
-@media (max-width:900px){nav.top .wrap{grid-template-columns:auto 1fr;gap:10px}.navl{display:none}.logo svg{height:36px}}
-@media (max-width:480px){.navcta{display:none}}
-</style>
-<style>
-nav.top{position:sticky;top:0;z-index:40;background:rgba(7,8,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
 .logo{grid-column:2;display:grid;place-items:center}
 .logo svg{height:44px;width:auto}
 .navr{grid-column:3;display:flex;justify-content:flex-end}
@@ -92,7 +77,7 @@ nav.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center
 <main id="main">
 <style>
 .hero{padding:56px 0 40px;text-align:center;min-height:calc(100svh - 72px - 110px);display:flex;flex-direction:column;justify-content:center}
-.hey{font-family:var(--serif);font-weight:600;font-size:clamp(68px,9vw,128px);line-height:.95;letter-spacing:-.02em}
+.hey{font-family:var(--serif);font-weight:600;font-size:clamp(54px,6.8vw,96px);line-height:.95;letter-spacing:-.02em}
 .line{font-family:var(--mono);font-size:clamp(15px,1.5vw,18px);color:var(--mute);margin-top:18px;min-height:1.6em;white-space:nowrap}
 .line b{color:var(--ink);font-weight:500}
 .tw{color:var(--ink)}
@@ -113,7 +98,8 @@ nav.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center
 .chip.ping{animation:ping .7s ease-out}
 @keyframes ping{0%{box-shadow:0 0 0 0 var(--c)}100%{box-shadow:0 0 0 14px transparent}}
 .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:132px;height:132px;border:1px solid var(--line2);border-radius:14px;background:var(--bg3);display:grid;place-items:center}
-.core svg{height:78px;width:auto}
+.core svg{height:78px;width:auto;animation:breathe 4.8s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes breathe{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(223,227,234,0));opacity:.9}50%{transform:scale(1.045);filter:drop-shadow(0 0 12px rgba(223,227,234,.28));opacity:1}}
 .core::before,.core::after{content:"";position:absolute;inset:-7px;border:1px dashed var(--line2);border-radius:18px}
 .core::after{inset:-14px;border-style:dotted;opacity:.5}
 .power{position:absolute;left:50%;top:calc(50% + 96px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;background:var(--bg2);white-space:nowrap}
@@ -208,13 +194,13 @@ input:focus,textarea:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(92,2
 </dialog>
 
 <style>
-footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--mute);font-size:13px}
+footer{background:var(--bg);border-top:1px solid var(--line);padding:28px 0 32px;color:var(--mute);font-size:13px}
 footer .wrap{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
 footer .soc{display:flex;gap:10px;justify-content:center}
 footer .soc a{width:44px;height:44px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;transition:border-color .2s}
 footer .soc a:hover{border-color:var(--ink)}
 footer .soc svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.8}
-footer .legal{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+footer .legal{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:11px;letter-spacing:.02em;opacity:.8}
 footer .legal a:hover{color:var(--ink)}
 </style>
 <footer><div class="wrap">
