@@ -157,16 +157,24 @@ $('#openContact').addEventListener('click',()=>{if(typeof dlg.showModal==='funct
 $('#closeContact').addEventListener('click',()=>dlg.close?dlg.close():dlg.removeAttribute('open'));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
-/* ---------- sparkles on power-on ---------- */
-let sparks=[];
-function burst(){const r=$('.core').getBoundingClientRect();for(let i=0;i<18;i++){const a=Math.random()*6.28,s=1+Math.random()*3;sparks.push({x:r.left+r.width/2,y:r.top+r.height/2,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,c:['--cy','--pk','--li','--am','--vi'][i%5],sz:4+Math.random()*7})}}
-function star(x,cx,cy,r){x.beginPath();x.moveTo(cx,cy-r);x.quadraticCurveTo(cx+r*.12,cy-r*.12,cx+r,cy);x.quadraticCurveTo(cx+r*.12,cy+r*.12,cx,cy+r);x.quadraticCurveTo(cx-r*.12,cy+r*.12,cx-r,cy);x.quadraticCurveTo(cx-r*.12,cy-r*.12,cx,cy-r);x.fill()}
-let fxDirty=false;
-function drawFX(){if(!sparks.length&&!fxDirty)return;const [x,w,h]=fit($('#fx'));x.clearRect(0,0,w,h);fxDirty=sparks.length>0;sparks=sparks.filter(s=>s.life>0);sparks.forEach(s=>{s.x+=s.vx;s.y+=s.vy;s.vx*=.97;s.vy*=.97;s.life-=.012;x.globalAlpha=Math.max(0,s.life);x.fillStyle=cssv(s.c);star(x,s.x,s.y,s.sz*s.life)});x.globalAlpha=1}
+/* ---------- sparkles on power-on (DOM, no extra canvas: a fullscreen canvas broke rendering on macOS Chromium) ---------- */
+function burst(){
+  const b=$('#board'),core=$('.core'),cols=['--cy','--pk','--li','--am','--vi'];
+  const cx=core.offsetLeft,cy=core.offsetTop;
+  for(let i=0;i<18;i++){
+    const s=document.createElement('span');s.className='spark';s.setAttribute('aria-hidden','true');
+    s.style.left=cx+'px';s.style.top=cy+'px';
+    s.innerHTML=`<svg viewBox="0 0 20 20"><path fill="var(${cols[i%5]})" d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0Z"/></svg>`;
+    b.appendChild(s);
+    const a=Math.random()*6.283,d=60+Math.random()*140,sc=.5+Math.random()*.9;
+    const an=s.animate([{transform:'translate(0,0) scale(0) rotate(0deg)',opacity:1},{transform:`translate(${Math.cos(a)*d*.6}px,${Math.sin(a)*d*.6}px) scale(${sc}) rotate(90deg)`,opacity:1,offset:.4},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(0) rotate(180deg)`,opacity:0}],{duration:1300+Math.random()*500,easing:'cubic-bezier(.2,.8,.2,1)'});
+    an.onfinish=()=>s.remove();
+  }
+}
 
 let boardVisible=true;
 new IntersectionObserver(es=>es.forEach(e=>{boardVisible=e.isIntersecting;if(e.isIntersecting&&!powered)setTimeout(powerOn,3500)}),{threshold:.2}).observe($('#board'));
-function loop(t){if(boardVisible)drawBoard(t);drawFX();requestAnimationFrame(loop)}
+function loop(t){if(boardVisible)drawBoard(t);requestAnimationFrame(loop)}
 addEventListener('resize',()=>{layoutD(true)});
 
 $$('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('lang',lang)}catch(e){}applyText()});
