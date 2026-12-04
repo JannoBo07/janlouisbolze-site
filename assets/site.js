@@ -7,7 +7,7 @@ const T={
   f_name:"Name",f_mail:"Email",f_msg:"What do you have in mind?",f_send:"Send message",ormail:"or email",
   consent:'Your details are only used to answer your message. <a href="/datenschutz">Privacy</a>',
   imprint:"Imprint",privacy:"Privacy",
-  s1:"views in 90 days",s2:"views in one month (record)",s3:"earned in 30 days",s4:"revenue vs. month before",plat:"Views by platform · 90 days"},
+  s1:"views in 90 days",s2:"views in one month (record)",s3:"earned in 30 days",s4:"revenue vs. month before",earn:"Earnings · 30 days",d1:"Day 1",d30:"Day 30",pay:"Payouts",bon:"Bonuses"},
  de:{skip:"Zum Inhalt springen",cta_work:"Zusammenarbeiten",cta_ventures:"Meine Projekte",im:"Ich bin",power:"Strom an",powered:"System online",tap:"Tipp auf einen Chip",
   lines:["Ich baue Dinge.","4,2 Mio. Views in 90 Tagen.","Algorithmus und Roboter arbeiten für mich.","Erster 10.000-$-Monat mit 19.","+8.814 % Umsatz in einem Monat.","Baue wahrscheinlich gerade an was."],
   open:"Öffnen",close:"Schließen",
@@ -15,7 +15,7 @@ const T={
   f_name:"Name",f_mail:"E-Mail",f_msg:"Was hast du vor?",f_send:"Nachricht senden",ormail:"oder per Mail",
   consent:'Deine Angaben werden nur genutzt, um deine Nachricht zu beantworten. <a href="/datenschutz">Datenschutz</a>',
   imprint:"Impressum",privacy:"Datenschutz",
-  s1:"Views in 90 Tagen",s2:"Views in einem Monat (Rekord)",s3:"in 30 Tagen verdient",s4:"Umsatz zum Vormonat",plat:"Views nach Plattform · 90 Tage"}
+  s1:"Views in 90 Tagen",s2:"Views in einem Monat (Rekord)",s3:"in 30 Tagen verdient",s4:"Umsatz zum Vormonat",earn:"Einnahmen · 30 Tage",d1:"Tag 1",d30:"Tag 30",pay:"Auszahlungen",bon:"Boni"}
 };
 /* left column: Glowframe, Growth OS, Nexus · right column: UGC, Instagram */
 const VENT=[
@@ -34,7 +34,22 @@ const VENT=[
   d:{en:"My journey, unfiltered. Body, business and everything in between.",de:"Meine Journey, ungefiltert. Körper, Business und alles dazwischen."},
   links:[["@raw_jano","https://www.instagram.com/raw_jano/"]]}
 ];
-const PLAT=[["TikTok",3700000,"--cy"],["Instagram",262408,"--pk"],["Facebook",129249,"--vi"],["Snapchat",62261,"--am"],["YouTube",26715,"--li"]];
+/* cumulative UGC earnings over 30 days (USD), read off the payout app: payouts + bonuses per day */
+const PAY=[0,0,0,0,4220].concat(Array(18).fill(4220),Array(7).fill(12361));
+const BON=[0,0,0,0,0].concat(Array(18).fill(860),Array(7).fill(950));
+function earnSVG(){
+  const W=264,H=92,top=8,bot=6,n=PAY.length,max=13311*1.06;
+  const X=i=>+(i/n*W).toFixed(1),Y=v=>+(H-bot-v/max*(H-top-bot)).toFixed(1);
+  const step=a=>{let d=`M0 ${Y(a[0])}`;for(let i=1;i<n;i++)d+=`H${X(i)}V${Y(a[i])}`;return d+`H${W}`};
+  const tot=PAY.map((v,i)=>v+BON[i]),lp=step(PAY),lt=step(tot);
+  /* bonus band: total line forward, payouts line backward */
+  const back=[];for(let i=n-1;i>=1;i--){back.push(`H${X(i)}V${Y(PAY[i-1])}`)}
+  const bandPath=lt+`V${Y(PAY[n-1])}`+back.join('')+`H0Z`;
+  const grid=[.25,.5,.75].map(f=>`<line x1="0" x2="${W}" y1="${(top+(H-top-bot)*f).toFixed(1)}" y2="${(top+(H-top-bot)*f).toFixed(1)}" stroke="rgba(255,255,255,.07)" stroke-dasharray="2 4"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="egf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cy)" stop-opacity=".32"/><stop offset="1" stop-color="var(--cy)" stop-opacity="0"/></linearGradient></defs>${grid}
+   <g class="eg-draw"><path d="${lp}V${H}H0Z" fill="url(#egf)"/><path d="${bandPath}" fill="var(--am)" fill-opacity=".75"/><path d="${lp}" fill="none" stroke="var(--cy)" stroke-width="1.6" stroke-linejoin="round"/><path d="${lt}" fill="none" stroke="var(--am)" stroke-width="1.2" stroke-linejoin="round"/></g>
+   <circle class="eg-dot" cx="${W-3}" cy="${Y(tot[n-1])}" r="3" fill="var(--am)"/></svg>`;
+}
 const shot=location.search.includes('shot');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -121,9 +136,11 @@ $('#power').addEventListener('click',powerOn);
 let openId=null;
 function popHTML(v){
   const t=T[lang];let extra='';
-  if(v.stats){const max=PLAT[0][1];
+  if(v.stats){
     extra=`<div class="st"><div><b style="color:var(--cy)">${lang==='en'?'4.2M+':'4,2 Mio.+'}</b><span>${t.s1}</span></div><div><b style="color:var(--pk)">${lang==='en'?'2.9M':'2,9 Mio.'}</b><span>${t.s2}</span></div><div><b style="color:var(--am)">${lang==='en'?'$13K+':'13K $+'}</b><span>${t.s3}</span></div><div><b style="color:var(--vi)">+${nf(8814)}%</b><span>${t.s4}</span></div></div>
-    <div class="pb" aria-label="${t.plat}">${PLAT.map(p=>`<div class="r"><span>${p[0]}</span><span class="t"><i style="width:${Math.max(2,p[1]/max*100)}%;background:var(${p[2]})"></i></span><span>${nf(p[1])}</span></div>`).join('')}</div>`}
+    <div class="eg" role="img" aria-label="${t.earn}: ${lang==='en'?'$13,311':'13.311 $'}"><div class="eh"><span>${t.earn}</span><b>${lang==='en'?'$13,311':'13.311 $'}</b></div>${earnSVG()}
+    <div class="ex"><span>${t.d1}</span><span>${t.d30}</span></div>
+    <div class="el"><span><i style="background:var(--cy)"></i>${t.pay} ${lang==='en'?'$12.4K':'12,4K $'}</span><span><i style="background:var(--am)"></i>${t.bon} ${lang==='en'?'$950':'950 $'}</span></div></div>`}
   const links=v.links.map(l=>`<a class="go" href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join('');
   return `<div class="ph"><span class="role"><i></i>${esc(v.role[lang])}</span><button type="button" class="x" aria-label="${t.close}"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
    <h3 id="popTitle">${esc(v.n)}</h3><p>${esc(v.d[lang])}</p>${extra}${links?`<div>${links}</div>`:''}`;
@@ -134,6 +151,7 @@ function openPop(id,focus){
   pop.querySelector('.x').addEventListener('click',closePop);
   $$('.chip').forEach(c=>c.setAttribute('aria-expanded',c.dataset.id===id));
   placePop();if(focus)pop.querySelector('.x').focus({preventScroll:true});
+  const eg=pop.querySelector('.eg svg');if(eg&&eg.animate){eg.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:1300,easing:'cubic-bezier(.3,.7,.2,1)'});const d=eg.querySelector('.eg-dot');d&&d.animate([{opacity:0},{opacity:0,offset:.85},{opacity:1}],{duration:1500})}
 }
 function placePop(){
   const pop=$('#pop'),b=$('#board'),w=b.clientWidth,h=b.clientHeight;if(!openId||w<900){pop.style.left='';pop.style.top='';return}
