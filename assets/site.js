@@ -6,7 +6,7 @@ const T={
   con_title:'Let\'s build <span class="s">something</span>.',con_sub:"Brands, collabs, projects, ideas. Every serious message gets read.",
   f_name:"Name",f_mail:"Email",f_msg:"What do you have in mind?",f_send:"Send message",ormail:"or email",
   consent:'Your details are only used to answer your message. <a href="/datenschutz">Privacy</a>',
-  imprint:"Imprint",privacy:"Privacy",
+  imprint:"Imprint",privacy:"Privacy",snd:"Sound on/off",
   s1:"views in 90 days",s2:"views in one month (record)",s3:"earned in 30 days",s4:"revenue vs. month before",earn:"Earnings · 30 days",d1:"Day 1",d30:"Day 30",pay:"Payouts",bon:"Bonuses"},
  de:{skip:"Zum Inhalt springen",cta_work:"Zusammenarbeiten",cta_ventures:"Meine Projekte",im:"Ich bin",power:"Strom an",powered:"System online",tap:"Tipp auf einen Chip",
   lines:["Ich baue Dinge.","4,2 Mio. Views in 90 Tagen.","Algorithmus und Roboter arbeiten für mich.","Erster 10.000-$-Monat mit 19.","+8.814 % Umsatz in einem Monat.","Baue wahrscheinlich gerade an was."],
@@ -14,7 +14,7 @@ const T={
   con_title:'Lass uns was <span class="s">bauen</span>.',con_sub:"Brands, Collabs, Projekte, Ideen. Jede ernsthafte Nachricht wird gelesen.",
   f_name:"Name",f_mail:"E-Mail",f_msg:"Was hast du vor?",f_send:"Nachricht senden",ormail:"oder per Mail",
   consent:'Deine Angaben werden nur genutzt, um deine Nachricht zu beantworten. <a href="/datenschutz">Datenschutz</a>',
-  imprint:"Impressum",privacy:"Datenschutz",
+  imprint:"Impressum",privacy:"Datenschutz",snd:"Ton an/aus",
   s1:"Views in 90 Tagen",s2:"Views in einem Monat (Rekord)",s3:"in 30 Tagen verdient",s4:"Umsatz zum Vormonat",earn:"Einnahmen · 30 Tage",d1:"Tag 1",d30:"Tag 30",pay:"Auszahlungen",bon:"Boni"}
 };
 /* left column: Glowframe, Growth OS, Nexus · right column: UGC, Instagram */
@@ -55,6 +55,34 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const hexA=(h,a)=>{h=h.replace('#','');const n=parseInt(h,16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- ultra subtle UI sounds: synthesized with Web Audio, no files ---------- */
+const SFX=(()=>{
+  let ctx=null,out=null,on=true;
+  try{on=localStorage.getItem('snd')!=='0'}catch(e){}
+  function unlock(){
+    try{
+      if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();out=ctx.createGain();out.gain.value=.8;
+        const comp=ctx.createDynamicsCompressor();out.connect(comp);comp.connect(ctx.destination)}
+      if(ctx.state==='suspended')ctx.resume();
+    }catch(e){}
+  }
+  ['pointerdown','touchstart','keydown'].forEach(e=>addEventListener(e,unlock,{capture:true,passive:true}));
+  function tone(f,t0,dur,vol,f2){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur*.7);
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.004);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(out);o.start(t0);o.stop(t0+dur+.03)}
+  function tick(t0,vol){const n=Math.floor(ctx.sampleRate*.012),buf=ctx.createBuffer(1,n,ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+    const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=buf;f.type='highpass';f.frequency.value=3200;g.gain.value=vol;s.connect(f);f.connect(g);g.connect(out);s.start(t0)}
+  const S={
+    click:t=>{tick(t,.045);tone(2350,t,.05,.03)},
+    open:t=>{tick(t,.03);tone(1318.5,t,.18,.026);tone(1760,t+.05,.24,.024);tone(3530,t+.05,.12,.006)},
+    close:t=>{tone(1760,t,.12,.02);tone(1318.5,t+.045,.18,.018)},
+    boot:t=>{tone(110,t,.6,.03,220);[1046.5,1318.5,1568,2093].forEach((f,i)=>{tone(f,t+.06+i*.075,.6,.026);tone(f*2.01,t+.06+i*.075,.28,.006)})}
+  };
+  return{
+    get on(){return on},
+    set(v){on=v;try{localStorage.setItem('snd',v?'1':'0')}catch(e){}},
+    play(n){if(!on||!ctx||ctx.state==='closed')return;try{S[n](ctx.currentTime+.01)}catch(e){}}
+  };
+})();
 let lang='en';
 try{const q=new URLSearchParams(location.search).get('lang');lang=q==='de'||q==='en'?q:(localStorage.getItem('lang')||'en')}catch(e){}
 const nf=n=>n.toLocaleString(lang==='en'?'en-US':'de-DE');
@@ -81,6 +109,7 @@ function applyText(){
   $$('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(v==null)return;el.dataset.html?el.innerHTML=v:el.textContent=v});
   $('#im').textContent=t.im;
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $('#snd').setAttribute('aria-label',t.snd);
   if(powered)$('#power .hint').textContent=t.powered;
   renderChips();if(openId)openPop(openId,false);rotate();
 }
@@ -93,23 +122,24 @@ function chipPos(w,h){
   /* 3 chips left, 2 right; o = vertical offset where the trace leaves the core */
   if(w>=700){const L=[.17,.5,.83],R=[.3,.7],OL=[-30,0,30],OR=[-18,18];
     return VENT.map((v,i)=>i<3?{x:w*.13,y:h*L[i],side:-1,k:i,o:OL[i]}:{x:w*.87,y:h*R[i-3],side:1,k:i-3,o:OR[i-3]})}
-  /* mobile: two rows of pairs, Nexus centered in the last row */
-  const ys=[.62,.78,.94];return VENT.map((v,i)=>i===2?{x:w*.5,y:h*ys[2],side:-1,k:2,mid:1}:{x:w*(i<3?.26:.74),y:h*ys[i<3?i:i-3],side:i<3?-1:1,k:i<3?i:i-3});
+  /* mobile: two rows of pairs + Nexus centered below; fixed rows leave room for the hint under the cards */
+  const ys=[290,380,470];return VENT.map((v,i)=>i===2?{x:w*.5,y:ys[2],side:-1,k:2,mid:1}:{x:w*(i<3?.2:.8),y:ys[i<3?i:i-3],side:i<3?-1:1,k:i<3?i:i-3});
 }
 function renderChips(){
   $('#chips').innerHTML=VENT.map(v=>`<button type="button" class="chip" style="--c:var(${v.c})" data-id="${v.id}" aria-expanded="${openId===v.id}" aria-controls="pop"><span class="pin"></span><span class="n">${esc(v.n)}</span><span class="m">${esc(v.m[lang])}</span></button>`).join('');
-  $$('.chip').forEach(c=>c.addEventListener('click',e=>{e.stopPropagation();const id=c.dataset.id;openId===id?closePop():openPop(id,true)}));
+  $$('.chip').forEach(c=>c.addEventListener('click',e=>{e.stopPropagation();const id=c.dataset.id;if(openId===id)closePop();else{SFX.play('open');openPop(id,true)}}));
   layoutD(true);
 }
 function layoutD(force){
-  const b=$('#board'),w=b.clientWidth,h=b.clientHeight;if(!force&&w===lastW&&h===lastH&&routes.length)return;lastW=w;lastH=h;
-  const narrow=w<700,core=$('.core'),pw=$('#power');
+  const b=$('#board'),w=b.clientWidth,narrow=w<700;b.classList.toggle('narrow',narrow);const h=b.clientHeight;if(!force&&w===lastW&&h===lastH&&routes.length)return;lastW=w;lastH=h;
+  const core=$('.core'),pw=$('#power');
   core.style.top=narrow?'70px':'50%';pw.style.top=narrow?'146px':'calc(50% + 96px)';
   const cy=narrow?70:h/2,cx=w/2,P=chipPos(w,h);
   $$('.chip').forEach((c,i)=>{c.style.left=P[i].x+'px';c.style.top=P[i].y+'px'});
   routes=P.map(p=>{
     if(!narrow){const sx=cx+p.side*66,sy=cy+p.o,ex=p.x-p.side*84,ey=p.y,b1=[sx+p.side*30,sy],dy=Math.abs(ey-sy);return [[sx,sy],b1,[b1[0]+p.side*dy,ey],[ex,ey]]}
-    const sx=cx+p.side*(4+p.k*5),sy=cy+66;if(p.mid)return [[sx,sy],[sx,p.y-30]];const ex=p.x-p.side*w*.2;return [[sx,sy],[sx,p.y],[ex,p.y]]});
+    /* traces 9px apart; the card that branches off first runs outermost, so no trace crosses another */
+    const off=p.side<0?24-p.k*9:15-p.k*9,sx=cx+p.side*off,sy=cy+66;if(p.mid)return [[sx,sy],[sx,p.y-32]];const ex=p.x-p.side*w*.18;return [[sx,sy],[sx,p.y],[ex,p.y]]});
   routes.forEach(r=>{let L=0;for(let i=1;i<r.length;i++)L+=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);r.L=L});
   if(openId)placePop();
 }
@@ -129,8 +159,8 @@ function drawBoard(t){
       for(let k=1;k<7;k++){const q2=along(r,Math.max(0,d-k*5));x.fillStyle=hexA(col,.35-k*.05);x.beginPath();x.arc(q2[0],q2[1],2.2,0,7);x.fill()}}}
   });
 }
-function powerOn(){if(powered)return;powered=true;powerT=performance.now();$('#board').classList.add('powered');$('#power').setAttribute('aria-pressed','true');$('#power .hint').textContent=T[lang].powered;burst()}
-$('#power').addEventListener('click',powerOn);
+function powerOn(){if(powered)return;powered=true;SFX.play('boot');powerT=performance.now();$('#board').classList.add('powered');$('#power').setAttribute('aria-pressed','true');$('#power .hint').textContent=T[lang].powered;burst()}
+$('#power').addEventListener('click',()=>{if(powered)SFX.play('click');powerOn()});
 
 /* ---------- chip detail popover ---------- */
 let openId=null;
@@ -160,20 +190,22 @@ function placePop(){
   let x=left?cx+84+16:cx-84-16-pw,y=Math.max(-20,Math.min(h-ph+20,cy-36));
   pop.style.left=x+'px';pop.style.top=y+'px';
 }
-function closePop(){if(!openId)return;const id=openId;openId=null;$('#pop').classList.remove('open');$$('.chip').forEach(c=>c.setAttribute('aria-expanded','false'));const c=$(`.chip[data-id="${id}"]`);if(c)c.focus({preventScroll:true})}
+function closePop(){if(!openId)return;SFX.play('close');const id=openId;openId=null;$('#pop').classList.remove('open');$$('.chip').forEach(c=>c.setAttribute('aria-expanded','false'));const c=$(`.chip[data-id="${id}"]`);if(c)c.focus({preventScroll:true})}
 document.addEventListener('click',e=>{if(openId&&!e.target.closest('#pop')&&!e.target.closest('.chip'))closePop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openId)closePop()});
 
 /* ---------- see what I build: power on and ping every chip ---------- */
 $('#seeBuild').addEventListener('click',()=>{
+  SFX.play('click');
   $('#board').scrollIntoView({behavior:'smooth',block:'center'});powerOn();
   $$('.chip').forEach((c,i)=>setTimeout(()=>{c.classList.remove('ping');void c.offsetWidth;c.classList.add('ping')},500+i*140));
 });
 
 /* ---------- contact dialog ---------- */
 const dlg=$('#contact');
-$('#openContact').addEventListener('click',()=>{if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');setTimeout(()=>$('#f-name').focus(),50)});
-$('#closeContact').addEventListener('click',()=>dlg.close?dlg.close():dlg.removeAttribute('open'));
+$('#openContact').addEventListener('click',()=>{SFX.play('click');if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');setTimeout(()=>$('#f-name').focus(),50)});
+$('#closeContact').addEventListener('click',()=>{SFX.play('close');dlg.close?dlg.close():dlg.removeAttribute('open')});
+dlg.querySelector('form').addEventListener('submit',()=>SFX.play('click'));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 /* ---------- sparkles on power-on (DOM, no extra canvas: a fullscreen canvas broke rendering on macOS Chromium) ---------- */
@@ -196,8 +228,10 @@ new IntersectionObserver(es=>es.forEach(e=>{boardVisible=e.isIntersecting;if(e.i
 function loop(t){if(boardVisible)drawBoard(t);requestAnimationFrame(loop)}
 addEventListener('resize',()=>{layoutD(true)});
 
-$$('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('lang',lang)}catch(e){}applyText()});
+$$('.lang button').forEach(b=>b.onclick=()=>{SFX.play('click');lang=b.dataset.lang;try{localStorage.setItem('lang',lang)}catch(e){}applyText()});
 $('#yr').textContent=new Date().getFullYear();
+const sndBtn=$('#snd');sndBtn.setAttribute('aria-pressed',SFX.on);
+sndBtn.addEventListener('click',()=>{SFX.set(!SFX.on);sndBtn.setAttribute('aria-pressed',SFX.on);SFX.play('click')});
 applyText();
 if(shot){powered=true;powerT=-1e6;$('#board').classList.add('powered');$('#power .hint').textContent=T[lang].powered;const o=new URLSearchParams(location.search).get('open');if(o)openPop(o,false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(loop));
