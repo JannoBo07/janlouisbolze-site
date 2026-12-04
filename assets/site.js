@@ -1,7 +1,7 @@
 {
 const T={
  en:{skip:"Skip to content",cta_work:"Work with me",cta_ventures:"See what I build",im:"I'm",power:"Power it",powered:"System online",tap:"Tap a chip",
-  lines:["I build things.","4.2M views in 90 days.","First $10K month at 19."],
+  lines:["I build things.","4.2M views in 90 days.","Making the algorithm and robots work for me.","First $10K month at 19.","+8,814% revenue in one month.","Probably building something right now."],
   open:"Open",close:"Close",
   con_title:'Let\'s build <span class="s">something</span>.',con_sub:"Brands, collabs, projects, ideas. Every serious message gets read.",
   f_name:"Name",f_mail:"Email",f_msg:"What do you have in mind?",f_send:"Send message",ormail:"or email",
@@ -9,7 +9,7 @@ const T={
   imprint:"Imprint",privacy:"Privacy",
   s1:"views in 90 days",s2:"views in one month (record)",s3:"earned in 30 days",s4:"revenue vs. month before",plat:"Views by platform · 90 days"},
  de:{skip:"Zum Inhalt springen",cta_work:"Zusammenarbeiten",cta_ventures:"Meine Projekte",im:"Ich bin",power:"Strom an",powered:"System online",tap:"Tipp auf einen Chip",
-  lines:["Ich baue Dinge.","4,2 Mio. Views in 90 Tagen.","Erster 10.000-$-Monat mit 19."],
+  lines:["Ich baue Dinge.","4,2 Mio. Views in 90 Tagen.","Algorithmus und Roboter arbeiten für mich.","Erster 10.000-$-Monat mit 19.","+8.814 % Umsatz in einem Monat.","Baue wahrscheinlich gerade an was."],
   open:"Öffnen",close:"Schließen",
   con_title:'Lass uns was <span class="s">bauen</span>.',con_sub:"Brands, Collabs, Projekte, Ideen. Jede ernsthafte Nachricht wird gelesen.",
   f_name:"Name",f_mail:"E-Mail",f_msg:"Was hast du vor?",f_send:"Nachricht senden",ormail:"oder per Mail",
