@@ -27,7 +27,7 @@ const VENT=[
   links:[["app.janlouisbolze.com","https://app.janlouisbolze.com/"]]},
  {id:"nexus",n:"Nexus",c:"--li",role:{en:"Game",de:"Spiel"},m:{en:"My game",de:"Mein Spiel"},
   d:{en:"My own game. Built because I love tech.",de:"Mein eigenes Spiel. Gebaut, weil ich Tech liebe."},
-  links:[["nexus.glowframe.dev","https://nexus.glowframe.dev/"]]},
+  links:[["nexus.glowframe.dev","https://nexus.glowframe.dev/?key=5fau-bara-sg7r"]]},
  {id:"ugc",n:"UGC",c:"--cy",role:{en:"Creator",de:"Creator"},m:{en:"4.2M views",de:"4,2 Mio. Views"},
   d:{en:"Short-form for AI brands. Built from zero across five platforms.",de:"Short-Form für AI-Brands. Von null aufgebaut, auf fünf Plattformen."},links:[],stats:true},
  {id:"instagram",n:"Instagram",c:"--am",role:{en:"Journey",de:"Journey"},m:{en:"@raw_jano",de:"@raw_jano"},
