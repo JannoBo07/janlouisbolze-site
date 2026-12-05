@@ -45,8 +45,8 @@ function earnSVG(){
   /* bonus band: total line forward, payouts line backward */
   const back=[];for(let i=n-1;i>=1;i--){back.push(`H${X(i)}V${Y(PAY[i-1])}`)}
   const bandPath=lt+`V${Y(PAY[n-1])}`+back.join('')+`H0Z`;
-  const grid=[.25,.5,.75].map(f=>`<line x1="0" x2="${W}" y1="${(top+(H-top-bot)*f).toFixed(1)}" y2="${(top+(H-top-bot)*f).toFixed(1)}" stroke="rgba(255,255,255,.07)" stroke-dasharray="2 4"/>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="egf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cy)" stop-opacity=".32"/><stop offset="1" stop-color="var(--cy)" stop-opacity="0"/></linearGradient></defs>${grid}
+  const grid=[.25,.5,.75].map(f=>`<line x1="0" x2="${W}" y1="${(top+(H-top-bot)*f).toFixed(1)}" y2="${(top+(H-top-bot)*f).toFixed(1)}" stroke="rgba(11,13,18,.09)" stroke-dasharray="2 4"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="egf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cy)" stop-opacity=".22"/><stop offset="1" stop-color="var(--cy)" stop-opacity="0"/></linearGradient></defs>${grid}
    <g class="eg-draw"><path d="${lp}V${H}H0Z" fill="url(#egf)"/><path d="${bandPath}" fill="var(--am)" fill-opacity=".75"/><path d="${lp}" fill="none" stroke="var(--cy)" stroke-width="1.6" stroke-linejoin="round"/><path d="${lt}" fill="none" stroke="var(--am)" stroke-width="1.2" stroke-linejoin="round"/></g>
    <circle class="eg-dot" cx="${W-3}" cy="${Y(tot[n-1])}" r="3" fill="var(--am)"/></svg>`;
 }
@@ -146,12 +146,12 @@ function layoutD(force){
 function along(r,d){for(let i=1;i<r.length;i++){const s=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);if(d<=s){const t=d/s;return [r[i-1][0]+(r[i][0]-r[i-1][0])*t,r[i-1][1]+(r[i][1]-r[i-1][1])*t]}d-=s}return r[r.length-1]}
 function drawBoard(t){
   layoutD();const [x,w,h]=fit($('#cD'));x.clearRect(0,0,w,h);
-  x.fillStyle='rgba(255,255,255,.05)';for(let gx=12;gx<w;gx+=24)for(let gy=12;gy<h;gy+=24)x.fillRect(gx,gy,1,1);
+  x.fillStyle='rgba(11,13,18,.09)';for(let gx=12;gx<w;gx+=24)for(let gy=12;gy<h;gy+=24)x.fillRect(gx,gy,1,1);
   const p=powered?Math.min(1,(t-powerT)/1400):0;
   routes.forEach((r,i)=>{const col=cssv(VENT[i].c),hot=openId===VENT[i].id;
     x.lineWidth=hot?3:2;x.lineJoin='round';x.lineCap='round';
-    x.strokeStyle='rgba(255,255,255,.10)';x.beginPath();r.forEach((q,k)=>k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke();
-    x.fillStyle='rgba(255,255,255,.18)';r.slice(1,-1).forEach(q=>{x.beginPath();x.arc(q[0],q[1],3,0,7);x.fill()});
+    x.strokeStyle='rgba(11,13,18,.10)';x.beginPath();r.forEach((q,k)=>k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke();
+    x.fillStyle='rgba(11,13,18,.18)';r.slice(1,-1).forEach(q=>{x.beginPath();x.arc(q[0],q[1],3,0,7);x.fill()});
     if(p<=0)return;
     const lit=Math.min(r.L,p*r.L*1.15);x.strokeStyle=col;x.beginPath();x.moveTo(r[0][0],r[0][1]);let acc=0;
     for(let k=1;k<r.length;k++){const s=Math.hypot(r[k][0]-r[k-1][0],r[k][1]-r[k-1][1]);if(acc+s<=lit){x.lineTo(r[k][0],r[k][1]);acc+=s}else{const q=along(r,lit);x.lineTo(q[0],q[1]);break}}x.stroke();
