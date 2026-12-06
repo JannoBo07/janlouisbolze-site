@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurelian Longevity · Klinik-Website (Konzept)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4efe6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/work/fonts/fonts.css">
+<link rel="stylesheet" href="/work/concept.css">
+<style>
+/* VOICE: a quiet private clinic; precise, unhurried, never salesy
+   IDEA: time as the material: concentric rings like growth rings, data shown as calm instruments
+   PICTURE: ivory stone, deep forest green, brass hairlines; a biological-age instrument as hero object
+   COLOUR/TYPE: #f4efe6 ivory, #1d3a31 forest, #a8834e brass; Cormorant Garamond display, Jost body
+   LAYOUT: generous split hero (promise left, instrument right), three programme columns with prices */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--iv:#f4efe6;--iv2:#ebe4d8;--fo:#1d3a31;--fo2:#2c5246;--ink:#1b1f1c;--mute:#6b6a62;--br:#a8834e;--line:rgba(29,58,49,.16);--lsw-on:#f4efe6}
+body{background:var(--iv);color:var(--ink);font:300 16px/1.65 "Jost",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,100% - 48px);margin:0 auto}
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px;border-bottom:1px solid var(--line)}
+.nl,.nr{display:flex;align-items:center;gap:28px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:400}
+.nr{justify-content:flex-end}
+.nl a,.nr a.t{color:var(--mute)}
+.nl a:hover,.nr a.t:hover{color:var(--fo)}
+.nr .lsw{color:var(--fo)}
+.logo{text-align:center;color:var(--fo)}
+.logo b{display:block;font:500 28px/1 "Cormorant Garamond",serif;letter-spacing:.24em;text-transform:uppercase;padding-left:.24em}
+.logo span{display:block;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--br);margin-top:6px;padding-left:.42em}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;transition:background .3s,color .3s}
+.btn.p{background:var(--fo);color:var(--iv)}
+.btn.p:hover{background:var(--fo2)}
+.btn.g{border:1px solid var(--fo);color:var(--fo)}
+.btn.g:hover{background:var(--fo);color:var(--iv)}
+.btn.sm{height:42px;padding:0 18px;font-size:12px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center;padding:84px 0 80px}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--br)}
+h1{font:400 clamp(48px,5.6vw,80px)/1.02 "Cormorant Garamond",serif;letter-spacing:-.01em;color:var(--fo);margin:22px 0 26px}
+h1 em{font-style:italic;color:var(--br)}
+.sub{font-size:18px;color:var(--mute);max-width:29em}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.loc{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;font-size:13px;color:var(--mute)}
+.loc span{display:flex;align-items:center;gap:8px}
+.loc span::before{content:"";width:16px;height:1px;background:var(--br)}
+.inst{position:relative;aspect-ratio:1/1.04;background:var(--fo);color:var(--iv);padding:38px;overflow:hidden}
+.inst .rings{position:absolute;right:-50%;top:-50%;width:110%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 34px,rgba(168,131,78,.22) 34px 35px);-webkit-mask:radial-gradient(circle,#000 30%,transparent 72%);mask:radial-gradient(circle,#000 30%,transparent 72%)}
+.inst small{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--br)}
+.age{display:flex;align-items:flex-end;gap:18px;margin:16px 0 4px;position:relative}
+.age b{font:400 132px/.8 "Cormorant Garamond",serif;letter-spacing:-.03em}
+.age span{font-size:14px;color:rgba(244,239,230,.7);padding-bottom:12px;line-height:1.4}
+.age span s{text-decoration:none;color:var(--br);font-weight:400}
+.gauge{position:relative;height:2px;background:rgba(244,239,230,.18);margin:26px 0 30px}
+.gauge i{position:absolute;left:0;top:0;height:2px;width:58%;background:var(--br)}
+.gauge u{position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--iv);left:calc(58% - 6px);text-decoration:none}
+.gauge em{position:absolute;top:12px;font-style:normal;font-size:11px;color:rgba(244,239,230,.55);letter-spacing:.1em}
+.bm{display:grid;gap:0;border-top:1px solid rgba(244,239,230,.14);position:relative}
+.bm div{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(244,239,230,.14);font-size:14px}
+.bm span{color:rgba(244,239,230,.62)}
+.bm b{font-weight:400}
+.bm em{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border:1px solid rgba(168,131,78,.6);color:var(--br)}
+.inst .nt{position:absolute;left:38px;bottom:22px;font-size:11px;color:rgba(244,239,230,.45);letter-spacing:.06em}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:56px}
+.prog div{padding:34px 32px 38px;border-right:1px solid var(--line)}
+.prog div:last-child{border-right:0}
+.prog small{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--br)}
+.prog h3{font:400 34px/1.1 "Cormorant Garamond",serif;color:var(--fo);margin:10px 0 8px}
+.prog p{font-size:14px;color:var(--mute);min-height:3.3em}
+.prog b{display:block;margin-top:18px;font:500 22px "Cormorant Garamond",serif;color:var(--fo)}
+.foot{padding:0 0 36px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{text-decoration:underline}
+@media (max-width:980px){nav{grid-template-columns:auto 1fr}.nl{display:none}.logo{text-align:left}.nr a.t{display:none}.hero{grid-template-columns:1fr;gap:44px;padding:56px 0}.prog{grid-template-columns:1fr}.prog div{border-right:0;border-bottom:1px solid var(--line)}.prog div:last-child{border-bottom:0}}
+@media (max-width:480px){.wrap{width:calc(100% - 32px)}.cta{flex-direction:column}.cta .btn{width:100%}.inst{padding:26px;aspect-ratio:auto}.age b{font-size:104px}.nr .btn{display:none}.logo b{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="cbar"><span class="dot"></span><span data-ih="bar">Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Klinik, keine echte Praxis</span><a href="/work/" data-i="more">Mehr Projekte</a></div>
+<div class="wrap">
+  <nav>
+    <div class="nl"><a href="#prog" data-i="n1">Programme</a><a href="#prog" data-i="n2">Diagnostik</a><a href="#prog" data-i="n3">Ärzteteam</a></div>
+    <a class="logo" href="#"><b>Aurelian</b><span>Longevity · Hamburg</span></a>
+    <div class="nr"><a class="t" href="#prog" data-i="n4">Kontakt</a><div class="lsw" role="group" aria-label="Sprache"><button type="button" data-lang="de"><span>DE</span></button><button type="button" data-lang="en"><span>EN</span></button></div><a class="btn p sm" href="#prog" data-i="nav_cta">Termin</a></div>
+  </nav>
+  <header class="hero">
+    <div>
+      <span class="eyebrow" data-i="eyebrow">Longevity- &amp; Performance-Medizin</span>
+      <h1 data-ih="h1">Länger leben ist eine Entscheidung. <em>Besser leben auch.</em></h1>
+      <p class="sub" data-i="sub">Präzisionsdiagnostik, ein persönliches Ärzteteam und ein Plan, der mit dir wächst. Für Menschen, die ihre Gesundheit wie ihr wichtigstes Investment behandeln.</p>
+      <div class="cta"><a class="btn p" href="#prog" data-i="cta1">Erstgespräch vereinbaren</a><a class="btn g" href="#prog" data-i="cta2">Programme ansehen</a></div>
+      <div class="loc"><span data-i="l1">Hamburg-Harvestehude</span><span data-i="l2">Termine innerhalb von 7 Tagen</span><span data-i="l3">Privat &amp; Selbstzahler</span></div>
+    </div>
+    <div class="inst" role="img" aria-label="Beispiel-Auswertung">
+      <div class="rings"></div>
+      <small data-i="i1">Ihr biologisches Alter</small>
+      <div class="age"><b>34</b><span data-ih="i2">Jahre biologisch<br><s>7 Jahre jünger</s> als kalendarisch</span></div>
+      <div class="gauge"><i></i><u></u><em style="left:0">20</em><em style="right:0">60</em></div>
+      <div class="bm">
+        <div><span>ApoB</span><b>68 mg/dl</b><em data-i="opt">Optimal</em></div>
+        <div><span>HbA1c</span><b>5,1 %</b><em data-i="opt">Optimal</em></div>
+        <div><span>VO₂max</span><b>52 ml/kg/min</b><em data-i="top">Top 10 %</em></div>
+        <div><span data-i="hrv">HRV (Ø nachts)</span><b>71 ms</b><em data-i="good">Gut</em></div>
+      </div>
+      <span class="nt" data-i="nt">Beispielwerte · keine echten Patientendaten</span>
+    </div>
+  </header>
+  <section class="prog" id="prog">
+    <div><small data-i="p1s">Einstieg</small><h3 data-i="p1h">Assessment</h3><p data-i="p1p">Ein Tag, 120 Biomarker, Ganzkörper-MRT und ein ausführliches Arztgespräch.</p><b data-i="p1b">ab 2.900 €</b></div>
+    <div><small data-i="p2s">Am beliebtesten</small><h3 data-i="p2h">Signature</h3><p data-i="p2p">12 Monate Begleitung, quartalsweise Diagnostik, persönlicher Arzt per Direktnachricht.</p><b data-i="p2b">ab 14.500 € / Jahr</b></div>
+    <div><small data-i="p3s">Ohne Limit</small><h3 data-i="p3h">Unlimited</h3><p data-i="p3p">Unbegrenzter Zugang, Hausbesuche, internationale Spezialisten auf Abruf.</p><b data-i="p3b">auf Anfrage</b></div>
+  </section>
+  <div class="foot"><span data-ih="foot">Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · keine medizinische Beratung</span><span><a href="/impressum" data-i="imp">Impressum</a> · <a href="/datenschutz" data-i="priv">Datenschutz</a></span></div>
+</div>
+<script>
+window.I18N={
+de:{_title:"Aurelian Longevity · Klinik-Website (Konzept)",bar:'Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Klinik, keine echte Praxis',more:"Mehr Projekte",n1:"Programme",n2:"Diagnostik",n3:"Ärzteteam",n4:"Kontakt",nav_cta:"Termin",eyebrow:"Longevity- & Performance-Medizin",h1:'Länger leben ist eine Entscheidung. <em>Besser leben auch.</em>',sub:"Präzisionsdiagnostik, ein persönliches Ärzteteam und ein Plan, der mit dir wächst. Für Menschen, die ihre Gesundheit wie ihr wichtigstes Investment behandeln.",cta1:"Erstgespräch vereinbaren",cta2:"Programme ansehen",l1:"Hamburg-Harvestehude",l2:"Termine innerhalb von 7 Tagen",l3:"Privat & Selbstzahler",i1:"Ihr biologisches Alter",i2:'Jahre biologisch<br><s>7 Jahre jünger</s> als kalendarisch',opt:"Optimal",top:"Top 10 %",hrv:"HRV (Ø nachts)",good:"Gut",nt:"Beispielwerte · keine echten Patientendaten",p1s:"Einstieg",p1h:"Assessment",p1p:"Ein Tag, 120 Biomarker, Ganzkörper-MRT und ein ausführliches Arztgespräch.",p1b:"ab 2.900 €",p2s:"Am beliebtesten",p2h:"Signature",p2p:"12 Monate Begleitung, quartalsweise Diagnostik, persönlicher Arzt per Direktnachricht.",p2b:"ab 14.500 € / Jahr",p3s:"Ohne Limit",p3h:"Unlimited",p3p:"Unbegrenzter Zugang, Hausbesuche, internationale Spezialisten auf Abruf.",p3b:"auf Anfrage",foot:'Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · keine medizinische Beratung',imp:"Impressum",priv:"Datenschutz"},
+en:{_title:"Aurelian Longevity · Clinic website (concept)",bar:'Concept project by <b>Jan-Louis Bolze</b> · fictional clinic, not a real practice',more:"More projects",n1:"Programmes",n2:"Diagnostics",n3:"Physicians",n4:"Contact",nav_cta:"Book",eyebrow:"Longevity & performance medicine",h1:'Living longer is a decision. <em>So is living better.</em>',sub:"Precision diagnostics, a personal team of physicians and a plan that grows with you. For people who treat their health as their most important investment.",cta1:"Book a first consultation",cta2:"View programmes",l1:"Hamburg-Harvestehude",l2:"Appointments within 7 days",l3:"Private & self-pay",i1:"Your biological age",i2:'years biological<br><s>7 years younger</s> than your calendar age',opt:"Optimal",top:"Top 10%",hrv:"HRV (night avg.)",good:"Good",nt:"Sample values · no real patient data",p1s:"Start here",p1h:"Assessment",p1p:"One day, 120 biomarkers, full-body MRI and an in-depth physician consultation.",p1b:"from €2,900",p2s:"Most chosen",p2h:"Signature",p2p:"12 months of care, quarterly diagnostics, your physician on direct message.",p2b:"from €14,500 / year",p3s:"No limits",p3h:"Unlimited",p3p:"Unlimited access, home visits, international specialists on call.",p3b:"on request",foot:'Concept · design &amp; build: <a href="/">Jan-Louis Bolze</a> · not medical advice',imp:"Imprint",priv:"Privacy"}};
+</script>
+<script src="/work/concept.js"></script>
+</body>
+</html>

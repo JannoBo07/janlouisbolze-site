@@ -1,0 +1,10 @@
+/* Shared bits for every concept site: the honesty banner and the DE/EN switch */
+.cbar{position:relative;z-index:200;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 16px;font:500 12px/1.4 "Inter",system-ui,sans-serif;letter-spacing:.01em;background:#0b0d12;color:#e9ebef;text-align:center}
+.cbar b{font-weight:600;color:#fff}
+.cbar a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.cbar .dot{width:6px;height:6px;border-radius:50%;background:#7dd3a0;flex:none}
+.lsw{display:inline-flex;border:1px solid currentColor;border-radius:999px;padding:2px;font:500 11px/1 "Inter",system-ui,sans-serif;opacity:.9}
+.lsw button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:6px 9px;border-radius:999px;min-width:34px;min-height:28px}
+.lsw button[aria-pressed="true"]{background:currentColor}
+.lsw button[aria-pressed="true"] span{color:var(--lsw-on,#fff)}
+@media (max-width:600px){.cbar{padding:7px 12px;font-size:11px;gap:4px 8px}.cbar .dot{display:none}}

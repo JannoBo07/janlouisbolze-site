@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORMWERK · Coaching-Funnel (Konzept)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/work/fonts/fonts.css">
+<link rel="stylesheet" href="/work/concept.css">
+<style>
+/* VOICE: direct, numbers-first coach talking to fitness coaches who are stuck
+   IDEA: an application funnel that feels like a training plan: reps, sets, progress
+   PICTURE: black gym floor, one lime accent like a plate marking; a VSL frame as the hero object
+   COLOUR/TYPE: #0a0a0a ground, #c8ff2e lime, Bebas Neue headlines, Inter body
+   LAYOUT: split hero (promise left, video right), 3-step plan strip, application CTA */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0a0a;--bg2:#141414;--ink:#f3f3f1;--mute:#9a9a96;--line:rgba(255,255,255,.09);--lime:#c8ff2e;--lsw-on:#0a0a0a}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,100% - 48px);margin:0 auto}
+nav{display:flex;align-items:center;justify-content:space-between;height:76px;border-bottom:1px solid var(--line)}
+.logo{font:400 30px/1 "Bebas Neue",sans-serif;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;background:var(--lime);display:inline-block;transform:skewX(-14deg)}
+.nl{display:flex;align-items:center;gap:28px;font-size:14px;color:var(--mute)}
+.nl a:hover{color:var(--ink)}
+.nl .lsw{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:4px;font-weight:600;font-size:15px;transition:transform .2s,background .2s}
+.btn.p{background:var(--lime);color:#0a0a0a}
+.btn.p:hover{transform:translateY(-2px)}
+.btn.g{border:1px solid rgba(255,255,255,.22)}
+.btn.g:hover{border-color:var(--ink)}
+.btn.sm{height:40px;padding:0 16px;font-size:14px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:72px 0 64px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--lime);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--lime)}
+h1{font:400 clamp(56px,7.4vw,104px)/.9 "Bebas Neue",sans-serif;letter-spacing:.01em;margin:20px 0 22px}
+h1 em{font-style:normal;color:var(--lime)}
+.sub{font-size:18px;color:#c9c9c4;max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:var(--mute)}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
+.vsl{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:radial-gradient(120% 90% at 70% 20%,#2a2f1a 0%,#121410 45%,#0d0d0d 100%);border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.vsl .grid{position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/40px 40px}
+.vsl .bars{position:absolute;left:8%;right:8%;bottom:22%;height:46%;display:flex;align-items:flex-end;gap:3%}
+.vsl .bars i{flex:1;background:linear-gradient(to top,rgba(200,255,46,.08),rgba(200,255,46,.5));border-radius:3px 3px 0 0}
+.vsl .play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;background:var(--lime);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(200,255,46,.14)}
+.vsl .play svg{width:30px;height:30px;margin-left:5px}
+.vsl .meta{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#d9d9d4}
+.vsl .meta b{font-weight:600}
+.vsl .prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.12)}
+.vsl .prog i{display:block;width:18%;height:100%;background:var(--lime)}
+.vsl .tag{position:absolute;left:20px;top:18px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.55);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps div{padding:30px 28px 32px;border-right:1px solid var(--line)}
+.steps div:last-child{border-right:0}
+.steps b{font:400 44px/1 "Bebas Neue",sans-serif;color:var(--lime)}
+.steps h3{font-size:18px;margin:10px 0 6px}
+.steps p{font-size:14px;color:var(--mute)}
+.band{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:44px 0 72px}
+.band h2{font:400 clamp(34px,4vw,52px)/1 "Bebas Neue",sans-serif;max-width:16em}
+.foot{border-top:1px solid var(--line);padding:22px 0 36px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{text-decoration:underline}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:36px;padding:48px 0 44px}.nl a:not(.btn){display:none}.steps{grid-template-columns:1fr}.steps div{border-right:0;border-bottom:1px solid var(--line)}.steps div:last-child{border-bottom:0}}
+@media (max-width:480px){.wrap{width:calc(100% - 32px)}.cta{flex-direction:column}.cta .btn{width:100%}.trust{gap:8px 18px}.vsl .play{width:68px;height:68px}.logo{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="cbar"><span class="dot"></span><span data-ih="bar">Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Firma</span><a href="/work/" data-i="more">Mehr Projekte</a></div>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#"><i></i>FORMWERK</a>
+    <div class="nl"><a href="#plan" data-i="n1">Methode</a><a href="#plan" data-i="n2">Ablauf</a><a href="#apply" data-i="n3">FAQ</a>
+      <div class="lsw" role="group" aria-label="Sprache"><button type="button" data-lang="de"><span>DE</span></button><button type="button" data-lang="en"><span>EN</span></button></div>
+      <a class="btn p sm" href="#apply" data-i="nav_cta">Bewerben</a></div>
+  </nav>
+  <header class="hero">
+    <div>
+      <span class="eyebrow" data-i="eyebrow">Für Fitness-Coaches mit 5–20k im Monat</span>
+      <h1 data-ih="h1">Von 10K auf 30K im Monat. <em>Ohne mehr Content.</em></h1>
+      <p class="sub" data-i="sub">Wir bauen dir den Funnel, der aus Followern Bewerber macht. Du coachst, das System verkauft.</p>
+      <div class="cta"><a class="btn p" href="#apply" data-i="cta1">Kostenlose Analyse anfragen</a><a class="btn g" href="#vsl" data-i="cta2">Video ansehen · 6 Min.</a></div>
+      <div class="trust"><span data-i="t1">Bewerbung in 2 Minuten</span><span data-i="t2">Nur 4 neue Coaches pro Monat</span><span data-i="t3">Erst Prognose, dann Start</span></div>
+    </div>
+    <div class="vsl" id="vsl" role="img" aria-label="Video-Vorschau">
+      <div class="grid"></div>
+      <div class="bars"><i style="height:22%"></i><i style="height:30%"></i><i style="height:28%"></i><i style="height:41%"></i><i style="height:38%"></i><i style="height:55%"></i><i style="height:63%"></i><i style="height:72%"></i><i style="height:86%"></i><i style="height:100%"></i></div>
+      <span class="tag" data-i="tag">Die Methode</span>
+      <span class="play"><svg viewBox="0 0 24 24" fill="#0a0a0a" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+      <div class="meta"><b data-i="vtitle">So skalieren Fitness-Coaches planbar</b><span>06:12</span></div>
+      <div class="prog"><i></i></div>
+    </div>
+  </header>
+  <section class="steps" id="plan">
+    <div><b>01</b><h3 data-i="s1h">Analyse</h3><p data-i="s1p">Wir finden den Engpass in deinem Funnel und rechnen dir vorher aus, was er kostet.</p></div>
+    <div><b>02</b><h3 data-i="s2h">Funnel-Build</h3><p data-i="s2p">Story-Sequenzen, VSL und Bewerbungsseite. Fertig gebaut, nicht als Kurs.</p></div>
+    <div><b>03</b><h3 data-i="s3h">Skalieren</h3><p data-i="s3p">Jede Woche ein Engpass weniger. Du siehst jede Stufe in Zahlen.</p></div>
+  </section>
+  <section class="band" id="apply">
+    <h2 data-i="band">Bereit für planbare Bewerbungen statt Zufalls-DMs?</h2>
+    <a class="btn p" href="#apply" data-i="cta1">Kostenlose Analyse anfragen</a>
+  </section>
+  <div class="foot"><span data-ih="foot">Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a></span><span><a href="/impressum" data-i="imp">Impressum</a> · <a href="/datenschutz" data-i="priv">Datenschutz</a></span></div>
+</div>
+<script>
+window.I18N={
+de:{_title:"FORMWERK · Coaching-Funnel (Konzept)",bar:'Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Firma',more:"Mehr Projekte",n1:"Methode",n2:"Ablauf",n3:"FAQ",nav_cta:"Bewerben",eyebrow:"Für Fitness-Coaches mit 5–20k im Monat",h1:'Von 10K auf 30K im Monat. <em>Ohne mehr Content.</em>',sub:"Wir bauen dir den Funnel, der aus Followern Bewerber macht. Du coachst, das System verkauft.",cta1:"Kostenlose Analyse anfragen",cta2:"Video ansehen · 6 Min.",t1:"Bewerbung in 2 Minuten",t2:"Nur 4 neue Coaches pro Monat",t3:"Erst Prognose, dann Start",tag:"Die Methode",vtitle:"So skalieren Fitness-Coaches planbar",s1h:"Analyse",s1p:"Wir finden den Engpass in deinem Funnel und rechnen dir vorher aus, was er kostet.",s2h:"Funnel-Build",s2p:"Story-Sequenzen, VSL und Bewerbungsseite. Fertig gebaut, nicht als Kurs.",s3h:"Skalieren",s3p:"Jede Woche ein Engpass weniger. Du siehst jede Stufe in Zahlen.",band:"Bereit für planbare Bewerbungen statt Zufalls-DMs?",foot:'Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a>',imp:"Impressum",priv:"Datenschutz"},
+en:{_title:"FORMWERK · Coaching funnel (concept)",bar:'Concept project by <b>Jan-Louis Bolze</b> · fictional brand, not a real company',more:"More projects",n1:"Method",n2:"Process",n3:"FAQ",nav_cta:"Apply",eyebrow:"For fitness coaches doing 5–20k a month",h1:'From 10K to 30K a month. <em>Without more content.</em>',sub:"We build the funnel that turns followers into applicants. You coach, the system sells.",cta1:"Get your free analysis",cta2:"Watch the video · 6 min",t1:"Apply in 2 minutes",t2:"Only 4 new coaches a month",t3:"Forecast first, then we start",tag:"The method",vtitle:"How fitness coaches scale predictably",s1h:"Analysis",s1p:"We find the bottleneck in your funnel and show you what it costs before we start.",s2h:"Funnel build",s2p:"Story sequences, VSL and application page. Built for you, not a course.",s3h:"Scale",s3p:"One bottleneck less every week. You see every stage in numbers.",band:"Ready for predictable applications instead of random DMs?",foot:'Concept · design &amp; build: <a href="/">Jan-Louis Bolze</a>',imp:"Imprint",priv:"Privacy"}};
+</script>
+<script src="/work/concept.js"></script>
+</body>
+</html>

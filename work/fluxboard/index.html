@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxboard · SaaS-Landingpage (Konzept)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/work/fonts/fonts.css">
+<link rel="stylesheet" href="/work/concept.css">
+<style>
+/* VOICE: calm product team, specific about what the tool does
+   IDEA: the product is the hero; the page gets out of its way
+   PICTURE: a crisp dashboard floating on a soft indigo wash
+   COLOUR/TYPE: white, slate ink, #4f46e5 indigo + #14b8a6 teal accents; Inter Tight throughout
+   LAYOUT: centred promise, two CTAs, full product mockup, integrations row, three feature cards */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0f172a;--mute:#5b6476;--line:#e6e8ef;--bg2:#f7f8fb;--ind:#4f46e5;--teal:#14b8a6;--lsw-on:#fff}
+body{background:#fff;color:var(--ink);font:400 16px/1.55 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 48px);margin:0 auto}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.logo svg{width:26px;height:26px}
+.nl{display:flex;align-items:center;gap:26px;font-size:14px;color:var(--mute)}
+.nl a:hover{color:var(--ink)}
+.nl .lsw{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s}
+.btn.p{background:var(--ink);color:#fff;box-shadow:0 8px 20px -8px rgba(15,23,42,.45)}
+.btn.p:hover{transform:translateY(-1px)}
+.btn.g{background:#fff;border:1px solid var(--line)}
+.btn.sm{height:38px;padding:0 14px;font-size:14px;border-radius:8px}
+.hero{text-align:center;padding:64px 0 0;position:relative}
+.wash{position:absolute;left:50%;top:180px;width:1100px;height:560px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(79,70,229,.16),rgba(20,184,166,.06) 55%,transparent 75%);z-index:-1;pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mute);background:#fff}
+.badge b{background:var(--ind);color:#fff;font-weight:600;font-size:11px;padding:3px 8px;border-radius:999px;letter-spacing:.02em}
+h1{font-weight:700;font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-.045em;margin:22px auto 18px;max-width:13em}
+h1 span{background:linear-gradient(90deg,var(--ind),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:19px;color:var(--mute);max-width:34em;margin:0 auto}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.app{margin:52px auto 0;max-width:1080px;border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:0 50px 100px -40px rgba(15,23,42,.35),0 0 0 6px rgba(255,255,255,.7);overflow:hidden;text-align:left}
+.bar{display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#e2e5ec}
+.bar span{margin-left:12px;font-size:12px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 12px}
+.ui{display:grid;grid-template-columns:200px 1fr;min-height:430px}
+.side{border-right:1px solid var(--line);padding:16px 12px;font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:4px}
+.side b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#98a1b2;margin:10px 8px 4px;font-weight:600}
+.side a{padding:7px 10px;border-radius:7px}
+.side a.on{background:#eef0ff;color:var(--ind);font-weight:600}
+.main{padding:20px 22px;display:grid;gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi small{font-size:12px;color:var(--mute)}
+.kpi b{display:block;font-size:24px;letter-spacing:-.03em;margin-top:2px}
+.kpi em{font-style:normal;font-size:12px;font-weight:600;color:#059669}
+.row2{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h4{font-size:13px;font-weight:600;display:flex;justify-content:space-between;color:var(--ink)}
+.card h4 span{font-weight:500;color:var(--mute)}
+.card svg{width:100%;height:auto;display:block;margin-top:10px}
+.src{display:grid;gap:9px;margin-top:12px;font-size:13px}
+.src div{display:grid;grid-template-columns:80px 1fr 44px;align-items:center;gap:10px;color:var(--mute)}
+.src i{height:7px;border-radius:9px;background:var(--bg2);overflow:hidden;display:block}
+.src i s{display:block;height:100%;border-radius:9px}
+.src b{color:var(--ink);font-weight:600;text-align:right}
+.int{margin:56px 0 20px;text-align:center;font-size:13px;color:var(--mute)}
+.chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;color:#334155;background:#fff}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:44px 0 70px}
+.feat div{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--bg2)}
+.feat b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#fff;border:1px solid var(--line);margin-bottom:14px}
+.feat h3{font-size:17px;letter-spacing:-.02em;margin-bottom:6px}
+.feat p{font-size:14px;color:var(--mute)}
+.foot{border-top:1px solid var(--line);padding:22px 0 36px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{text-decoration:underline}
+@media (max-width:900px){.nl a:not(.btn){display:none}.ui{grid-template-columns:1fr}.side{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:1fr}.feat{grid-template-columns:1fr}}
+@media (max-width:480px){.wrap{width:calc(100% - 32px)}.nl .btn{display:none}.cta{flex-direction:column}.cta .btn{width:100%}.main{padding:14px}.app{margin-top:36px}}
+</style>
+</head>
+<body>
+<div class="cbar"><span class="dot"></span><span data-ih="bar">Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Firma</span><a href="/work/" data-i="more">Mehr Projekte</a></div>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#0f172a"/><path d="M6 17l4.5-5 3.5 3 6-7" fill="none" stroke="#14b8a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Fluxboard</a>
+    <div class="nl"><a href="#feat" data-i="n1">Produkt</a><a href="#feat" data-i="n2">Integrationen</a><a href="#feat" data-i="n3">Preise</a>
+      <div class="lsw" role="group" aria-label="Sprache"><button type="button" data-lang="de"><span>DE</span></button><button type="button" data-lang="en"><span>EN</span></button></div>
+      <a class="btn p sm" href="#" data-i="nav_cta">Kostenlos starten</a></div>
+  </nav>
+  <header class="hero">
+    <div class="wash"></div>
+    <span class="badge"><b data-i="new">Neu</b><span data-i="badge">KI-Wochenreport jeden Montag in deinem Postfach</span></span>
+    <h1 data-ih="h1">Alle Zahlen deines Business. <span>Ein Dashboard.</span></h1>
+    <p class="sub" data-i="sub">Fluxboard verbindet Zahlungen, Social Media und dein CRM und zeigt dir jeden Morgen, was wirklich zählt.</p>
+    <div class="cta"><a class="btn p" href="#" data-i="cta1">14 Tage kostenlos testen</a><a class="btn g" href="#" data-i="cta2">Live-Demo ansehen</a></div>
+    <p class="note" data-i="note">Keine Kreditkarte nötig · Setup in 4 Minuten</p>
+    <div class="app" role="img" aria-label="Produkt-Vorschau">
+      <div class="bar"><i></i><i></i><i></i><span>app.fluxboard.io/overview</span></div>
+      <div class="ui">
+        <div class="side"><b data-i="ws">Workspace</b><a class="on" data-i="m1">Übersicht</a><a data-i="m2">Umsatz</a><a data-i="m3">Content</a><a data-i="m4">Leads</a><b data-i="rep">Reports</b><a data-i="m5">Wochenreport</a><a data-i="m6">Ziele</a></div>
+        <div class="main">
+          <div class="kpis">
+            <div class="kpi"><small data-i="k1">Umsatz (30 T.)</small><b>48.210 €</b><em>+18,4 %</em></div>
+            <div class="kpi"><small data-i="k2">Neue Leads</small><b>1.284</b><em>+9,1 %</em></div>
+            <div class="kpi"><small data-i="k3">Conversion</small><b>3,8 %</b><em>+0,6 pp</em></div>
+            <div class="kpi"><small data-i="k4">Reichweite</small><b>2,4 Mio.</b><em>+31 %</em></div>
+          </div>
+          <div class="row2">
+            <div class="card"><h4><span data-i="c1">Umsatz vs. Ziel</span><span data-i="c1r">letzte 12 Wochen</span></h4>
+              <svg viewBox="0 0 600 190" aria-hidden="true"><defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f46e5" stop-opacity=".22"/><stop offset="1" stop-color="#4f46e5" stop-opacity="0"/></linearGradient></defs>
+                <g stroke="#eef0f4"><path d="M0 40H600M0 90H600M0 140H600"/></g>
+                <path d="M0 150 L55 138 L110 142 L165 120 L220 124 L275 98 L330 104 L385 80 L440 72 L495 58 L550 46 L600 30 V190 H0Z" fill="url(#fa)"/>
+                <path d="M0 150 L55 138 L110 142 L165 120 L220 124 L275 98 L330 104 L385 80 L440 72 L495 58 L550 46 L600 30" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M0 132 L600 62" fill="none" stroke="#14b8a6" stroke-width="2" stroke-dasharray="6 6"/>
+                <circle cx="600" cy="30" r="5" fill="#4f46e5"/></svg></div>
+            <div class="card"><h4><span data-i="c2">Leads nach Quelle</span></h4>
+              <div class="src"><div>YouTube<i><s style="width:78%;background:#4f46e5"></s></i><b>612</b></div><div>Instagram<i><s style="width:52%;background:#14b8a6"></s></i><b>401</b></div><div>TikTok<i><s style="width:26%;background:#a5b4fc"></s></i><b>198</b></div><div>Newsletter<i><s style="width:10%;background:#99f6e4"></s></i><b>73</b></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="int"><span data-i="int">Verbindet sich in Sekunden mit deinen Tools</span>
+    <div class="chips"><span>Stripe</span><span>YouTube</span><span>Instagram</span><span>TikTok</span><span>HubSpot</span><span>Notion</span><span>Slack</span></div></div>
+  <section class="feat" id="feat">
+    <div><b>⚡</b><h3 data-i="f1h">Morgens schon schlau</h3><p data-i="f1p">Ein Blick, und du weißt, was gestern gut lief und was heute Aufmerksamkeit braucht.</p></div>
+    <div><b>◎</b><h3 data-i="f2h">Ziele, die mitrechnen</h3><p data-i="f2p">Setz ein Monatsziel und sieh jeden Tag, ob du auf Kurs bist.</p></div>
+    <div><b>✦</b><h3 data-i="f3h">KI-Wochenreport</h3><p data-i="f3p">Jeden Montag drei konkrete Hebel, aus deinen echten Zahlen abgeleitet.</p></div>
+  </section>
+  <div class="foot"><span data-ih="foot">Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Beispieldaten</span><span><a href="/impressum" data-i="imp">Impressum</a> · <a href="/datenschutz" data-i="priv">Datenschutz</a></span></div>
+</div>
+<script>
+window.I18N={
+de:{_title:"Fluxboard · SaaS-Landingpage (Konzept)",bar:'Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Firma',more:"Mehr Projekte",n1:"Produkt",n2:"Integrationen",n3:"Preise",nav_cta:"Kostenlos starten",new:"Neu",badge:"KI-Wochenreport jeden Montag in deinem Postfach",h1:'Alle Zahlen deines Business. <span>Ein Dashboard.</span>',sub:"Fluxboard verbindet Zahlungen, Social Media und dein CRM und zeigt dir jeden Morgen, was wirklich zählt.",cta1:"14 Tage kostenlos testen",cta2:"Live-Demo ansehen",note:"Keine Kreditkarte nötig · Setup in 4 Minuten",ws:"Workspace",m1:"Übersicht",m2:"Umsatz",m3:"Content",m4:"Leads",rep:"Reports",m5:"Wochenreport",m6:"Ziele",k1:"Umsatz (30 T.)",k2:"Neue Leads",k3:"Conversion",k4:"Reichweite",c1:"Umsatz vs. Ziel",c1r:"letzte 12 Wochen",c2:"Leads nach Quelle",int:"Verbindet sich in Sekunden mit deinen Tools",f1h:"Morgens schon schlau",f1p:"Ein Blick, und du weißt, was gestern gut lief und was heute Aufmerksamkeit braucht.",f2h:"Ziele, die mitrechnen",f2p:"Setz ein Monatsziel und sieh jeden Tag, ob du auf Kurs bist.",f3h:"KI-Wochenreport",f3p:"Jeden Montag drei konkrete Hebel, aus deinen echten Zahlen abgeleitet.",foot:'Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Beispieldaten',imp:"Impressum",priv:"Datenschutz"},
+en:{_title:"Fluxboard · SaaS landing page (concept)",bar:'Concept project by <b>Jan-Louis Bolze</b> · fictional brand, not a real company',more:"More projects",n1:"Product",n2:"Integrations",n3:"Pricing",nav_cta:"Start free",new:"New",badge:"AI weekly report in your inbox every Monday",h1:'Every number in your business. <span>One dashboard.</span>',sub:"Fluxboard connects payments, social media and your CRM and shows you what actually matters every morning.",cta1:"Try free for 14 days",cta2:"Watch the live demo",note:"No credit card needed · set up in 4 minutes",ws:"Workspace",m1:"Overview",m2:"Revenue",m3:"Content",m4:"Leads",rep:"Reports",m5:"Weekly report",m6:"Goals",k1:"Revenue (30 d)",k2:"New leads",k3:"Conversion",k4:"Reach",c1:"Revenue vs. goal",c1r:"last 12 weeks",c2:"Leads by source",int:"Connects to your tools in seconds",f1h:"Smart before coffee",f1p:"One glance and you know what worked yesterday and what needs you today.",f2h:"Goals that keep count",f2p:"Set a monthly goal and see every day whether you are on track.",f3h:"AI weekly report",f3p:"Three concrete levers every Monday, drawn from your real numbers.",foot:'Concept · design &amp; build: <a href="/">Jan-Louis Bolze</a> · sample data',imp:"Imprint",priv:"Privacy"}};
+</script>
+<script src="/work/concept.js"></script>
+</body>
+</html>

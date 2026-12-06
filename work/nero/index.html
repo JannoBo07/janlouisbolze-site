@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NERO Supercars · Vermietung (Konzept)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/work/fonts/fonts.css">
+<link rel="stylesheet" href="/work/concept.css">
+<style>
+/* VOICE: confident, short sentences, a little cocky like the cars
+   IDEA: a night-time showroom; the car is drawn by light, the specs read like a dashboard
+   PICTURE: black floor, one red light line, a car silhouette caught in a light sweep
+   COLOUR/TYPE: #070707 black, #e3172a red, #c9ccd1 silver; Syncopate wide caps, Inter body
+   LAYOUT: wide wordmark band, promise + CTAs, car with spec strip, booking bar, three fleet tiles */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#070707;--bg2:#111112;--ink:#f2f2f0;--mute:#8f9196;--si:#c9ccd1;--red:#e3172a;--line:rgba(255,255,255,.1);--lsw-on:#070707}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1280px,100% - 48px);margin:0 auto}
+nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{font:700 22px/1 "Syncopate",sans-serif;letter-spacing:.32em;display:flex;align-items:center;gap:12px}
+.logo i{width:22px;height:3px;background:var(--red);display:inline-block}
+.nl{display:flex;align-items:center;gap:30px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.nl a:hover{color:var(--ink)}
+.nl .lsw{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;font:700 11px/1 "Syncopate",sans-serif;letter-spacing:.2em;text-transform:uppercase;transition:background .25s,transform .25s}
+.btn.p{background:var(--red);color:#fff}
+.btn.p:hover{background:#ff2338;transform:translateY(-2px)}
+.btn.g{border:1px solid rgba(255,255,255,.28)}
+.btn.g:hover{border-color:#fff}
+.btn.sm{height:42px;padding:0 18px}
+.hero{position:relative;padding:40px 0 0}
+.word{font:700 clamp(84px,17vw,250px)/.8 "Syncopate",sans-serif;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);white-space:nowrap;user-select:none;margin-left:-.04em}
+.top{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-top:-2.5%}
+.eyebrow{font:700 11px/1 "Syncopate",sans-serif;letter-spacing:.3em;color:var(--red);text-transform:uppercase}
+h1{font-weight:600;font-size:clamp(40px,5vw,68px);line-height:1;letter-spacing:-.035em;margin:18px 0 16px}
+.sub{font-size:17px;color:#b9bbc0;max-width:31em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.stage{position:relative;margin:18px 0 0;height:clamp(150px,21vw,270px)}
+.floor{position:absolute;left:-10%;right:-10%;bottom:6%;height:40%;background:radial-gradient(50% 60% at 50% 0%,rgba(227,23,42,.28),transparent 70%)}
+.sweep{position:absolute;left:0;right:0;bottom:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(227,23,42,.9) 30%,#fff 50%,rgba(227,23,42,.9) 70%,transparent)}
+.car{position:absolute;left:50%;bottom:0;width:min(1000px,100%);transform:translateX(-50%)}
+.car svg{width:100%;height:auto;display:block;overflow:visible}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs div{padding:20px 22px;border-right:1px solid var(--line)}
+.specs div:last-child{border-right:0}
+.specs small{font:700 10px/1 "Syncopate",sans-serif;letter-spacing:.24em;color:var(--mute);text-transform:uppercase}
+.specs b{display:block;font-weight:600;font-size:30px;letter-spacing:-.03em;margin-top:8px}
+.specs b span{font-size:15px;color:var(--mute);font-weight:500;margin-left:4px}
+.book{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:0;margin:34px 0 0;background:var(--bg2);border:1px solid var(--line)}
+.book label{display:block;padding:16px 20px;border-right:1px solid var(--line);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.book label b{display:block;margin-top:6px;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:500}
+.book .btn{height:auto;min-height:72px}
+.cnote{grid-column:1/-1;padding:10px 20px;font-size:13px;color:#ff9aa4;border-top:1px solid var(--line)}
+.fleet{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:34px 0 70px}
+.fleet div{background:var(--bg2);border:1px solid var(--line);padding:22px;position:relative;overflow:hidden}
+.fleet div::after{content:"";position:absolute;right:-30px;bottom:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(227,23,42,.25),transparent 70%)}
+.fleet small{font:700 10px/1 "Syncopate",sans-serif;letter-spacing:.24em;color:var(--red)}
+.fleet h3{font-weight:600;font-size:22px;letter-spacing:-.02em;margin:10px 0 4px}
+.fleet p{font-size:14px;color:var(--mute)}
+.fleet b{display:block;margin-top:16px;font-size:18px}
+.fleet b span{font-size:13px;color:var(--mute);font-weight:400}
+.foot{border-top:1px solid var(--line);padding:22px 0 36px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{text-decoration:underline}
+@media (max-width:900px){.nl a:not(.btn){display:none}.top{grid-template-columns:1fr;margin-top:0}.cta{justify-content:flex-start}.specs{grid-template-columns:repeat(2,1fr)}.specs div:nth-child(2){border-right:0}.specs div:nth-child(-n+2){border-bottom:1px solid var(--line)}.book{grid-template-columns:1fr}.book label{border-right:0;border-bottom:1px solid var(--line)}.fleet{grid-template-columns:1fr}}
+@media (max-width:480px){.wrap{width:calc(100% - 32px)}.cta{flex-direction:column}.cta .btn{width:100%}.nl .btn{display:none}.logo{font-size:18px}.specs b{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="cbar"><span class="dot"></span><span data-ih="bar">Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Vermietung</span><a href="/work/" data-i="more">Mehr Projekte</a></div>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#"><i></i>NERO</a>
+    <div class="nl"><a href="#fleet" data-i="n1">Flotte</a><a href="#fleet" data-i="n2">Erlebnisse</a><a href="#fleet" data-i="n3">Kontakt</a>
+      <div class="lsw" role="group" aria-label="Sprache"><button type="button" data-lang="de"><span>DE</span></button><button type="button" data-lang="en"><span>EN</span></button></div>
+      <a class="btn p sm" href="#book" data-i="nav_cta">Anfragen</a></div>
+  </nav>
+  <header class="hero">
+    <div class="word" aria-hidden="true">NERO</div>
+    <div class="top">
+      <div><span class="eyebrow" data-i="eyebrow">Supercar-Vermietung · München</span>
+        <h1 data-i="h1">Fahr, was andere nur posten.</h1>
+        <p class="sub" data-i="sub">Lamborghini, Ferrari, McLaren. Vor deine Tür geliefert, vollversichert, ab 24 Stunden.</p></div>
+      <div class="cta"><a class="btn p" href="#book" data-i="cta1">Fahrzeug anfragen</a><a class="btn g" href="#fleet" data-i="cta2">Flotte ansehen</a></div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="floor"></div><div class="sweep"></div>
+      <div class="car"><svg viewBox="0 100 1000 200" fill="none">
+        <defs>
+          <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3b3f"/><stop offset=".45" stop-color="#141416"/><stop offset="1" stop-color="#050505"/></linearGradient>
+          <linearGradient id="hl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <radialGradient id="rim" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2a2b2e"/><stop offset=".7" stop-color="#0c0c0d"/><stop offset="1" stop-color="#1d1e20"/></radialGradient>
+        </defs>
+        <ellipse cx="510" cy="284" rx="440" ry="12" fill="#000" opacity=".85"/>
+        <path d="M982 230 C980 220 968 212 940 206 L868 194 C820 184 760 172 704 164 C676 150 640 136 600 130 L520 128 C470 128 420 136 372 150 L250 166 C200 170 150 172 112 176 C90 178 76 186 72 198 L70 236 C70 240 74 244 80 244 L166 244 A64 64 0 0 1 294 244 L726 244 A64 64 0 0 1 854 244 L962 244 C976 244 984 238 982 230 Z" fill="url(#body)" stroke="#2c2d31" stroke-width="1.5"/>
+        <path d="M694 164 C668 152 636 140 600 136 L522 134 C486 134 452 140 420 150 L468 166 Z" fill="#0b0c0e" stroke="#3a3c41" stroke-width="1.2"/>
+        <path d="M560 135 L572 166" stroke="#2d2f33" stroke-width="2"/>
+        <path d="M120 180 L250 170 C330 162 410 146 500 140 L610 140 C680 150 760 170 900 198" stroke="url(#hl)" stroke-width="2" opacity=".8"/>
+        <path d="M402 178 L520 172 L476 214 L370 214 Z" fill="#050505" stroke="#26272b"/>
+        <path d="M402 178 L520 172" stroke="#e3172a" stroke-width="2" opacity=".8"/>
+        <path d="M898 204 L966 218" stroke="#e3172a" stroke-width="4" stroke-linecap="round"/>
+        <path d="M76 196 L120 186" stroke="#e3172a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M84 176 L150 172" stroke="#3a3b3f" stroke-width="3" stroke-linecap="round"/>
+        <path d="M300 236 L720 236" stroke="#e3172a" stroke-width="1.2" opacity=".55"/>
+        <g><circle cx="230" cy="244" r="54" fill="#030303"/><circle cx="230" cy="244" r="41" fill="url(#rim)" stroke="#3b3c40" stroke-width="2"/><g stroke="#4a4b50" stroke-width="5" stroke-linecap="round"><path d="M230 210v68M196 244h68M206 220l48 48M254 220l-48 48"/></g><circle cx="230" cy="244" r="15" fill="#e3172a" opacity=".9"/><circle cx="230" cy="244" r="6" fill="#111"/></g>
+        <g><circle cx="790" cy="244" r="54" fill="#030303"/><circle cx="790" cy="244" r="41" fill="url(#rim)" stroke="#3b3c40" stroke-width="2"/><g stroke="#4a4b50" stroke-width="5" stroke-linecap="round"><path d="M790 210v68M756 244h68M766 220l48 48M814 220l-48 48"/></g><circle cx="790" cy="244" r="15" fill="#e3172a" opacity=".9"/><circle cx="790" cy="244" r="6" fill="#111"/></g>
+      </svg></div>
+    </div>
+  </header>
+  <section class="specs">
+    <div><small data-i="sp1">Leistung</small><b>640<span>PS</span></b></div>
+    <div><small>0–100</small><b>2,9<span>s</span></b></div>
+    <div><small data-i="sp3">Spitze</small><b>325<span>km/h</span></b></div>
+    <div><small data-i="sp4">Ab</small><b>1.290<span data-i="sp4u">€ / Tag</span></b></div>
+  </section>
+  <form class="book" id="book" data-concept>
+    <label><span data-i="b1">Fahrzeug</span><b>Huracán EVO</b></label>
+    <label><span data-i="b2">Abholung</span><b data-i="b2v">Fr, 19. Dez · 10:00</b></label>
+    <label><span data-i="b3">Dauer</span><b data-i="b3v">48 Stunden</b></label>
+    <button class="btn p" type="submit" data-i="b4">Verfügbarkeit prüfen</button>
+    <span class="cnote" hidden data-i="cnote">Konzeptseite: Hier wird nichts gebucht oder gespeichert.</span>
+  </form>
+  <section class="fleet" id="fleet">
+    <div><small data-i="f1s">V10 · Allrad</small><h3>Lamborghini Huracán EVO</h3><p data-i="f1p">Der Klassiker für den ersten Supercar-Tag.</p><b>1.290 € <span data-i="pd">/ Tag</span></b></div>
+    <div><small data-i="f2s">V6 Hybrid</small><h3>Ferrari 296 GTB</h3><p data-i="f2p">830 PS, leise durch die Stadt, laut auf der Landstraße.</p><b>1.490 € <span data-i="pd">/ Tag</span></b></div>
+    <div><small data-i="f3s">V8 · Biturbo</small><h3>McLaren 750S</h3><p data-i="f3p">Leicht, brutal, präzise. Nur für Fahrer mit Erfahrung.</p><b>1.690 € <span data-i="pd">/ Tag</span></b></div>
+  </section>
+  <div class="foot"><span data-ih="foot">Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Preise fiktiv</span><span><a href="/impressum" data-i="imp">Impressum</a> · <a href="/datenschutz" data-i="priv">Datenschutz</a></span></div>
+</div>
+<script>
+window.I18N={
+de:{_title:"NERO Supercars · Vermietung (Konzept)",bar:'Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Vermietung',more:"Mehr Projekte",n1:"Flotte",n2:"Erlebnisse",n3:"Kontakt",nav_cta:"Anfragen",eyebrow:"Supercar-Vermietung · München",h1:"Fahr, was andere nur posten.",sub:"Lamborghini, Ferrari, McLaren. Vor deine Tür geliefert, vollversichert, ab 24 Stunden.",cta1:"Fahrzeug anfragen",cta2:"Flotte ansehen",sp1:"Leistung",sp3:"Spitze",sp4:"Ab",sp4u:"€ / Tag",b1:"Fahrzeug",b2:"Abholung",b2v:"Fr, 19. Dez · 10:00",b3:"Dauer",b3v:"48 Stunden",b4:"Verfügbarkeit prüfen",cnote:"Konzeptseite: Hier wird nichts gebucht oder gespeichert.",f1s:"V10 · Allrad",f1p:"Der Klassiker für den ersten Supercar-Tag.",f2s:"V6 Hybrid",f2p:"830 PS, leise durch die Stadt, laut auf der Landstraße.",f3s:"V8 · Biturbo",f3p:"Leicht, brutal, präzise. Nur für Fahrer mit Erfahrung.",pd:"/ Tag",foot:'Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Preise fiktiv',imp:"Impressum",priv:"Datenschutz"},
+en:{_title:"NERO Supercars · Rental (concept)",bar:'Concept project by <b>Jan-Louis Bolze</b> · fictional brand, not a real rental company',more:"More projects",n1:"Fleet",n2:"Experiences",n3:"Contact",nav_cta:"Enquire",eyebrow:"Supercar rental · Munich",h1:"Drive what others only post.",sub:"Lamborghini, Ferrari, McLaren. Delivered to your door, fully insured, from 24 hours.",cta1:"Request a car",cta2:"View the fleet",sp1:"Power",sp3:"Top speed",sp4:"From",sp4u:"€ / day",b1:"Car",b2:"Pick-up",b2v:"Fri, 19 Dec · 10:00",b3:"Duration",b3v:"48 hours",b4:"Check availability",cnote:"Concept page: nothing is booked or stored here.",f1s:"V10 · AWD",f1p:"The classic for your first supercar day.",f2s:"V6 hybrid",f2p:"830 hp, quiet in town, loud on the open road.",f3s:"V8 · twin-turbo",f3p:"Light, brutal, precise. Experienced drivers only.",pd:"/ day",foot:'Concept · design &amp; build: <a href="/">Jan-Louis Bolze</a> · prices fictional',imp:"Imprint",priv:"Privacy"}};
+</script>
+<script src="/work/concept.js"></script>
+</body>
+</html>
