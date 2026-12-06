@@ -3,504 +3,360 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aurelian Longevity · Klinik-Website (Konzept)</title>
+<title>Aurelian · Longevity-Klinik Hamburg (Konzept)</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#f4f3ef">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/work/fonts/fonts.css">
 <link rel="stylesheet" href="/work/concept.css">
+<link rel="stylesheet" href="/work/motion.css">
 <style>
-/* VOICE: a quiet private clinic; precise, unhurried, never salesy
-   IDEA: life as structure: a slowly turning brass DNA helix as the hero object, data shown as calm instruments
-   COLOUR/TYPE: #f4efe6 ivory, #1d3a31 forest, #a8834e brass; Cormorant Garamond display, Jost body */
+/* Aurelian v2: references are the new preventive-health leaders (Neko Health, Function, Lanserhof):
+   warm white, very large calm type, short declarative sentences, a living "scan" as the hero object,
+   pastel light instead of clinical blue. Colour: #f4f3ef pearl, #121310 ink, #6e6d68 stone,
+   lilac #c9c2f0 / peach #f5c6b0 / mint #bfe3d3 only as light. Type: Instrument Serif + Geist. */
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--iv:#f4efe6;--iv2:#ebe4d8;--fo:#1d3a31;--fo2:#2c5246;--fo3:#14291f;--ink:#1b1f1c;--mute:#6b6a62;--br:#a8834e;--br2:#c9a26b;--line:rgba(29,58,49,.16);--lsw-on:#f4efe6}
-html{scroll-behavior:smooth}
-body{background:var(--iv);color:var(--ink);font:300 16px/1.65 "Jost",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--bg:#f4f3ef;--bg2:#ecebe5;--ink:#121310;--stone:#6e6d68;--line:rgba(18,19,16,.1);--li:#c9c2f0;--pe:#f5c6b0;--mi:#bfe3d3;--lsw-on:#f4f3ef;--cur:#121310;--cur-ink:#f4f3ef;--cur-blend:normal;--cur-font:"Geist"}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.wrap{width:min(1240px,100% - 48px);margin:0 auto}
-.serif{font-family:"Cormorant Garamond",serif}
-/* nav */
-.navw{position:sticky;top:0;z-index:100;background:rgba(244,239,230,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:80px}
-.nl,.nr{display:flex;align-items:center;gap:28px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:400}
-.nr{justify-content:flex-end}
-.nl a,.nr a.t{color:var(--mute);transition:color .3s}
-.nl a:hover,.nr a.t:hover{color:var(--fo)}
-.nr .lsw{color:var(--fo)}
-.logo{text-align:center;color:var(--fo)}
-.logo b{display:block;font:500 27px/1 "Cormorant Garamond",serif;letter-spacing:.24em;text-transform:uppercase;padding-left:.24em}
-.logo span{display:block;font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--br);margin-top:6px;padding-left:.42em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;transition:background .35s,color .35s,border-color .35s;cursor:pointer;border:0;font-family:inherit}
-.btn.p{background:var(--fo);color:var(--iv)}
-.btn.p:hover{background:var(--fo2)}
-.btn.g{border:1px solid var(--fo);color:var(--fo);background:transparent}
-.btn.g:hover{background:var(--fo);color:var(--iv)}
-.btn.b{background:var(--br);color:#fff}
-.btn.b:hover{background:#957242}
-.btn.sm{height:42px;padding:0 18px;font-size:11.5px}
-.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--br)}
-.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
-h2{font:400 clamp(38px,4.4vw,62px)/1.04 "Cormorant Garamond",serif;color:var(--fo);letter-spacing:-.01em;margin-top:18px}
-h2 em{font-style:italic;color:var(--br)}
-.lead{font-size:18px;color:var(--mute);max-width:34em;margin-top:20px}
-section{padding:120px 0}
-/* hero */
-.hero{display:grid;grid-template-columns:1fr 1.02fr;gap:56px;align-items:center;padding:64px 0 96px}
-h1{font:400 clamp(50px,5.8vw,86px)/1 "Cormorant Garamond",serif;letter-spacing:-.015em;color:var(--fo);margin:24px 0 28px}
-h1 em{font-style:italic;color:var(--br)}
-.sub{font-size:18px;color:var(--mute);max-width:29em}
-.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
-.loc{display:flex;gap:26px;flex-wrap:wrap;margin-top:38px;font-size:13px;color:var(--mute)}
-.loc span{display:flex;align-items:center;gap:8px}
-.loc span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--br)}
-.dna{position:relative;aspect-ratio:1/1.08;background:radial-gradient(120% 90% at var(--mx,70%) var(--my,30%),#2f5a4c 0%,var(--fo) 42%,var(--fo3) 100%);overflow:hidden;color:var(--iv);isolation:isolate}
-.dna canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.dna .rings{position:absolute;right:-45%;top:-45%;width:110%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 34px,rgba(168,131,78,.2) 34px 35px);-webkit-mask:radial-gradient(circle,#000 30%,transparent 72%);mask:radial-gradient(circle,#000 30%,transparent 72%);z-index:-1;opacity:.6}
-.dna .tag{position:absolute;left:28px;top:26px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--br2);display:flex;align-items:center;gap:10px}
-.dna .tag i{width:7px;height:7px;border-radius:50%;background:var(--br2);box-shadow:0 0 0 0 rgba(201,162,107,.6);animation:pulse 2.4s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(201,162,107,0)}100%{box-shadow:0 0 0 0 rgba(201,162,107,0)}}
-.dna .hint{position:absolute;right:28px;top:26px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,239,230,.5)}
-.glass{position:absolute;left:28px;bottom:28px;width:min(300px,calc(100% - 56px));padding:22px 24px;background:rgba(20,41,31,.42);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(244,239,230,.16)}
-.glass small{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--br2)}
-.glass .age{display:flex;align-items:flex-end;gap:14px;margin-top:10px}
-.glass .age b{font:400 84px/.8 "Cormorant Garamond",serif;letter-spacing:-.03em}
-.glass .age span{font-size:13px;line-height:1.4;color:rgba(244,239,230,.72);padding-bottom:8px}
-.glass .age span s{text-decoration:none;color:var(--br2)}
-.glass .bar{position:relative;height:2px;background:rgba(244,239,230,.18);margin:18px 0 6px}
-.glass .bar i{position:absolute;left:0;top:0;height:2px;width:0;background:var(--br2);transition:width 1.6s cubic-bezier(.2,.7,.2,1) .4s}
-.glass .bar.in i{width:58%}
-.glass .nt{font-size:10.5px;color:rgba(244,239,230,.45);letter-spacing:.04em}
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats div{padding:40px 28px;border-right:1px solid var(--line)}
-.stats div:last-child{border-right:0}
-.stats b{display:block;font:400 64px/1 "Cormorant Garamond",serif;color:var(--fo);letter-spacing:-.02em}
-.stats span{display:block;margin-top:10px;font-size:14px;color:var(--mute);max-width:14em}
-/* approach */
-.appr{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end}
-.appr p{font-size:18px;color:var(--mute)}
-.appr p+p{margin-top:18px}
-/* diagnostics */
-.diag{background:var(--fo);color:var(--iv)}
-.diag h2{color:var(--iv)}
-.diag .lead{color:rgba(244,239,230,.7)}
-.dgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:stretch;margin-top:56px}
-.dphoto{position:relative;overflow:hidden;min-height:520px}
-.dphoto img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
-.dphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(20,41,31,.75))}
-.metric{position:absolute;left:26px;right:26px;bottom:26px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:20px 22px;background:rgba(20,41,31,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(244,239,230,.16)}
-.metric small{display:block;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--br2)}
-.metric b{display:block;font:400 46px/1 "Cormorant Garamond",serif;margin-top:8px;transition:opacity .35s}
-.metric em{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border:1px solid rgba(201,162,107,.6);color:var(--br2);white-space:nowrap}
-.tabs{display:flex;gap:0;border-bottom:1px solid rgba(244,239,230,.18)}
-.tabs button{flex:1;background:none;border:0;color:rgba(244,239,230,.55);font:400 12px/1 "Jost",sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:18px 6px;cursor:pointer;position:relative;transition:color .3s}
-.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--br2);transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.tabs button[aria-selected="true"]{color:var(--iv)}
-.tabs button[aria-selected="true"]::after{transform:none}
-.tabs button:hover{color:var(--iv)}
-.tpanel{padding-top:34px}
-.tpanel h3{font:400 36px/1.1 "Cormorant Garamond",serif}
-.tpanel p{color:rgba(244,239,230,.7);margin-top:12px;max-width:30em}
-.tpanel ul{list-style:none;margin-top:26px;border-top:1px solid rgba(244,239,230,.14)}
-.tpanel li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid rgba(244,239,230,.14);font-size:15px;opacity:0;transform:translateX(10px);animation:li .6s cubic-bezier(.2,.7,.2,1) forwards}
-.tpanel li span{color:rgba(244,239,230,.5);font-size:13px}
-@keyframes li{to{opacity:1;transform:none}}
-/* programmes */
-.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
-.card{position:relative;padding:40px 36px 36px;border:1px solid var(--line);background:rgba(255,255,255,.35);display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
-.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(29,58,49,.35)}
-.card small{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--br)}
-.card h3{font:400 42px/1 "Cormorant Garamond",serif;color:var(--fo);margin:14px 0 10px}
-.card p{font-size:15px;color:var(--mute)}
-.card ul{list-style:none;margin:26px 0 30px;flex:1}
-.card li{display:flex;gap:12px;padding:9px 0;font-size:14.5px;border-top:1px solid var(--line)}
-.card li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border:1px solid var(--br);transform:rotate(45deg)}
-.card .pr{font:400 30px/1 "Cormorant Garamond",serif;color:var(--fo);margin-bottom:22px}
-.card .pr span{font:300 13px "Jost",sans-serif;color:var(--mute);margin-left:6px}
-.card.f{background:var(--fo);color:var(--iv);border-color:var(--fo)}
-.card.f h3,.card.f .pr{color:var(--iv)}
-.card.f p,.card.f .pr span{color:rgba(244,239,230,.7)}
-.card.f li{border-color:rgba(244,239,230,.14)}
-.card.f small{color:var(--br2)}
-.card.f .badge{position:absolute;top:-1px;right:28px;background:var(--br);color:#fff;font-size:10px;letter-spacing:.24em;text-transform:uppercase;padding:7px 12px}
-/* house */
-.house{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;margin-top:56px}
-.ph{position:relative;overflow:hidden}
-.ph img{width:100%;height:112%;object-fit:cover;position:absolute;inset:-6% 0;will-change:transform}
-.ph.a{height:620px}
-.ph.b{height:620px}
-.ph figcaption{position:absolute;left:22px;bottom:20px;z-index:2;color:#fff;font-size:11px;letter-spacing:.26em;text-transform:uppercase;text-shadow:0 1px 12px rgba(0,0,0,.4)}
-.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
-.feat h4{font:400 26px/1.15 "Cormorant Garamond",serif;color:var(--fo);margin-bottom:8px}
-.feat p{font-size:15px;color:var(--mute)}
-.feat div{border-top:1px solid var(--br);padding-top:20px}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;position:relative}
-.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:var(--line)}
-.steps .ln{position:absolute;left:0;top:27px;height:1px;width:0;background:var(--br);transition:width 2.2s cubic-bezier(.2,.7,.2,1)}
-.steps.in .ln{width:100%}
-.step{padding-right:28px;position:relative}
-.step i{display:grid;place-items:center;width:55px;height:55px;border-radius:50%;background:var(--iv);border:1px solid var(--br);font:italic 400 24px "Cormorant Garamond",serif;color:var(--br);position:relative}
-.step h4{font:400 28px/1.1 "Cormorant Garamond",serif;color:var(--fo);margin:26px 0 8px}
-.step p{font-size:15px;color:var(--mute)}
-/* faq */
-.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
+.wrap{width:min(1360px,100% - 64px);margin:0 auto}
+.k{font:500 12px/1 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);display:inline-flex;align-items:center;gap:10px}
+.k i{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--li),var(--pe))}
+h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(46px,6vw,104px);line-height:.95;letter-spacing:-.02em}
+h2 em{font-style:italic}
+.lead{font-size:19px;color:#45463f;max-width:30em;line-height:1.55}
+.pill{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 26px;border-radius:999px;background:var(--ink);color:var(--bg);font:500 15px "Geist",sans-serif;border:0;cursor:pointer;transition:background .3s}
+.pill:hover{background:#2a2b26}
+.pill.o{background:rgba(255,255,255,.55);color:var(--ink);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pill svg{width:16px;height:16px}
+.aura{position:absolute;inset:-10%;overflow:hidden;pointer-events:none;filter:blur(70px) saturate(1.05);opacity:.9}
+.aura b{position:absolute;border-radius:50%;mix-blend-mode:multiply;animation:drift 22s ease-in-out infinite alternate}
+.aura b:nth-child(1){width:48vw;height:48vw;left:48%;top:4%;background:var(--li)}
+.aura b:nth-child(2){width:40vw;height:40vw;left:62%;top:38%;background:var(--pe);animation-duration:26s;animation-delay:-6s}
+.aura b:nth-child(3){width:36vw;height:36vw;left:30%;top:48%;background:var(--mi);animation-duration:30s;animation-delay:-12s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-6vw,4vh) scale(1.12)}100%{transform:translate(4vw,-5vh) scale(.92)}}
+#pre{background:var(--bg);display:grid;place-items:center;overflow:hidden}
+#pre .aura{opacity:.7}
+.pre-w{position:relative;font-family:"Instrument Serif",serif;font-size:clamp(56px,9vw,150px);letter-spacing:-.02em}
+.pre-w em{font-style:italic}
+.pre-m{position:absolute;left:32px;right:32px;bottom:28px;display:flex;justify-content:space-between;font:500 12px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--stone)}
+.pre-b{position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--li),var(--pe),var(--mi))}
+.cbar{position:relative;z-index:60}
+.nav{position:fixed;left:16px;right:16px;top:14px;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 24px;border-radius:999px;transition:background .4s,box-shadow .4s,transform .5s cubic-bezier(.16,1,.3,1)}
+.nav.sc{background:rgba(244,243,239,.72);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(18,19,16,.25)}
+.nav.hide{transform:translateY(-140%)}
+.wm{font-family:"Instrument Serif",serif;font-size:28px;letter-spacing:-.01em;line-height:1}
+.links{display:flex;gap:30px;font-size:14.5px;color:#45463f}
+.links a:hover{color:var(--ink)}
+.nr{display:flex;align-items:center;gap:12px}
+.nr .lsw{color:var(--ink)}
+.nr .pill{height:44px;padding:0 20px;font-size:14px}
+#scan{position:relative;height:640vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hero{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:0 32px 44px}
+.hero h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(64px,10vw,180px);line-height:.88;letter-spacing:-.03em;max-width:9.5em}
+.hero h1 em{font-style:italic}
+.hrow{display:grid;grid-template-columns:1.1fr 1fr auto;gap:40px;align-items:end;margin-top:34px}
+.hrow p{font-size:18px;color:#45463f;max-width:28em}
+.hstats{position:absolute;right:32px;top:110px;z-index:2;display:grid;gap:10px;text-align:right}
+.hstats div{font:500 12px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+.hstats b{color:var(--ink);font-weight:500}
+.chap{position:absolute;z-index:2;left:32px;top:50%;transform:translateY(-50%);max-width:470px;opacity:0;visibility:hidden}
+.chap.r{left:auto;right:32px;text-align:right}
+.chap.r .lead{margin-left:auto}
+.chap h2{font-size:clamp(44px,5vw,88px);margin:18px 0 20px}
+.chap .lead{font-size:18px}
+.chap .val{display:flex;gap:28px;margin-top:26px;font:500 12px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+.chap.r .val{justify-content:flex-end}
+.chap .val b{display:block;font:400 44px/1 "Instrument Serif",serif;letter-spacing:-.01em;color:var(--ink);text-transform:none;margin-bottom:6px}
+.score{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;opacity:0;pointer-events:none}
+.score b{display:block;font:400 clamp(110px,14vw,220px)/.85 "Instrument Serif",serif;letter-spacing:-.04em}
+.score span{font:500 12px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--stone)}
+.prog{position:absolute;z-index:2;left:32px;right:32px;bottom:26px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;opacity:0}
+.prog div{font:500 11px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+.prog div i{display:block;height:2px;background:var(--line);margin-bottom:10px;position:relative;overflow:hidden}
+.prog div i s{position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.mods{padding:170px 0 120px;position:relative}
+.mhead{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.mgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;margin-top:90px}
+.mod{position:relative;border-radius:22px;overflow:hidden;background:#fff}
+.mod .im{position:relative;overflow:hidden}
+.mod img{width:100%;height:100%;object-fit:cover}
+.mod .tx{padding:26px 28px 30px}
+.mod .no{font:500 12px "Geist Mono",monospace;color:var(--stone);letter-spacing:.06em}
+.mod h3{font:400 38px/1 "Instrument Serif",serif;letter-spacing:-.01em;margin:12px 0 10px}
+.mod p{color:#55564f;font-size:15.5px;max-width:32em}
+.mod ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.mod li{font:500 11.5px "Geist Mono",monospace;letter-spacing:.04em;padding:7px 11px;border-radius:999px;background:var(--bg);color:#3c3d37}
+.m1{grid-column:1/8}.m1 .im{aspect-ratio:16/10}
+.m2{grid-column:8/13}.m2 .im{aspect-ratio:4/5}
+.m3{grid-column:1/6}.m3 .im{aspect-ratio:4/5}
+.m4{grid-column:6/13;align-self:end;background:linear-gradient(140deg,#fff 30%,#f3eefc)}
+.m4 .tx{padding:44px}
+.bars{display:grid;gap:14px;margin-top:28px}
+.bars div{display:grid;grid-template-columns:120px 1fr 54px;gap:14px;align-items:center;font-size:14px;color:#45463f}
+.bars i{height:8px;border-radius:9px;background:var(--bg2);overflow:hidden}
+.bars s{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--li),var(--pe));transform:scaleX(0);transform-origin:left}
+.bars b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.progs{padding:120px 0}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:70px}
+.tier{position:relative;border-radius:24px;padding:36px 34px;background:#fff;display:flex;flex-direction:column;min-height:560px;overflow:hidden;isolation:isolate}
+.tier::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(500px circle at var(--x,50%) var(--y,0%),rgba(201,194,240,.55),transparent 45%);opacity:0;transition:opacity .4s}
+.tier:hover::before{opacity:1}
+.tier.f{background:var(--ink);color:var(--bg)}
+.tier.f::before{background:radial-gradient(500px circle at var(--x,50%) var(--y,0%),rgba(245,198,176,.28),transparent 45%)}
+.tier small{font:500 12px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+.tier.f small,.tier.f p,.tier.f li{color:#bdbcb4}
+.tier h3{font:400 56px/1 "Instrument Serif",serif;letter-spacing:-.02em;margin:18px 0 10px}
+.tier p{color:#55564f;font-size:15.5px}
+.tier ul{list-style:none;margin:28px 0;display:grid;gap:12px;flex:1}
+.tier li{display:flex;gap:12px;font-size:15px;color:#3c3d37}
+.tier li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:linear-gradient(135deg,var(--li),var(--pe))}
+.tier .pr{font:400 46px/1 "Instrument Serif",serif;letter-spacing:-.01em;margin-bottom:22px}
+.tier .pr span{font:400 14px "Geist";color:var(--stone);margin-left:8px}
+.tier .pill{justify-content:center}
+.tier.f .pill{background:var(--bg);color:var(--ink)}
+.tier .tag{position:absolute;top:26px;right:26px;font:500 11px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--li),var(--pe));color:var(--ink)}
+.jour{padding:120px 0 140px;background:var(--bg2);border-radius:40px 40px 0 0}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:80px}
+.steps .ln{position:absolute;left:0;right:0;top:27px;height:1px;background:var(--line)}
+.steps .ln s{position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.step i{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font:400 24px "Instrument Serif",serif;font-style:italic}
+.step h4{font:400 34px/1.05 "Instrument Serif",serif;margin:28px 0 10px}
+.step p{color:#55564f;font-size:15.5px}
+.step span{display:block;margin-top:14px;font:500 11.5px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+.house{padding:140px 0 120px;background:var(--bg2)}
+.hgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;margin-top:70px}
+.hgrid figure{position:relative;border-radius:24px;overflow:hidden}
+.hgrid .a{aspect-ratio:4/3.4}.hgrid .b{aspect-ratio:4/5}
+.hgrid img{width:100%;height:100%;object-fit:cover}
+.hgrid figcaption{position:absolute;left:22px;bottom:20px;font:500 12px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.hfeat{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:70px}
+.hfeat div{border-top:1px solid var(--line);padding-top:22px}
+.hfeat h4{font:400 30px/1.05 "Instrument Serif",serif;margin-bottom:10px}
+.hfeat p{color:#55564f;font-size:15.5px}
+.fq{padding:140px 0;display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
 .acc{border-top:1px solid var(--line)}
 .acc>div{border-bottom:1px solid var(--line)}
-.acc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;padding:26px 0;text-align:left;cursor:pointer;font:400 25px/1.2 "Cormorant Garamond",serif;color:var(--fo)}
-.acc button::after{content:"";flex:none;width:12px;height:12px;border-right:1px solid var(--br);border-bottom:1px solid var(--br);transform:rotate(45deg) translate(-3px,-3px);transition:transform .4s}
-.acc button[aria-expanded="true"]::after{transform:rotate(225deg)}
-.acc .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
+.acc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;background:none;border:0;padding:26px 0;text-align:left;cursor:pointer;font:400 28px/1.15 "Instrument Serif",serif;color:var(--ink)}
+.acc button::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121310' stroke-width='1.6'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.acc button[aria-expanded="true"]::after{transform:rotate(45deg)}
+.acc .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1)}
 .acc button[aria-expanded="true"]+.ans{grid-template-rows:1fr}
-.acc .ans p{overflow:hidden;color:var(--mute);font-size:16px;max-width:38em}
+.acc .ans p{overflow:hidden;color:#55564f;max-width:38em}
 .acc button[aria-expanded="true"]+.ans p{padding-bottom:26px}
-/* contact */
-.contact{background:var(--fo3);color:var(--iv);position:relative;overflow:hidden}
-.contact::before{content:"";position:absolute;right:-20%;top:-60%;width:80%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 40px,rgba(168,131,78,.14) 40px 41px);-webkit-mask:radial-gradient(circle,#000 25%,transparent 70%);mask:radial-gradient(circle,#000 25%,transparent 70%)}
-.contact h2{color:var(--iv)}
-.contact .lead{color:rgba(244,239,230,.7)}
-.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:80px;position:relative}
+.contact{position:relative;margin:0 16px 16px;border-radius:40px;overflow:hidden;background:var(--ink);color:var(--bg);padding:140px 0}
+.contact .aura{opacity:.35;filter:blur(90px)}
+.contact .aura b{mix-blend-mode:screen}
+.cg{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end}
+.contact h2{font-size:clamp(56px,7.5vw,130px)}
+.contact .lead{color:#c9c8c0}
 form{display:grid;gap:14px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,239,230,.6);margin-bottom:8px}
-input,select{width:100%;height:54px;background:rgba(244,239,230,.05);border:1px solid rgba(244,239,230,.2);color:var(--iv);font:300 16px "Jost",sans-serif;padding:0 16px;border-radius:0;transition:border-color .3s}
-select option{color:#111}
-input:focus,select:focus{outline:none;border-color:var(--br2)}
-.cnote{font-size:13px;color:var(--br2);padding:12px 14px;border:1px solid rgba(201,162,107,.4)}
-.cinfo{margin-top:40px;display:grid;gap:14px;font-size:15px;color:rgba(244,239,230,.75)}
-.cinfo span{display:flex;gap:14px}
-.cinfo b{font-weight:400;color:var(--br2);min-width:7em;font-size:11px;letter-spacing:.24em;text-transform:uppercase;padding-top:4px}
-.foot{padding:30px 0;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.foot a{text-decoration:underline}
+.contact label{display:block;font:500 11.5px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#a6a59d;margin-bottom:8px}
+.contact input,.contact select{width:100%;height:56px;border-radius:14px;border:1px solid rgba(244,243,239,.16);background:rgba(244,243,239,.06);color:var(--bg);font:400 16px "Geist";padding:0 18px;outline:none;transition:border-color .3s}
+.contact input:focus,.contact select:focus{border-color:var(--li)}
+.contact select option{color:#111}
+.contact .pill{background:var(--bg);color:var(--ink);justify-content:center;height:58px}
+.cnote{font-size:13px;color:var(--pe)}
+.foot{padding:40px 0 30px}
+.fwm{font-family:"Instrument Serif",serif;font-size:21vw;line-height:.8;letter-spacing:-.04em;text-align:center;overflow:hidden}
+.fwm span{display:inline-block}
+.fmeta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:34px;font:500 11.5px "Geist Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--stone)}
+.fmeta a{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:980px){
-  nav{grid-template-columns:auto 1fr}.nl{display:none}.logo{text-align:left}.nr a.t{display:none}
-  .hero{grid-template-columns:1fr;gap:40px;padding:40px 0 72px}
-  section{padding:88px 0}
-  .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .appr,.dgrid,.faq,.cgrid{grid-template-columns:1fr;gap:40px}
-  .dphoto{min-height:420px}
-  .prog{grid-template-columns:1fr}
-  .house{grid-template-columns:1fr}.ph.a,.ph.b{height:420px}
-  .feat{grid-template-columns:1fr;gap:28px}
-  .steps{grid-template-columns:1fr 1fr;gap:40px 0}.steps::before,.steps .ln{display:none}
+  .wrap{width:calc(100% - 40px)}
+  .links{display:none}.nav{left:10px;right:10px}
+  .hero{padding:0 20px 34px}.hrow{grid-template-columns:1fr;gap:18px;margin-top:22px}.hrow .cta2{display:none}
+  .hstats{display:none}
+  .chap,.chap.r{left:20px;right:20px;top:auto;bottom:90px;transform:none;text-align:left;max-width:none}
+  .chap.r .lead{margin-left:0}.chap.r .val{justify-content:flex-start}
+  .chap::before{content:"";position:absolute;inset:-60px -20px -90px;background:linear-gradient(to bottom,rgba(244,243,239,0),rgba(244,243,239,.9) 38%);z-index:-1;pointer-events:none}
+  .prog{left:20px;right:20px}.prog div{font-size:0}
+  .mhead,.cg,.fq{grid-template-columns:1fr;gap:30px}
+  .mgrid{grid-template-columns:1fr;margin-top:50px}.m1,.m2,.m3,.m4{grid-column:auto}
+  .tiers{grid-template-columns:1fr}.tier{min-height:0}
+  .steps{grid-template-columns:1fr 1fr;gap:44px 24px}.steps .ln{display:none}
+  .hgrid,.hfeat{grid-template-columns:1fr}
+  .mods{padding:110px 0 80px}
 }
-@media (max-width:520px){
-  .wrap{width:calc(100% - 32px)}
-  .cta{flex-direction:column}.cta .btn{width:100%}
-  .nr .btn{display:none}.logo b{font-size:21px}
-  .dna{aspect-ratio:1/1.18}.dna .hint{display:none}
-  .glass{left:16px;bottom:16px;padding:18px}.glass .age b{font-size:68px}
-  .stats b{font-size:48px}.stats div{padding:28px 16px}
-  .steps{grid-template-columns:1fr}
-  .f2{grid-template-columns:1fr}
-  .tabs button{font-size:10.5px;letter-spacing:.1em}
-  .metric b{font-size:36px}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:560px){.nr .pill{display:none}.f2{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.contact{border-radius:28px;padding:90px 0}.bars div{grid-template-columns:96px 1fr 44px}}
+@media (prefers-reduced-motion:reduce){.aura b{animation:none}}
 </style>
 </head>
 <body>
+<div id="pre" data-out="fade"><div class="aura"><b></b><b></b><b></b></div><div class="pre-w" data-pre-fade>Aure<em>lian</em></div><div class="pre-m" data-pre-fade><span data-i="pre">Longevity-Klinik · Hamburg</span><span data-pre-count>000</span></div><i class="pre-b" data-pre-bar></i></div>
 <div class="cbar"><span class="dot"></span><span data-ih="bar">Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Klinik, keine echte Praxis</span><a href="/work/" data-i="more">Mehr Projekte</a></div>
-<div class="navw"><div class="wrap">
-  <nav>
-    <div class="nl"><a href="#diag" data-i="n1">Diagnostik</a><a href="#prog" data-i="n2">Programme</a><a href="#haus" data-i="n3">Das Haus</a></div>
-    <a class="logo" href="#"><b>Aurelian</b><span>Longevity · Hamburg</span></a>
-    <div class="nr"><a class="t" href="#faq" data-i="n4">FAQ</a><div class="lsw" role="group" aria-label="Sprache"><button type="button" data-lang="de"><span>DE</span></button><button type="button" data-lang="en"><span>EN</span></button></div><a class="btn p sm" href="#kontakt" data-i="nav_cta">Termin</a></div>
-  </nav>
-</div></div>
+<header class="nav" id="nav">
+  <a class="wm" href="#scan">Aurelian</a>
+  <nav class="links"><a href="#diag" data-i="n1">Diagnostik</a><a href="#programme" data-i="n2">Programme</a><a href="#haus" data-i="n3">Das Haus</a><a href="#faq">FAQ</a></nav>
+  <div class="nr"><div class="lsw" role="group" aria-label="Sprache"><button type="button" data-lang="de"><span>DE</span></button><button type="button" data-lang="en"><span>EN</span></button></div><a class="pill" href="#kontakt" data-magnetic=".25"><span data-magnetic-inner data-i="cta">Termin</span></a></div>
+</header>
 
-<div class="wrap">
-  <header class="hero">
-    <div>
-      <span class="eyebrow" data-i="eyebrow">Longevity- &amp; Performance-Medizin</span>
-      <h1 data-ih="h1">Länger leben ist eine Entscheidung. <em>Besser leben auch.</em></h1>
-      <p class="sub" data-i="sub">Präzisionsdiagnostik, ein persönliches Ärzteteam und ein Plan, der mit Ihnen wächst. Für Menschen, die ihre Gesundheit wie ihr wichtigstes Investment behandeln.</p>
-      <div class="cta"><a class="btn p" href="#kontakt" data-i="cta1">Erstgespräch vereinbaren</a><a class="btn g" href="#prog" data-i="cta2">Programme ansehen</a></div>
-      <div class="loc"><span data-i="l1">Hamburg-Harvestehude</span><span data-i="l2">Termine innerhalb von 7 Tagen</span><span data-i="l3">Privat &amp; Selbstzahler</span></div>
-    </div>
-    <div class="dna" id="dna">
-      <div class="rings"></div>
-      <canvas id="dcv" aria-hidden="true"></canvas>
-      <span class="tag"><i></i><span data-i="tag">Epigenetische Uhr</span></span>
-      <span class="hint" data-i="hint">Maus bewegen</span>
-      <div class="glass" role="img" aria-label="Beispiel-Auswertung">
-        <small data-i="g1">Biologisches Alter</small>
-        <div class="age"><b data-count="34">34</b><span data-ih="g2">Jahre<br><s>7 Jahre jünger</s> als kalendarisch</span></div>
-        <div class="bar" data-rv><i></i></div>
-        <span class="nt" data-i="nt">Beispielwerte · keine echten Patientendaten</span>
+<main>
+<section id="scan">
+  <div class="stage" id="stage">
+    <div class="aura"><b></b><b></b><b></b></div>
+    <canvas id="cv" aria-label="Partikel-Visualisierung"></canvas>
+    <div class="hstats" id="hstats" data-intro><div><b>60</b> <span data-i="hs1">Minuten Scan</span></div><div><b>120</b> <span data-i="hs2">Biomarker</span></div><div><b data-i="hs3b">Am selben Tag</b> <span data-i="hs3">Ergebnisse</span></div></div>
+    <div class="hero" id="hero">
+      <span class="k" data-intro><i></i><span data-i="eyebrow">Longevity-Klinik · Hamburg</span></span>
+      <h1 data-split data-intro data-ih="h1" style="margin-top:22px">Gesundheit, die <em>vorausdenkt.</em></h1>
+      <div class="hrow">
+        <p data-intro data-i="sub">Ein Termin, 120 Biomarker und ein Ärzteteam, das Ihre Werte über Jahre begleitet. Damit Sie Veränderungen sehen, bevor Sie sie spüren.</p>
+        <div data-intro><a class="pill" href="#kontakt" data-magnetic><span data-magnetic-inner data-i="cta1">Erstgespräch vereinbaren</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="cta2" data-intro><a class="pill o" href="#diag" data-i="cta2">So läuft der Scan</a></div>
       </div>
     </div>
-  </header>
-
-  <div class="stats">
-    <div data-rv><b data-count="120">120</b><span data-i="s1">Biomarker an einem einzigen Vormittag</span></div>
-    <div data-rv="2"><b data-count="7">7</b><span data-i="s2">Tage bis zu Ihrem ersten Termin</span></div>
-    <div data-rv="3"><b data-count="40">40</b><span data-i="s3">Mitglieder pro Arzt, nicht mehr</span></div>
-    <div data-rv="4"><b data-count="4">4</b><span data-i="s4">Diagnostik-Runden pro Jahr</span></div>
+    <div class="chap" data-a=".09" data-b=".26"><span class="k"><i></i>01 · <span data-i="c1k">Zelle</span></span><h2 data-ih="c1h">Alles beginnt <em>im Kleinen.</em></h2><p class="lead" data-i="c1p">Entzündung, Stoffwechsel, Hormone: Wir messen dort, wo Veränderungen anfangen, lange bevor sie Symptome machen.</p></div>
+    <div class="chap r" data-a=".28" data-b=".45"><span class="k"><i></i>02 · <span data-i="c2k">Epigenetik</span></span><h2 data-ih="c2h">Ihr biologisches <em>Alter.</em></h2><p class="lead" data-i="c2p">Die epigenetische Uhr zeigt, wie schnell Ihr Körper altert, und welche Gewohnheiten das messbar verändern.</p><div class="val"><div><b>−7</b><span data-i="v2">Jahre, Beispiel</span></div></div></div>
+    <div class="chap" data-a=".47" data-b=".64"><span class="k"><i></i>03 · <span data-i="c3k">Herz &amp; Gefäße</span></span><h2 data-ih="c3h">Ihr Herz, <em>in drei Zahlen.</em></h2><p class="lead" data-i="c3p">Kalk-Score, ApoB und VO₂max gehören zu den aussagekräftigsten Markern für ein langes, aktives Leben.</p><div class="val"><div><b>0</b><span>Agatston</span></div><div><b>68</b><span>ApoB mg/dl</span></div><div><b>52</b><span>VO₂max</span></div></div></div>
+    <div class="chap r" data-a=".66" data-b=".82"><span class="k"><i></i>04 · <span data-i="c4k">Schlaf</span></span><h2 data-ih="c4h">Erholung, <em>gemessen.</em></h2><p class="lead" data-i="c4p">Zwei Wochen Messung zu Hause: Schlafphasen, Herzfrequenzvariabilität, Rhythmus. Ausgewertet von Schlafmedizinern.</p></div>
+    <div class="score" id="score"><b id="scoreN">0</b><span data-i="sc">Ihr Longevity-Score · Beispiel</span></div>
+    <div class="prog" id="prog"><div><i><s></s></i><span data-i="c1k">Zelle</span></div><div><i><s></s></i><span data-i="c2k">Epigenetik</span></div><div><i><s></s></i><span data-i="c3k">Herz &amp; Gefäße</span></div><div><i><s></s></i><span data-i="c4k">Schlaf</span></div><div><i><s></s></i><span data-i="c5k">Score</span></div></div>
   </div>
+</section>
 
-  <section class="appr">
-    <div data-rv>
-      <span class="eyebrow" data-i="a_e">Unser Ansatz</span>
-      <h2 data-ih="a_h">Medizin, die nicht wartet, <em>bis etwas passiert.</em></h2>
-    </div>
-    <div data-rv="2">
-      <p data-i="a_p1">Klassische Medizin reagiert auf Symptome. Wir messen früh, erkennen Trends Jahre bevor sie spürbar werden, und übersetzen Daten in einen Plan, den Sie im Alltag wirklich leben.</p>
-      <p data-i="a_p2">Ein Arzt kennt Ihre Werte, Ihre Ziele und Ihren Kalender. Ohne Wartezimmer, ohne Callcenter.</p>
-    </div>
-  </section>
-</div>
-
-<section class="diag" id="diag">
+<section class="mods" id="diag">
   <div class="wrap">
-    <div data-rv>
-      <span class="eyebrow" data-i="d_e">Diagnostik</span>
-      <h2 data-ih="d_h">Ein Vormittag. <em>Das vollständige Bild.</em></h2>
-      <p class="lead" data-i="d_p">Vier Bereiche, ein Termin, ein Bericht, den Sie verstehen. Wählen Sie einen Bereich.</p>
-    </div>
-    <div class="dgrid">
-      <div class="dphoto" data-rv>
-        <img src="img/lab.webp" alt="" data-px loading="lazy">
-        <div class="metric"><div><small id="mk">ApoB</small><b id="mv">68 mg/dl</b></div><em id="me" data-i="opt">Optimal</em></div>
-      </div>
-      <div data-rv="2">
-        <div class="tabs" role="tablist">
-          <button role="tab" aria-selected="true" data-t="0" data-i="t0">Blut</button>
-          <button role="tab" aria-selected="false" data-t="1" data-i="t1">Bildgebung</button>
-          <button role="tab" aria-selected="false" data-t="2" data-i="t2">Leistung</button>
-          <button role="tab" aria-selected="false" data-t="3" data-i="t3">Schlaf</button>
-        </div>
-        <div class="tpanel" id="tp" role="tabpanel"></div>
-      </div>
+    <div class="mhead"><div><span class="k"><i></i><span data-i="m_k">Diagnostik</span></span><h2 data-split data-ih="m_h" style="margin-top:22px">Ein Vormittag.<br><em>Das ganze Bild.</em></h2></div><p class="lead" data-reveal data-i="m_p">Vier Bereiche, ein Besuch, ein Bericht in klarer Sprache. Danach wissen Sie, wo Sie stehen und was als Nächstes zählt.</p></div>
+    <div class="mgrid">
+      <article class="mod m1" data-reveal><div class="im"><img src="img/scan.webp" alt="Heller Scan-Raum mit Ganzkörper-Scanner" data-gl loading="lazy"></div><div class="tx"><span class="no">01</span><h3 data-i="m1h">Ganzkörper-Bildgebung</h3><p data-i="m1p">MRT ohne Strahlung, Herz-CT und DEXA für Knochen und Muskeln. Strukturen sehen, bevor sie Beschwerden machen.</p><ul><li>3T-MRT</li><li data-i="m1t2">Kalk-Score</li><li>DEXA</li></ul></div></article>
+      <article class="mod m2" data-reveal data-delay=".1"><div class="im"><img src="img/lab.webp" alt="Blutproben in einem hellen Labor" data-gl loading="lazy"></div><div class="tx"><span class="no">02</span><h3 data-i="m2h">120 Biomarker</h3><p data-i="m2p">Weit mehr als das Standard-Blutbild, inklusive epigenetischer Uhr.</p></div></article>
+      <article class="mod m3" data-reveal><div class="im"><img src="img/consult.webp" alt="Ärztin im Gespräch mit einem Klienten" data-gl loading="lazy"></div><div class="tx"><span class="no">03</span><h3 data-i="m3h">Ihr Ärzteteam</h3><p data-i="m3p">90 Minuten Ergebnisgespräch, danach per Direktnachricht erreichbar.</p></div></article>
+      <article class="mod m4" data-reveal data-delay=".1"><div class="tx"><span class="no">04</span><h3 data-i="m4h">Ein Bericht, den Sie verstehen.</h3><p data-i="m4p">Jeder Wert eingeordnet, priorisiert und mit einer konkreten Empfehlung. Beispielauswertung:</p>
+        <div class="bars" id="bars"><div><span>ApoB</span><i><s style="--w:.42"></s></i><b>68</b></div><div><span>HbA1c</span><i><s style="--w:.36"></s></i><b>5,1</b></div><div><span>VO₂max</span><i><s style="--w:.84"></s></i><b>52</b></div><div><span data-i="b4">HRV nachts</span><i><s style="--w:.7"></s></i><b>71</b></div></div></div></article>
     </div>
   </div>
 </section>
 
-<section id="prog">
+<section class="progs" id="programme">
   <div class="wrap">
-    <div data-rv>
-      <span class="eyebrow" data-i="p_e">Programme</span>
-      <h2 data-ih="p_h">Drei Wege. <em>Ein Ziel.</em></h2>
-    </div>
-    <div class="prog">
-      <div class="card" data-rv>
-        <small data-i="p1s">Einstieg</small><h3>Assessment</h3>
-        <p data-i="p1p">Der vollständige Status quo an einem Tag.</p>
-        <ul data-ih="p1l"><li>120 Biomarker &amp; epigenetische Uhr</li><li>Ganzkörper-MRT</li><li>VO₂max &amp; Körperzusammensetzung</li><li>90 Minuten Arztgespräch</li></ul>
-        <div class="pr" data-ih="p1b">2.900 €<span>einmalig</span></div>
-        <a class="btn g" href="#kontakt" data-i="pbtn">Anfragen</a>
-      </div>
-      <div class="card f" data-rv="2">
-        <span class="badge" data-i="p2s">Am häufigsten gewählt</span>
-        <small data-i="p2k">12 Monate</small><h3>Signature</h3>
-        <p data-i="p2p">Begleitung, die mitdenkt, das ganze Jahr.</p>
-        <ul data-ih="p2l"><li>Alles aus Assessment</li><li>Quartalsweise Re-Tests</li><li>Persönlicher Arzt per Direktnachricht</li><li>Training, Ernährung &amp; Schlaf als Plan</li><li>Zugang zum Recovery-Spa</li></ul>
-        <div class="pr" data-ih="p2b">14.500 €<span>pro Jahr</span></div>
-        <a class="btn b" href="#kontakt" data-i="pbtn">Anfragen</a>
-      </div>
-      <div class="card" data-rv="3">
-        <small data-i="p3s">Ohne Limit</small><h3>Unlimited</h3>
-        <p data-i="p3p">Für Menschen, deren Zeit nicht verhandelbar ist.</p>
-        <ul data-ih="p3l"><li>Alles aus Signature</li><li>Hausbesuche &amp; Reisebegleitung</li><li>Internationale Spezialisten auf Abruf</li><li>Familienmitglieder inklusive</li></ul>
-        <div class="pr" data-ih="p3b">Auf Anfrage<span></span></div>
-        <a class="btn g" href="#kontakt" data-i="pbtn">Anfragen</a>
-      </div>
+    <div class="mhead"><div><span class="k"><i></i><span data-i="p_k">Programme</span></span><h2 data-split data-ih="p_h" style="margin-top:22px">Drei Wege.<br><em>Ein Ziel.</em></h2></div><p class="lead" data-reveal data-i="p_p">Privat und für Selbstzahler. Einzelne Leistungen können je nach Tarif von privaten Versicherungen erstattet werden.</p></div>
+    <div class="tiers" data-stagger>
+      <div class="tier"><small data-i="t1s">Einstieg</small><h3>Assessment</h3><p data-i="t1p">Der vollständige Status quo an einem Vormittag.</p><ul data-ih="t1l"><li>120 Biomarker &amp; epigenetische Uhr</li><li>Ganzkörper-MRT</li><li>VO₂max &amp; Körperzusammensetzung</li><li>90 Minuten Ergebnisgespräch</li></ul><div class="pr" data-ih="t1b">2.900 €<span>einmalig</span></div><a class="pill o" href="#kontakt" data-i="tb">Anfragen</a></div>
+      <div class="tier f"><span class="tag" data-i="t2t">Am häufigsten gewählt</span><small data-i="t2s">12 Monate</small><h3>Signature</h3><p data-i="t2p">Begleitung, die mitdenkt, das ganze Jahr.</p><ul data-ih="t2l"><li>Alles aus Assessment</li><li>Re-Tests jedes Quartal</li><li>Ärztin oder Arzt per Direktnachricht</li><li>Training, Ernährung &amp; Schlaf als ein Plan</li><li>Zugang zum Recovery-Spa</li></ul><div class="pr" data-ih="t2b">14.500 €<span>pro Jahr</span></div><a class="pill" href="#kontakt" data-i="tb">Anfragen</a></div>
+      <div class="tier"><small data-i="t3s">Ohne Limit</small><h3>Unlimited</h3><p data-i="t3p">Für Menschen, deren Zeit nicht verhandelbar ist.</p><ul data-ih="t3l"><li>Alles aus Signature</li><li>Hausbesuche &amp; Reisebegleitung</li><li>Internationale Spezialisten auf Abruf</li><li>Familienmitglieder inklusive</li></ul><div class="pr" data-ih="t3b">Auf Anfrage<span></span></div><a class="pill o" href="#kontakt" data-i="tb">Anfragen</a></div>
     </div>
   </div>
 </section>
 
-<section id="haus" style="padding-top:0">
+<section class="jour">
   <div class="wrap">
-    <div data-rv>
-      <span class="eyebrow" data-i="h_e">Das Haus</span>
-      <h2 data-ih="h_h">Ein Haus. <em>Kein Wartezimmer.</em></h2>
-      <p class="lead" data-i="h_p">Diagnostik, Arztgespräch und Recovery unter einem Dach, in einer Villa in Harvestehude.</p>
-    </div>
-    <div class="house">
-      <figure class="ph a" data-rv><img src="img/lounge.webp" alt="" data-px loading="lazy"><figcaption data-i="c1">Private Lounge</figcaption></figure>
-      <figure class="ph b" data-rv="2"><img src="img/spa.webp" alt="" data-px loading="lazy"><figcaption data-i="c2">Recovery-Spa</figcaption></figure>
-    </div>
-    <div class="feat">
-      <div data-rv><h4 data-i="f1h">Diskretion als Standard</h4><p data-i="f1p">Separater Eingang, private Parkplätze, kein Kontakt zu anderen Mitgliedern, wenn Sie das wünschen.</p></div>
-      <div data-rv="2"><h4 data-i="f2h">Recovery inklusive</h4><p data-i="f2p">Sauna, Kältebecken und Infrarot nach jedem Termin. Weil Regeneration Teil der Medizin ist.</p></div>
-      <div data-rv="3"><h4 data-i="f3h">Zeit, die Ihnen gehört</h4><p data-i="f3p">Termine starten pünktlich. Ergebnisse kommen digital, erklärt in einem Gespräch, nicht in einem PDF.</p></div>
+    <span class="k"><i></i><span data-i="j_k">Ablauf</span></span><h2 data-split data-ih="j_h" style="margin-top:22px">Vom ersten Gespräch<br><em>zum Plan.</em></h2>
+    <div class="steps" id="steps"><div class="ln"><s></s></div>
+      <div class="step"><i>1</i><h4 data-i="s1h">Erstgespräch</h4><p data-i="s1p">30 Minuten, unverbindlich, per Video oder vor Ort.</p><span data-i="s1t">Woche 0</span></div>
+      <div class="step"><i>2</i><h4 data-i="s2h">Scan-Tag</h4><p data-i="s2p">Ein Vormittag, alle Messungen, danach Mittagessen in der Lounge.</p><span data-i="s2t">Woche 1</span></div>
+      <div class="step"><i>3</i><h4 data-i="s3h">Ihr Plan</h4><p data-i="s3p">Ergebnisse, Prioritäten und konkrete nächste Schritte.</p><span data-i="s3t">Woche 2</span></div>
+      <div class="step"><i>4</i><h4 data-i="s4h">Begleitung</h4><p data-i="s4p">Re-Tests jedes Quartal, Ihr Team bleibt direkt erreichbar.</p><span data-i="s4t">Jedes Quartal</span></div>
     </div>
   </div>
 </section>
 
-<section style="background:var(--iv2)">
+<section class="house" id="haus">
   <div class="wrap">
-    <div data-rv>
-      <span class="eyebrow" data-i="st_e">Ablauf</span>
-      <h2 data-ih="st_h">Vom ersten Gespräch <em>zum Plan.</em></h2>
-    </div>
-    <div class="steps" data-rv>
-      <span class="ln"></span>
-      <div class="step"><i>1</i><h4 data-i="st1h">Erstgespräch</h4><p data-i="st1p">30 Minuten, unverbindlich, per Video oder vor Ort.</p></div>
-      <div class="step"><i>2</i><h4 data-i="st2h">Assessment-Tag</h4><p data-i="st2p">Ein Vormittag, alle Messungen, danach Mittagessen in der Lounge.</p></div>
-      <div class="step"><i>3</i><h4 data-i="st3h">Ihr Plan</h4><p data-i="st3p">Nach zehn Tagen: Ergebnisse, Prioritäten und konkrete nächste Schritte.</p></div>
-      <div class="step"><i>4</i><h4 data-i="st4h">Begleitung</h4><p data-i="st4p">Re-Tests jedes Quartal, Ihr Arzt bleibt direkt erreichbar.</p></div>
-    </div>
+    <div class="mhead"><div><span class="k"><i></i><span data-i="h_k">Das Haus</span></span><h2 data-split data-ih="h_h" style="margin-top:22px">Ein Haus.<br><em>Kein Wartezimmer.</em></h2></div><p class="lead" data-reveal data-i="h_p">Diagnostik, Gespräch und Erholung unter einem Dach, in einer Villa in Harvestehude. Separater Eingang, keine Wartezeiten.</p></div>
+    <div class="hgrid"><figure class="a"><img src="img/lounge.webp" alt="Helle Lounge mit Blick ins Grüne" data-gl data-gl-radius="24" loading="lazy"><figcaption class="on-gl" data-i="c1">Private Lounge</figcaption></figure><figure class="b"><img src="img/spa.webp" alt="Recovery-Spa mit Kältebecken und Sauna" data-gl data-gl-radius="24" loading="lazy"><figcaption class="on-gl" data-i="c2">Recovery-Spa</figcaption></figure></div>
+    <div class="hfeat" data-stagger><div><h4 data-i="f1h">Diskretion als Standard</h4><p data-i="f1p">Separater Eingang, private Parkplätze, auf Wunsch kein Kontakt zu anderen Klienten.</p></div><div><h4 data-i="f2h">Recovery inklusive</h4><p data-i="f2p">Sauna, Kältebecken und Infrarot nach jedem Termin. Regeneration ist Teil der Medizin.</p></div><div><h4 data-i="f3h">Zeit, die Ihnen gehört</h4><p data-i="f3p">Termine beginnen pünktlich. Ergebnisse kommen digital, erklärt im Gespräch.</p></div></div>
   </div>
 </section>
 
-<section id="faq">
-  <div class="wrap faq">
-    <div data-rv>
-      <span class="eyebrow">FAQ</span>
-      <h2 data-ih="q_h">Häufige <em>Fragen.</em></h2>
-    </div>
-    <div class="acc" data-acc data-rv="2">
-      <div><button aria-expanded="true" data-i="q1">Übernimmt die Krankenkasse die Kosten?</button><div class="ans"><p data-i="a1">Aurelian ist eine Privatpraxis für Selbstzahler. Einzelne Leistungen können je nach Tarif von privaten Versicherungen erstattet werden.</p></div></div>
-      <div><button aria-expanded="false" data-i="q2">Ersetzt Aurelian meinen Hausarzt?</button><div class="ans"><p data-i="a2">Nein. Wir arbeiten auf Wunsch eng mit Ihrem Hausarzt zusammen und teilen Befunde, wenn Sie zustimmen.</p></div></div>
-      <div><button aria-expanded="false" data-i="q3">Wie schnell bekomme ich einen Termin?</button><div class="ans"><p data-i="a3">Erstgespräche finden in der Regel innerhalb von sieben Tagen statt, das Assessment innerhalb von drei Wochen.</p></div></div>
-      <div><button aria-expanded="false" data-i="q4">Kann ich das Programm verschenken?</button><div class="ans"><p data-i="a4">Ja. Assessment und Signature gibt es auch als Gutschein, zum Beispiel für Partner oder Eltern.</p></div></div>
-    </div>
+<section class="wrap fq" id="faq">
+  <div><span class="k"><i></i>FAQ</span><h2 data-split data-ih="q_h" style="margin-top:22px">Häufige<br><em>Fragen.</em></h2></div>
+  <div class="acc" data-acc>
+    <div><button aria-expanded="true" data-i="q1">Übernimmt die Krankenkasse die Kosten?</button><div class="ans"><p data-i="a1">Aurelian ist eine Privatpraxis für Selbstzahler. Einzelne Leistungen können je nach Tarif privat erstattet werden.</p></div></div>
+    <div><button aria-expanded="false" data-i="q2">Ersetzt Aurelian meine Hausärztin?</button><div class="ans"><p data-i="a2">Nein. Auf Wunsch arbeiten wir eng mit Ihrer Hausarztpraxis zusammen und teilen Befunde mit Ihrer Zustimmung.</p></div></div>
+    <div><button aria-expanded="false" data-i="q3">Wie schnell bekomme ich einen Termin?</button><div class="ans"><p data-i="a3">Erstgespräche in der Regel innerhalb von sieben Tagen, der Scan-Tag innerhalb von drei Wochen.</p></div></div>
+    <div><button aria-expanded="false" data-i="q4">Kann ich ein Programm verschenken?</button><div class="ans"><p data-i="a4">Ja. Assessment und Signature gibt es auch als Gutschein, zum Beispiel für Partner oder Eltern.</p></div></div>
   </div>
 </section>
 
 <section class="contact" id="kontakt">
-  <div class="wrap cgrid">
-    <div data-rv>
-      <span class="eyebrow" data-i="k_e">Kontakt</span>
-      <h2 data-ih="k_h">Ihr erstes Gespräch. <em>30 Minuten.</em></h2>
-      <p class="lead" data-i="k_p">Unverbindlich und vertraulich. Wir melden uns innerhalb von 24 Stunden.</p>
-      <div class="cinfo">
-        <span><b data-i="k1">Adresse</b><span data-i="k1v">Harvestehuder Weg, Hamburg</span></span>
-        <span><b data-i="k2">Zeiten</b><span data-i="k2v">Mo bis Sa, 7 bis 20 Uhr</span></span>
-      </div>
-    </div>
-    <form data-concept data-rv="2">
-      <div class="f2">
-        <div><label for="fn" data-i="fl1">Name</label><input id="fn" type="text" autocomplete="off"></div>
-        <div><label for="fe" data-i="fl2">E-Mail</label><input id="fe" type="email" autocomplete="off"></div>
-      </div>
+  <div class="aura"><b></b><b></b><b></b></div>
+  <div class="wrap cg">
+    <div><span class="k" style="color:#a6a59d"><i></i><span data-i="k_k">Kontakt</span></span><h2 data-split data-ih="k_h" style="margin-top:22px">Ihr erstes<br><em>Gespräch.</em></h2><p class="lead" data-reveal data-i="k_p" style="margin-top:22px">30 Minuten, unverbindlich und vertraulich. Wir melden uns innerhalb von 24 Stunden.</p></div>
+    <form data-concept data-reveal>
+      <div class="f2"><div><label for="fn" data-i="fl1">Name</label><input id="fn" type="text" autocomplete="off"></div><div><label for="fe" data-i="fl2">E-Mail</label><input id="fe" type="email" autocomplete="off"></div></div>
       <div><label for="fp" data-i="fl3">Interesse</label><select id="fp"><option>Assessment</option><option>Signature</option><option>Unlimited</option></select></div>
-      <button class="btn b" type="submit" data-i="fsend">Gespräch anfragen</button>
+      <button class="pill" type="submit" data-magnetic=".15"><span data-magnetic-inner data-i="fsend">Gespräch anfragen</span></button>
       <p class="cnote" hidden data-i="cnote">Konzeptseite: Diese Anfrage wird nicht gesendet und nicht gespeichert.</p>
     </form>
   </div>
 </section>
-
-<div class="wrap foot"><span data-ih="foot">Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Fotos KI-generiert · keine medizinische Beratung</span><span><a href="/impressum" data-i="imp">Impressum</a> · <a href="/datenschutz" data-i="priv">Datenschutz</a></span></div>
+</main>
+<footer class="foot wrap">
+  <div class="fwm" aria-hidden="true"><span id="fwm">Aurelian</span></div>
+  <div class="fmeta"><span data-ih="foot">Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Fotos KI-generiert · keine medizinische Beratung</span><span><a href="/impressum" data-i="imp">Impressum</a> · <a href="/datenschutz" data-i="priv">Datenschutz</a></span></div>
+</footer>
 
 <script>
 window.I18N={
-de:{_title:"Aurelian Longevity · Klinik-Website (Konzept)",bar:'Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Klinik, keine echte Praxis',more:"Mehr Projekte",n1:"Diagnostik",n2:"Programme",n3:"Das Haus",n4:"FAQ",nav_cta:"Termin",eyebrow:"Longevity- & Performance-Medizin",h1:'Länger leben ist eine Entscheidung. <em>Besser leben auch.</em>',sub:"Präzisionsdiagnostik, ein persönliches Ärzteteam und ein Plan, der mit Ihnen wächst. Für Menschen, die ihre Gesundheit wie ihr wichtigstes Investment behandeln.",cta1:"Erstgespräch vereinbaren",cta2:"Programme ansehen",l1:"Hamburg-Harvestehude",l2:"Termine innerhalb von 7 Tagen",l3:"Privat & Selbstzahler",tag:"Epigenetische Uhr",hint:"Maus bewegen",g1:"Biologisches Alter",g2:'Jahre<br><s>7 Jahre jünger</s> als kalendarisch',nt:"Beispielwerte · keine echten Patientendaten",
-s1:"Biomarker an einem einzigen Vormittag",s2:"Tage bis zu Ihrem ersten Termin",s3:"Mitglieder pro Arzt, nicht mehr",s4:"Diagnostik-Runden pro Jahr",
-a_e:"Unser Ansatz",a_h:'Medizin, die nicht wartet, <em>bis etwas passiert.</em>',a_p1:"Klassische Medizin reagiert auf Symptome. Wir messen früh, erkennen Trends Jahre bevor sie spürbar werden, und übersetzen Daten in einen Plan, den Sie im Alltag wirklich leben.",a_p2:"Ein Arzt kennt Ihre Werte, Ihre Ziele und Ihren Kalender. Ohne Wartezimmer, ohne Callcenter.",
-d_e:"Diagnostik",d_h:'Ein Vormittag. <em>Das vollständige Bild.</em>',d_p:"Vier Bereiche, ein Termin, ein Bericht, den Sie verstehen. Wählen Sie einen Bereich.",t0:"Blut",t1:"Bildgebung",t2:"Leistung",t3:"Schlaf",opt:"Optimal",
-p_e:"Programme",p_h:'Drei Wege. <em>Ein Ziel.</em>',p1s:"Einstieg",p1p:"Der vollständige Status quo an einem Tag.",p1l:"<li>120 Biomarker &amp; epigenetische Uhr</li><li>Ganzkörper-MRT</li><li>VO₂max &amp; Körperzusammensetzung</li><li>90 Minuten Arztgespräch</li>",p1b:"2.900 €<span>einmalig</span>",p2s:"Am häufigsten gewählt",p2k:"12 Monate",p2p:"Begleitung, die mitdenkt, das ganze Jahr.",p2l:"<li>Alles aus Assessment</li><li>Quartalsweise Re-Tests</li><li>Persönlicher Arzt per Direktnachricht</li><li>Training, Ernährung &amp; Schlaf als Plan</li><li>Zugang zum Recovery-Spa</li>",p2b:"14.500 €<span>pro Jahr</span>",p3s:"Ohne Limit",p3p:"Für Menschen, deren Zeit nicht verhandelbar ist.",p3l:"<li>Alles aus Signature</li><li>Hausbesuche &amp; Reisebegleitung</li><li>Internationale Spezialisten auf Abruf</li><li>Familienmitglieder inklusive</li>",p3b:"Auf Anfrage<span></span>",pbtn:"Anfragen",
-h_e:"Das Haus",h_h:'Ein Haus. <em>Kein Wartezimmer.</em>',h_p:"Diagnostik, Arztgespräch und Recovery unter einem Dach, in einer Villa in Harvestehude.",c1:"Private Lounge",c2:"Recovery-Spa",f1h:"Diskretion als Standard",f1p:"Separater Eingang, private Parkplätze, kein Kontakt zu anderen Mitgliedern, wenn Sie das wünschen.",f2h:"Recovery inklusive",f2p:"Sauna, Kältebecken und Infrarot nach jedem Termin. Weil Regeneration Teil der Medizin ist.",f3h:"Zeit, die Ihnen gehört",f3p:"Termine starten pünktlich. Ergebnisse kommen digital, erklärt in einem Gespräch, nicht in einem PDF.",
-st_e:"Ablauf",st_h:'Vom ersten Gespräch <em>zum Plan.</em>',st1h:"Erstgespräch",st1p:"30 Minuten, unverbindlich, per Video oder vor Ort.",st2h:"Assessment-Tag",st2p:"Ein Vormittag, alle Messungen, danach Mittagessen in der Lounge.",st3h:"Ihr Plan",st3p:"Nach zehn Tagen: Ergebnisse, Prioritäten und konkrete nächste Schritte.",st4h:"Begleitung",st4p:"Re-Tests jedes Quartal, Ihr Arzt bleibt direkt erreichbar.",
-q_h:'Häufige <em>Fragen.</em>',q1:"Übernimmt die Krankenkasse die Kosten?",a1:"Aurelian ist eine Privatpraxis für Selbstzahler. Einzelne Leistungen können je nach Tarif von privaten Versicherungen erstattet werden.",q2:"Ersetzt Aurelian meinen Hausarzt?",a2:"Nein. Wir arbeiten auf Wunsch eng mit Ihrem Hausarzt zusammen und teilen Befunde, wenn Sie zustimmen.",q3:"Wie schnell bekomme ich einen Termin?",a3:"Erstgespräche finden in der Regel innerhalb von sieben Tagen statt, das Assessment innerhalb von drei Wochen.",q4:"Kann ich das Programm verschenken?",a4:"Ja. Assessment und Signature gibt es auch als Gutschein, zum Beispiel für Partner oder Eltern.",
-k_e:"Kontakt",k_h:'Ihr erstes Gespräch. <em>30 Minuten.</em>',k_p:"Unverbindlich und vertraulich. Wir melden uns innerhalb von 24 Stunden.",k1:"Adresse",k1v:"Harvestehuder Weg, Hamburg",k2:"Zeiten",k2v:"Mo bis Sa, 7 bis 20 Uhr",fl1:"Name",fl2:"E-Mail",fl3:"Interesse",fsend:"Gespräch anfragen",cnote:"Konzeptseite: Diese Anfrage wird nicht gesendet und nicht gespeichert.",
-foot:'Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Fotos KI-generiert · keine medizinische Beratung',imp:"Impressum",priv:"Datenschutz",
-_tabs:[{h:"120 Biomarker",p:"Weit mehr als das Standard-Blutbild: Stoffwechsel, Herz-Kreislauf, Hormone und Ihre epigenetische Uhr.",l:[["ApoB & Lp(a)","Herz-Kreislauf"],["HbA1c & Nüchterninsulin","Stoffwechsel"],["Hormonstatus","Endokrin"],["hs-CRP & Homocystein","Entzündung"],["DNA-Methylierung","Biologisches Alter"]],m:["ApoB","68 mg/dl","Optimal"]},{h:"Bildgebung",p:"Strukturen sehen, bevor sie Beschwerden machen. Ohne Strahlung, wo immer möglich.",l:[["Ganzkörper-MRT","3 Tesla"],["Herz-CT","Kalk-Score"],["DEXA","Knochen & Muskeln"],["Gefäß-Ultraschall","Carotis"]],m:["Kalk-Score","0 Agatston","Optimal"]},{h:"Leistung",p:"Fitness ist der stärkste messbare Faktor für ein langes Leben. Wir messen sie wie im Spitzensport.",l:[["VO₂max-Spiroergometrie","Ausdauer"],["Griff- & Beinkraft","Kraft"],["Laktatprofil","Zonen"],["Balance & Mobilität","Stabilität"]],m:["VO₂max","52 ml/kg/min","Top 10 %"]},{h:"Schlaf & Stress",p:"Zwei Wochen Messung zu Hause, ausgewertet von Schlafmedizinern.",l:[["Schlafanalyse zu Hause","14 Nächte"],["HRV-Tracking","Erholung"],["Zirkadianes Profil","Rhythmus"],["Cortisol-Tagesprofil","Stress"]],m:["HRV (Ø nachts)","71 ms","Gut"]}]},
-en:{_title:"Aurelian Longevity · Clinic website (concept)",bar:'Concept project by <b>Jan-Louis Bolze</b> · fictional clinic, not a real practice',more:"More projects",n1:"Diagnostics",n2:"Programmes",n3:"The house",n4:"FAQ",nav_cta:"Book",eyebrow:"Longevity & performance medicine",h1:'Living longer is a decision. <em>So is living better.</em>',sub:"Precision diagnostics, a personal team of physicians and a plan that grows with you. For people who treat their health as their most important investment.",cta1:"Book a first consultation",cta2:"View programmes",l1:"Hamburg-Harvestehude",l2:"Appointments within 7 days",l3:"Private & self-pay",tag:"Epigenetic clock",hint:"Move your mouse",g1:"Biological age",g2:'years<br><s>7 years younger</s> than calendar age',nt:"Sample values · no real patient data",
-s1:"biomarkers in a single morning",s2:"days to your first appointment",s3:"members per physician, never more",s4:"diagnostic rounds per year",
-a_e:"Our approach",a_h:'Medicine that doesn’t wait <em>for something to happen.</em>',a_p1:"Conventional medicine reacts to symptoms. We measure early, spot trends years before you feel them, and turn data into a plan you actually live day to day.",a_p2:"One physician knows your numbers, your goals and your calendar. No waiting room, no call centre.",
-d_e:"Diagnostics",d_h:'One morning. <em>The complete picture.</em>',d_p:"Four areas, one appointment, one report you understand. Choose an area.",t0:"Blood",t1:"Imaging",t2:"Performance",t3:"Sleep",opt:"Optimal",
-p_e:"Programmes",p_h:'Three paths. <em>One goal.</em>',p1s:"Start here",p1p:"Your complete status quo in a single day.",p1l:"<li>120 biomarkers &amp; epigenetic clock</li><li>Full-body MRI</li><li>VO₂max &amp; body composition</li><li>90-minute physician consultation</li>",p1b:"€2,900<span>one-time</span>",p2s:"Most chosen",p2k:"12 months",p2p:"Care that thinks ahead, all year long.",p2l:"<li>Everything in Assessment</li><li>Quarterly re-tests</li><li>Your physician on direct message</li><li>Training, nutrition &amp; sleep as one plan</li><li>Access to the recovery spa</li>",p2b:"€14,500<span>per year</span>",p3s:"No limits",p3p:"For people whose time is not negotiable.",p3l:"<li>Everything in Signature</li><li>Home visits &amp; travel support</li><li>International specialists on call</li><li>Family members included</li>",p3b:"On request<span></span>",pbtn:"Enquire",
-h_e:"The house",h_h:'A house. <em>Not a waiting room.</em>',h_p:"Diagnostics, consultation and recovery under one roof, in a villa in Harvestehude.",c1:"Private lounge",c2:"Recovery spa",f1h:"Discretion by default",f1p:"Separate entrance, private parking and no contact with other members if you prefer.",f2h:"Recovery included",f2p:"Sauna, cold plunge and infrared after every appointment. Because regeneration is part of medicine.",f3h:"Time that belongs to you",f3p:"Appointments start on time. Results arrive digitally, explained in a conversation, not a PDF.",
-st_e:"Process",st_h:'From first conversation <em>to plan.</em>',st1h:"First call",st1p:"30 minutes, no obligation, by video or in person.",st2h:"Assessment day",st2p:"One morning, every measurement, then lunch in the lounge.",st3h:"Your plan",st3p:"After ten days: results, priorities and concrete next steps.",st4h:"Ongoing care",st4p:"Re-tests every quarter, your physician stays one message away.",
-q_h:'Frequent <em>questions.</em>',q1:"Does health insurance cover the costs?",a1:"Aurelian is a private, self-pay practice. Some services may be reimbursed by private insurers depending on your plan.",q2:"Does Aurelian replace my GP?",a2:"No. If you wish, we work closely with your GP and share findings with your consent.",q3:"How quickly can I get an appointment?",a3:"First calls usually happen within seven days, the assessment within three weeks.",q4:"Can I give a programme as a gift?",a4:"Yes. Assessment and Signature are also available as gift vouchers, for a partner or parents.",
-k_e:"Contact",k_h:'Your first conversation. <em>30 minutes.</em>',k_p:"No obligation and fully confidential. We reply within 24 hours.",k1:"Address",k1v:"Harvestehuder Weg, Hamburg",k2:"Hours",k2v:"Mon to Sat, 7 am to 8 pm",fl1:"Name",fl2:"Email",fl3:"Interest",fsend:"Request a call",cnote:"Concept page: this request is not sent or stored.",
-foot:'Concept · design &amp; build: <a href="/">Jan-Louis Bolze</a> · AI-generated photos · not medical advice',imp:"Imprint",priv:"Privacy",
-_tabs:[{h:"120 biomarkers",p:"Far beyond a standard blood panel: metabolism, cardiovascular health, hormones and your epigenetic clock.",l:[["ApoB & Lp(a)","Cardiovascular"],["HbA1c & fasting insulin","Metabolism"],["Hormone panel","Endocrine"],["hs-CRP & homocysteine","Inflammation"],["DNA methylation","Biological age"]],m:["ApoB","68 mg/dl","Optimal"]},{h:"Imaging",p:"See structures before they cause symptoms. Radiation-free wherever possible.",l:[["Full-body MRI","3 Tesla"],["Cardiac CT","Calcium score"],["DEXA","Bone & muscle"],["Vascular ultrasound","Carotid"]],m:["Calcium score","0 Agatston","Optimal"]},{h:"Performance",p:"Fitness is the strongest measurable factor for a long life. We measure it like elite sport does.",l:[["VO₂max testing","Endurance"],["Grip & leg strength","Strength"],["Lactate profile","Zones"],["Balance & mobility","Stability"]],m:["VO₂max","52 ml/kg/min","Top 10%"]},{h:"Sleep & stress",p:"Two weeks of measurement at home, reviewed by sleep physicians.",l:[["At-home sleep study","14 nights"],["HRV tracking","Recovery"],["Circadian profile","Rhythm"],["Cortisol day curve","Stress"]],m:["HRV (night avg.)","71 ms","Good"]}]}};
+de:{_title:"Aurelian · Longevity-Klinik Hamburg (Konzept)",pre:"Longevity-Klinik · Hamburg",bar:'Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Klinik, keine echte Praxis',more:"Mehr Projekte",n1:"Diagnostik",n2:"Programme",n3:"Das Haus",cta:"Termin",
+hs1:"Minuten Scan",hs2:"Biomarker",hs3b:"Am selben Tag",hs3:"Ergebnisse",eyebrow:"Longevity-Klinik · Hamburg",h1:'Gesundheit, die <em>vorausdenkt.</em>',sub:"Ein Termin, 120 Biomarker und ein Ärzteteam, das Ihre Werte über Jahre begleitet. Damit Sie Veränderungen sehen, bevor Sie sie spüren.",cta1:"Erstgespräch vereinbaren",cta2:"So läuft der Scan",
+c1k:"Zelle",c1h:'Alles beginnt <em>im Kleinen.</em>',c1p:"Entzündung, Stoffwechsel, Hormone: Wir messen dort, wo Veränderungen anfangen, lange bevor sie Symptome machen.",c2k:"Epigenetik",c2h:'Ihr biologisches <em>Alter.</em>',c2p:"Die epigenetische Uhr zeigt, wie schnell Ihr Körper altert, und welche Gewohnheiten das messbar verändern.",v2:"Jahre, Beispiel",
+c3k:"Herz & Gefäße",c3h:'Ihr Herz, <em>in drei Zahlen.</em>',c3p:"Kalk-Score, ApoB und VO₂max gehören zu den aussagekräftigsten Markern für ein langes, aktives Leben.",c4k:"Schlaf",c4h:'Erholung, <em>gemessen.</em>',c4p:"Zwei Wochen Messung zu Hause: Schlafphasen, Herzfrequenzvariabilität, Rhythmus. Ausgewertet von Schlafmedizinern.",c5k:"Score",sc:"Ihr Longevity-Score · Beispiel",
+m_k:"Diagnostik",m_h:'Ein Vormittag.<br><em>Das ganze Bild.</em>',m_p:"Vier Bereiche, ein Besuch, ein Bericht in klarer Sprache. Danach wissen Sie, wo Sie stehen und was als Nächstes zählt.",m1h:"Ganzkörper-Bildgebung",m1p:"MRT ohne Strahlung, Herz-CT und DEXA für Knochen und Muskeln. Strukturen sehen, bevor sie Beschwerden machen.",m1t2:"Kalk-Score",m2h:"120 Biomarker",m2p:"Weit mehr als das Standard-Blutbild, inklusive epigenetischer Uhr.",m3h:"Ihr Ärzteteam",m3p:"90 Minuten Ergebnisgespräch, danach per Direktnachricht erreichbar.",m4h:"Ein Bericht, den Sie verstehen.",m4p:"Jeder Wert eingeordnet, priorisiert und mit einer konkreten Empfehlung. Beispielauswertung:",b4:"HRV nachts",
+p_k:"Programme",p_h:'Drei Wege.<br><em>Ein Ziel.</em>',p_p:"Privat und für Selbstzahler. Einzelne Leistungen können je nach Tarif von privaten Versicherungen erstattet werden.",t1s:"Einstieg",t1p:"Der vollständige Status quo an einem Vormittag.",t1l:"<li>120 Biomarker &amp; epigenetische Uhr</li><li>Ganzkörper-MRT</li><li>VO₂max &amp; Körperzusammensetzung</li><li>90 Minuten Ergebnisgespräch</li>",t1b:"2.900 €<span>einmalig</span>",tb:"Anfragen",t2t:"Am häufigsten gewählt",t2s:"12 Monate",t2p:"Begleitung, die mitdenkt, das ganze Jahr.",t2l:"<li>Alles aus Assessment</li><li>Re-Tests jedes Quartal</li><li>Ärztin oder Arzt per Direktnachricht</li><li>Training, Ernährung &amp; Schlaf als ein Plan</li><li>Zugang zum Recovery-Spa</li>",t2b:"14.500 €<span>pro Jahr</span>",t3s:"Ohne Limit",t3p:"Für Menschen, deren Zeit nicht verhandelbar ist.",t3l:"<li>Alles aus Signature</li><li>Hausbesuche &amp; Reisebegleitung</li><li>Internationale Spezialisten auf Abruf</li><li>Familienmitglieder inklusive</li>",t3b:"Auf Anfrage<span></span>",
+j_k:"Ablauf",j_h:'Vom ersten Gespräch<br><em>zum Plan.</em>',s1h:"Erstgespräch",s1p:"30 Minuten, unverbindlich, per Video oder vor Ort.",s1t:"Woche 0",s2h:"Scan-Tag",s2p:"Ein Vormittag, alle Messungen, danach Mittagessen in der Lounge.",s2t:"Woche 1",s3h:"Ihr Plan",s3p:"Ergebnisse, Prioritäten und konkrete nächste Schritte.",s3t:"Woche 2",s4h:"Begleitung",s4p:"Re-Tests jedes Quartal, Ihr Team bleibt direkt erreichbar.",s4t:"Jedes Quartal",
+h_k:"Das Haus",h_h:'Ein Haus.<br><em>Kein Wartezimmer.</em>',h_p:"Diagnostik, Gespräch und Erholung unter einem Dach, in einer Villa in Harvestehude. Separater Eingang, keine Wartezeiten.",c1:"Private Lounge",c2:"Recovery-Spa",f1h:"Diskretion als Standard",f1p:"Separater Eingang, private Parkplätze, auf Wunsch kein Kontakt zu anderen Klienten.",f2h:"Recovery inklusive",f2p:"Sauna, Kältebecken und Infrarot nach jedem Termin. Regeneration ist Teil der Medizin.",f3h:"Zeit, die Ihnen gehört",f3p:"Termine beginnen pünktlich. Ergebnisse kommen digital, erklärt im Gespräch.",
+q_h:'Häufige<br><em>Fragen.</em>',q1:"Übernimmt die Krankenkasse die Kosten?",a1:"Aurelian ist eine Privatpraxis für Selbstzahler. Einzelne Leistungen können je nach Tarif privat erstattet werden.",q2:"Ersetzt Aurelian meine Hausärztin?",a2:"Nein. Auf Wunsch arbeiten wir eng mit Ihrer Hausarztpraxis zusammen und teilen Befunde mit Ihrer Zustimmung.",q3:"Wie schnell bekomme ich einen Termin?",a3:"Erstgespräche in der Regel innerhalb von sieben Tagen, der Scan-Tag innerhalb von drei Wochen.",q4:"Kann ich ein Programm verschenken?",a4:"Ja. Assessment und Signature gibt es auch als Gutschein, zum Beispiel für Partner oder Eltern.",
+k_k:"Kontakt",k_h:'Ihr erstes<br><em>Gespräch.</em>',k_p:"30 Minuten, unverbindlich und vertraulich. Wir melden uns innerhalb von 24 Stunden.",fl1:"Name",fl2:"E-Mail",fl3:"Interesse",fsend:"Gespräch anfragen",cnote:"Konzeptseite: Diese Anfrage wird nicht gesendet und nicht gespeichert.",
+foot:'Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Fotos KI-generiert · keine medizinische Beratung',imp:"Impressum",priv:"Datenschutz"},
+en:{_title:"Aurelian · Longevity clinic Hamburg (concept)",pre:"Longevity clinic · Hamburg",bar:'Concept project by <b>Jan-Louis Bolze</b> · fictional clinic, not a real practice',more:"More projects",n1:"Diagnostics",n2:"Programmes",n3:"The house",cta:"Book",
+hs1:"minute scan",hs2:"biomarkers",hs3b:"Same-day",hs3:"results",eyebrow:"Longevity clinic · Hamburg",h1:'Health that <em>thinks ahead.</em>',sub:"One appointment, 120 biomarkers and a physician team that follows your numbers for years. So you see change before you feel it.",cta1:"Book a first consultation",cta2:"How the scan works",
+c1k:"Cell",c1h:'It all starts <em>small.</em>',c1p:"Inflammation, metabolism, hormones: we measure where change begins, long before it causes symptoms.",c2k:"Epigenetics",c2h:'Your biological <em>age.</em>',c2p:"The epigenetic clock shows how fast your body is ageing, and which habits change that measurably.",v2:"years, example",
+c3k:"Heart & vessels",c3h:'Your heart, <em>in three numbers.</em>',c3p:"Calcium score, ApoB and VO₂max are among the most telling markers for a long, active life.",c4k:"Sleep",c4h:'Recovery, <em>measured.</em>',c4p:"Two weeks of measurement at home: sleep stages, heart-rate variability, rhythm. Reviewed by sleep physicians.",c5k:"Score",sc:"Your longevity score · example",
+m_k:"Diagnostics",m_h:'One morning.<br><em>The whole picture.</em>',m_p:"Four areas, one visit, one report in plain language. Afterwards you know where you stand and what matters next.",m1h:"Full-body imaging",m1p:"Radiation-free MRI, cardiac CT and DEXA for bone and muscle. See structures before they cause trouble.",m1t2:"Calcium score",m2h:"120 biomarkers",m2p:"Far beyond a standard blood panel, including the epigenetic clock.",m3h:"Your physician team",m3p:"A 90-minute results conversation, then reachable by direct message.",m4h:"A report you understand.",m4p:"Every value put in context, prioritised and paired with a concrete recommendation. Sample report:",b4:"Night HRV",
+p_k:"Programmes",p_h:'Three paths.<br><em>One goal.</em>',p_p:"Private and self-pay. Some services may be reimbursed by private insurers depending on your plan.",t1s:"Start here",t1p:"Your complete status quo in one morning.",t1l:"<li>120 biomarkers &amp; epigenetic clock</li><li>Full-body MRI</li><li>VO₂max &amp; body composition</li><li>90-minute results conversation</li>",t1b:"€2,900<span>one-time</span>",tb:"Enquire",t2t:"Most chosen",t2s:"12 months",t2p:"Care that thinks ahead, all year long.",t2l:"<li>Everything in Assessment</li><li>Re-tests every quarter</li><li>Your physician on direct message</li><li>Training, nutrition &amp; sleep as one plan</li><li>Access to the recovery spa</li>",t2b:"€14,500<span>per year</span>",t3s:"No limits",t3p:"For people whose time is not negotiable.",t3l:"<li>Everything in Signature</li><li>Home visits &amp; travel support</li><li>International specialists on call</li><li>Family members included</li>",t3b:"On request<span></span>",
+j_k:"Process",j_h:'From first conversation<br><em>to plan.</em>',s1h:"First call",s1p:"30 minutes, no obligation, by video or in person.",s1t:"Week 0",s2h:"Scan day",s2p:"One morning, every measurement, then lunch in the lounge.",s2t:"Week 1",s3h:"Your plan",s3p:"Results, priorities and concrete next steps.",s3t:"Week 2",s4h:"Ongoing care",s4p:"Re-tests every quarter, your team stays one message away.",s4t:"Every quarter",
+h_k:"The house",h_h:'A house.<br><em>Not a waiting room.</em>',h_p:"Diagnostics, conversation and recovery under one roof, in a villa in Harvestehude. Separate entrance, no waiting.",c1:"Private lounge",c2:"Recovery spa",f1h:"Discretion by default",f1p:"Separate entrance, private parking and, if you wish, no contact with other clients.",f2h:"Recovery included",f2p:"Sauna, cold plunge and infrared after every visit. Regeneration is part of medicine.",f3h:"Time that belongs to you",f3p:"Appointments start on time. Results arrive digitally, explained in a conversation.",
+q_h:'Frequent<br><em>questions.</em>',q1:"Does health insurance cover the costs?",a1:"Aurelian is a private, self-pay practice. Some services may be reimbursed by private insurers.",q2:"Does Aurelian replace my GP?",a2:"No. If you wish, we work closely with your GP and share findings with your consent.",q3:"How quickly can I get an appointment?",a3:"First calls usually within seven days, the scan day within three weeks.",q4:"Can I give a programme as a gift?",a4:"Yes. Assessment and Signature are also available as gift vouchers.",
+k_k:"Contact",k_h:'Your first<br><em>conversation.</em>',k_p:"30 minutes, no obligation and fully confidential. We reply within 24 hours.",fl1:"Name",fl2:"Email",fl3:"Interest",fsend:"Request a call",cnote:"Concept page: this request is not sent or stored.",
+foot:'Concept · design &amp; build: <a href="/">Jan-Louis Bolze</a> · AI-generated photos · not medical advice',imp:"Imprint",priv:"Privacy"}};
 </script>
+<script src="/work/vendor/gsap/gsap.min.js"></script>
+<script src="/work/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="/work/vendor/gsap/SplitText.min.js"></script>
+<script src="/work/vendor/lenis/lenis.min.js"></script>
 <script src="/work/concept.js"></script>
+<script src="/work/motion.js"></script>
 <script>
-/* diagnostics tabs, photo parallax, hero light following the mouse */
 (function(){
-  var cur=0,tp=document.getElementById('tp');
-  function lang(){return document.documentElement.lang==='en'?'en':'de'}
-  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-  function render(){var d=window.I18N[lang()]._tabs[cur];
-    tp.innerHTML='<h3>'+esc(d.h)+'</h3><p>'+esc(d.p)+'</p><ul>'+d.l.map(function(x,i){return '<li style="animation-delay:'+(i*70)+'ms">'+esc(x[0])+'<span>'+esc(x[1])+'</span></li>'}).join('')+'</ul>';
-    var mv=document.getElementById('mv');mv.style.opacity=0;setTimeout(function(){document.getElementById('mk').textContent=d.m[0];mv.textContent=d.m[1];document.getElementById('me').textContent=d.m[2];mv.style.opacity=1},200);
-    document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',+b.dataset.t===cur)})}
-  document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){cur=+b.dataset.t;render()})});
-  document.addEventListener('click',function(e){if(e.target.closest('.lsw button'))setTimeout(render,0)});
-  render();
-  var px=[].slice.call(document.querySelectorAll('[data-px]'));
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var tick=false;function upd(){tick=false;var h=innerHeight;px.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;var p=(r.top+r.height/2-h/2)/h;im.style.transform='translate3d(0,'+(p*-6).toFixed(2)+'%,0)'})}
-    addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
-  }
-  var dna=document.getElementById('dna');
-  dna.addEventListener('pointermove',function(e){var r=dna.getBoundingClientRect();dna.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');dna.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
+  var g=window.gsap,M=window.M||{};var $=function(s){return document.querySelector(s)};
+  var nav=$('#nav'),ly=0;addEventListener('scroll',function(){var y=scrollY;nav.classList.toggle('sc',y>40);nav.classList.toggle('hide',y>ly&&y>innerHeight*.6);ly=y},{passive:true});
+  document.querySelectorAll('.tier').forEach(function(t){t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect();t.style.setProperty('--x',(e.clientX-r.left)+'px');t.style.setProperty('--y',(e.clientY-r.top)+'px')})});
+  if(!g||M.reduce){document.querySelectorAll('#bars s').forEach(function(s){s.style.transform='scaleX('+s.style.getPropertyValue('--w')+')'});return}
+  g.utils.toArray('#bars s').forEach(function(s,i){g.to(s,{scaleX:+s.style.getPropertyValue('--w'),duration:1.6,delay:i*.12,ease:'expo.out',scrollTrigger:{trigger:'#bars',start:'top 85%',once:true}})});
+  g.to('#steps .ln s',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 75%',end:'bottom 55%',scrub:true}});
+  g.from('#steps .step',{y:50,opacity:0,stagger:.12,duration:1.2,scrollTrigger:{trigger:'#steps',start:'top 80%',once:true}});
+  g.from('#fwm',{yPercent:100,duration:1.6,scrollTrigger:{trigger:'.foot',start:'top 90%',once:true}});
 })();
 </script>
 <script type="module">
-/* hero: a slowly turning brass DNA helix with drifting particles; tilts toward the mouse, turns with scroll */
-import * as THREE from '/work/vendor/three/three.module.min.js';
-import {RoomEnvironment} from '/work/vendor/three/RoomEnvironment.js';
-const box=document.getElementById('dna'),cv=document.getElementById('dcv');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-try{
-  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-  renderer.outputColorSpace=THREE.SRGBColorSpace;
-  const scene=new THREE.Scene();
-  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
-  const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,13);
-  const key=new THREE.DirectionalLight(0xfff0d8,2.4);key.position.set(4,5,6);scene.add(key);
-  const rim=new THREE.PointLight(0xc9a26b,30,20,1.5);rim.position.set(-3,-2,3);scene.add(rim);
-  scene.add(new THREE.AmbientLight(0x9fbfb0,.35));
-  const tilt=new THREE.Group(),g=new THREE.Group();tilt.add(g);scene.add(tilt);
-  const N=58,H=12,R=1.12,TW=.34;
-  const brass=new THREE.MeshStandardMaterial({color:0xc9a26b,metalness:1,roughness:.24,envMapIntensity:1.2});
-  const ivory=new THREE.MeshStandardMaterial({color:0xf3ecde,metalness:.15,roughness:.3});
-  const rungM=new THREE.MeshStandardMaterial({color:0xe9dcc2,metalness:.6,roughness:.35,transparent:true,opacity:.5});
-  const sg=new THREE.SphereGeometry(.15,28,18);
-  const A=new THREE.InstancedMesh(sg,brass,N),B=new THREE.InstancedMesh(sg,ivory,N);
-  const C=new THREE.InstancedMesh(new THREE.CylinderGeometry(.026,.026,1,10),rungM,N);
-  const m=new THREE.Matrix4(),q=new THREE.Quaternion(),one=new THREE.Vector3(1,1,1),up=new THREE.Vector3(0,1,0);
-  for(let i=0;i<N;i++){
-    const y=(i/(N-1)-.5)*H,a=i*TW,p1=new THREE.Vector3(Math.cos(a)*R,y,Math.sin(a)*R),p2=new THREE.Vector3(-p1.x,y,-p1.z);
-    q.identity();m.compose(p1,q,one);A.setMatrixAt(i,m);m.compose(p2,q,one);B.setMatrixAt(i,m);
-    const d=new THREE.Vector3().subVectors(p2,p1),len=d.length();q.setFromUnitVectors(up,d.normalize());
-    m.compose(new THREE.Vector3().addVectors(p1,p2).multiplyScalar(.5),q,new THREE.Vector3(1,len-.3,1));C.setMatrixAt(i,m);
-  }
-  g.add(A,B,C);
-  const strand=(off,mat)=>{const pts=[],S=N*5;for(let i=0;i<=S;i++){const t=i/S,a=t*(N-1)*TW+off;pts.push(new THREE.Vector3(Math.cos(a)*R,(t-.5)*H,Math.sin(a)*R))}
-    return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),700,.05,12),mat)};
-  g.add(strand(0,brass),strand(Math.PI,ivory));
-  /* particles */
-  const dc=document.createElement('canvas');dc.width=dc.height=64;const dx=dc.getContext('2d'),gr=dx.createRadialGradient(32,32,0,32,32,32);
-  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.5)');gr.addColorStop(1,'rgba(255,255,255,0)');dx.fillStyle=gr;dx.fillRect(0,0,64,64);
-  const PN=innerWidth<700?380:720,pos=new Float32Array(PN*3),spd=new Float32Array(PN);
-  for(let i=0;i<PN;i++){const r=1.8+Math.random()*5,a=Math.random()*6.283;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=(Math.random()-.5)*16;pos[i*3+2]=Math.sin(a)*r-1.5;spd[i]=.25+Math.random()*.75}
-  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.09,map:new THREE.CanvasTexture(dc),color:0xd8b47a,transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending}));
-  scene.add(pts);
-  tilt.rotation.z=.42;tilt.position.x=.55;
-  function size(){const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.95?17:14.5;cam.updateProjectionMatrix()}
-  new ResizeObserver(size).observe(box);size();
-  let tx=0,ty=0,cx=0,cy=0,vel=0,lastY=scrollY,vis=true,t0=performance.now();
-  box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1});
-  box.addEventListener('pointerleave',()=>{tx=0;ty=0});
-  addEventListener('scroll',()=>{vel+=(scrollY-lastY)*.0022;lastY=scrollY},{passive:true});
-  new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(box);
-  function frame(now){
-    const dt=Math.min(50,now-t0);t0=now;
-    cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;vel*=.92;
-    g.rotation.y+=dt*.00028+vel;
-    tilt.rotation.x=cy*.28;tilt.rotation.z=.42-cx*.16;tilt.rotation.y=cx*.35;
-    pts.position.x=-cx*.5;pts.position.y=cy*.3;
-    const p=pg.attributes.position.array;
-    for(let i=0;i<PN;i++){p[i*3+1]+=spd[i]*dt*.00045;if(p[i*3+1]>8)p[i*3+1]=-8}
-    pg.attributes.position.needsUpdate=true;
-    renderer.render(scene,cam);
-  }
-  if(reduce){renderer.render(scene,cam)}
-  else{renderer.setAnimationLoop(now=>{if(vis)frame(now);else t0=now})}
-  box.classList.add('gl');
-}catch(e){box.classList.add('nogl')}
+import {createScene} from './scene.js';
+import {glImages} from '/work/glfx.js';
+const g=window.gsap,M=window.M||{reduce:true,onIntro(){},wait(){}};
+let sc=null;try{sc=createScene(document.getElementById('cv'))}catch(e){console.error(e)}
+const chaps=[...document.querySelectorAll('.chap')],hero=document.getElementById('hero'),hs=document.getElementById('hstats'),score=document.getElementById('score'),scoreN=document.getElementById('scoreN'),prog=document.getElementById('prog'),bars=[...prog.querySelectorAll('s')];
+const win=(p,a,b)=>Math.max(0,Math.min(1,Math.min((p-a)/.04,(b-p)/.04)));
+const OFF=[1.5,1.7,-1.7,1.7,-1.7,0];
+function update(p){
+  const m=Math.min(4,Math.max(0,(p-.06)/.82*4));
+  if(sc){let o=0;if(innerWidth>980){if(p<.07)o=OFF[0];else if(p>.86)o=0;else o=OFF[Math.min(4,Math.round(m))+1]}sc.setMorph(m);sc.setOffset(o)}
+  const h=1-Math.min(1,p/.06);hero.style.opacity=h;hero.style.transform=`translateY(${(1-h)*-40}px)`;hero.style.pointerEvents=h<.3?'none':'';hs.style.opacity=h;
+  chaps.forEach(c=>{const v=win(p,+c.dataset.a,+c.dataset.b);c.style.opacity=v;c.style.visibility=v>0?'visible':'hidden';c.style.transform=(innerWidth>980?'translateY(-50%) ':'')+`translateY(${(1-v)*28}px)`});
+  const s=Math.max(0,Math.min(1,(p-.86)/.08));score.style.opacity=s;scoreN.textContent=Math.round(s*92);
+  prog.style.opacity=Math.min(1,Math.max(0,(p-.06)/.04))*(1-Math.max(0,(p-.95)/.05));
+  bars.forEach((b,i)=>{b.style.transform=`scaleX(${Math.max(0,Math.min(1,m-i+.5))})`});
+}
+if(g&&window.ScrollTrigger&&!M.reduce){
+  ScrollTrigger.create({trigger:'#scan',start:'top top',end:'bottom bottom',scrub:true,onUpdate:s=>update(s.progress)});update(0);
+  M.onIntro(()=>{sc&&sc.intro(2.6)});
+}else{if(sc)sc.show();chaps.forEach(c=>{c.style.opacity=1;c.style.visibility='visible'})}
+glImages();
 </script>
 </body>
 </html>

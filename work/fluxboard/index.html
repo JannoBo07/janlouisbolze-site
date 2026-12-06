@@ -3,507 +3,442 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fluxboard · SaaS-Landingpage (Konzept)</title>
+<title>Fluxboard · Analytics für Creator-Businesses (Konzept)</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#07080a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/work/fonts/fonts.css">
 <link rel="stylesheet" href="/work/concept.css">
+<link rel="stylesheet" href="/work/motion.css">
 <style>
-/* VOICE: calm product team, specific about what the tool does
-   IDEA: the product is the hero: a live dashboard floating in 3D that straightens as you scroll, with widgets you can touch
-   COLOUR/TYPE: white, slate ink, #4f46e5 indigo + #14b8a6 teal accents; Inter Tight throughout */
+/* Fluxboard v2: references are Linear, Vercel, Stripe and Raycast: near-black, crisp product UI,
+   light beams instead of decoration, gradient used only as light, mono for numbers.
+   Colour: #07080a night, #edeef0 text, #8a8f98 mute, beam #ff7a45 → #ff3d7f → #7a5cff. Type: Geist + Geist Mono. */
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#0f172a;--mute:#5b6476;--line:#e6e8ef;--bg2:#f7f8fb;--ind:#4f46e5;--ind2:#6366f1;--teal:#14b8a6;--green:#059669;--lsw-on:#fff}
-html{scroll-behavior:smooth}
-body{background:#fff;color:var(--ink);font:400 16px/1.55 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--bg:#07080a;--s1:#0d0f12;--s2:#131519;--ink:#edeef0;--mute:#8a8f98;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--a:#ff7a45;--b:#ff3d7f;--c:#7a5cff;--ok:#3ddc97;--lsw-on:#07080a;--cur:#edeef0;--cur-ink:#07080a;--cur-font:"Geist"}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 .wrap{width:min(1200px,100% - 48px);margin:0 auto}
-.navw{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid transparent;transition:border-color .3s}
-.navw.sc{border-color:var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.02em}
-.logo svg{width:26px;height:26px}
-.nl{display:flex;align-items:center;gap:26px;font-size:14px;color:var(--mute)}
-.nl a:hover{color:var(--ink)}
-.nl .lsw{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0}
-.btn.p{background:var(--ink);color:#fff;box-shadow:0 8px 20px -8px rgba(15,23,42,.45)}
-.btn.p:hover{transform:translateY(-1px);box-shadow:0 14px 28px -10px rgba(15,23,42,.5)}
-.btn.i{background:var(--ind);color:#fff;box-shadow:0 8px 24px -8px rgba(79,70,229,.6)}
-.btn.i:hover{transform:translateY(-1px);background:#4338ca}
-.btn.g{background:#fff;border:1px solid var(--line);color:var(--ink)}
-.btn.g:hover{border-color:#cbd0db}
-.btn.sm{height:38px;padding:0 14px;font-size:14px;border-radius:8px}
-.kick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ind);background:#eef0ff;border-radius:999px;padding:5px 12px}
-h2{font-weight:700;font-size:clamp(36px,4.6vw,58px);line-height:1.04;letter-spacing:-.04em;margin-top:16px}
-h2 span{background:linear-gradient(90deg,var(--ind),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:18px;color:var(--mute);max-width:34em;margin-top:16px}
-section{padding:110px 0}
+.mono{font-family:"Geist Mono",monospace}
+.grad{background:linear-gradient(90deg,var(--a),var(--b) 50%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kick{display:inline-flex;align-items:center;gap:10px;font:500 12.5px "Geist Mono",monospace;color:var(--mute);letter-spacing:.02em}
+.kick i{width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--c));box-shadow:0 0 12px var(--b)}
+h2{font-weight:600;font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.045em;background:linear-gradient(180deg,#fff 30%,#9aa0aa);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:18px}
+.lead{font-size:18px;color:var(--mute);max-width:34em;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;font-weight:500;font-size:15px;border:0;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.btn.w{background:var(--ink);color:#07080a}
+.btn.w:hover{box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+.btn.g{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line2)}
+.btn.g:hover{background:rgba(255,255,255,.09)}
+.btn kbd{font:500 11px "Geist Mono";padding:2px 6px;border-radius:5px;background:rgba(0,0,0,.12);border:1px solid rgba(0,0,0,.15)}
+section{position:relative}
 .center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+/* beam-bordered card */
+.beam{position:relative;border-radius:18px;background:var(--s1);border:1px solid var(--line);overflow:hidden;isolation:isolate}
+.beam::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),rgba(255,122,69,.8),rgba(255,61,127,.5) 30%,transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+.beam:hover::before{opacity:1}
+.beam::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(500px circle at var(--x,50%) var(--y,0%),rgba(122,92,255,.08),transparent 45%);opacity:0;transition:opacity .3s}
+.beam:hover::after{opacity:1}
+/* preloader */
+#pre{background:#000;display:grid;place-items:center}
+.pre-l{display:flex;align-items:center;gap:16px;font-weight:600;font-size:34px;letter-spacing:-.03em}
+.pre-l svg{width:48px;height:48px}
+.pre-l path{stroke-dasharray:60;stroke-dashoffset:60;animation:dr 1.4s cubic-bezier(.65,0,.35,1) forwards .2s}
+@keyframes dr{to{stroke-dashoffset:0}}
+.pre-c{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font:500 12px "Geist Mono";color:var(--mute)}
+.pre-b{position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--a),var(--b),var(--c))}
+/* nav */
+.cbar{position:relative;z-index:60}
+.navw{position:fixed;left:0;right:0;top:12px;z-index:50;display:flex;justify-content:center;pointer-events:none;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.navw.hide{transform:translateY(-140%)}
+nav{pointer-events:auto;display:flex;align-items:center;gap:28px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(13,15,18,.6);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);width:min(980px,calc(100% - 24px));justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.02em}
+.logo svg{width:24px;height:24px}
+.links{display:flex;gap:24px;font-size:14px;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.nr{display:flex;align-items:center;gap:10px}
+.nr .lsw{color:var(--ink);border-color:var(--line2)}
+.nr .btn{height:38px;font-size:14px;padding:0 16px;white-space:nowrap}
 /* hero */
-.hero{text-align:center;padding:72px 0 0;position:relative}
-.wash{position:absolute;left:50%;top:240px;width:1400px;height:900px;transform:translateX(-50%);background:radial-gradient(45% 45% at 50% 40%,rgba(79,70,229,.18),rgba(20,184,166,.07) 55%,transparent 75%);z-index:-1;pointer-events:none}
-.grid-bg{position:absolute;inset:0;z-index:-2;background:linear-gradient(#f1f2f6 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#f1f2f6 1px,transparent 1px) 0 0/48px 48px;-webkit-mask:radial-gradient(60% 50% at 50% 20%,#000,transparent);mask:radial-gradient(60% 50% at 50% 20%,#000,transparent)}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mute);background:#fff;box-shadow:0 2px 8px -4px rgba(15,23,42,.1)}
-.badge b{background:var(--ind);color:#fff;font-weight:600;font-size:11px;padding:3px 8px;border-radius:999px;letter-spacing:.02em}
-h1{font-weight:700;font-size:clamp(44px,6.4vw,84px);line-height:1;letter-spacing:-.05em;margin:24px auto 20px;max-width:12.5em}
-h1 span{background:linear-gradient(90deg,var(--ind),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{font-size:19px;color:var(--mute);max-width:34em;margin:0 auto}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
-.note{font-size:13px;color:var(--mute);margin-top:14px}
-/* 3D app */
-.scene{perspective:2200px;margin:64px auto 0;max-width:1120px;position:relative}
-.app3d{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,18deg)) rotateY(var(--ry,0deg));transform-origin:50% 0;will-change:transform}
-.app{border-radius:16px;border:1px solid var(--line);background:#fff;box-shadow:0 60px 120px -40px rgba(15,23,42,.4),0 0 0 6px rgba(255,255,255,.75);overflow:hidden;text-align:left}
-.bar{display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--bg2)}
-.bar i{width:10px;height:10px;border-radius:50%;background:#e2e5ec}
-.bar span{margin-left:12px;font-size:12px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 12px}
-.bar .live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--green);background:none;border:0;padding:0}
-.bar .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(5,150,105,.5)}70%{box-shadow:0 0 0 7px rgba(5,150,105,0)}100%{box-shadow:0 0 0 0 rgba(5,150,105,0)}}
-.ui{display:grid;grid-template-columns:200px 1fr;min-height:470px}
-.side{border-right:1px solid var(--line);padding:16px 12px;font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:3px}
-.side b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#98a1b2;margin:10px 8px 4px;font-weight:600}
-.side a{padding:7px 10px;border-radius:7px;display:flex;align-items:center;gap:8px}
-.side a::before{content:"";width:14px;height:14px;border-radius:4px;border:1.6px solid currentColor;opacity:.5}
-.side a.on{background:#eef0ff;color:var(--ind);font-weight:600}
-.main{padding:20px 22px;display:grid;gap:14px;align-content:start}
-.mh{display:flex;justify-content:space-between;align-items:center}
-.mh h3{font-size:18px;letter-spacing:-.02em}
-.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:3px}
-.seg button{border:0;background:none;font-size:12.5px;font-weight:600;color:var(--mute);padding:6px 11px;border-radius:6px;cursor:pointer;transition:background .2s,color .2s}
-.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .3s,background .3s}
-.kpi.flash{border-color:rgba(5,150,105,.5);background:#f0fdf8}
-.kpi small{font-size:12px;color:var(--mute)}
-.kpi b{display:block;font-size:24px;letter-spacing:-.03em;margin-top:2px;font-variant-numeric:tabular-nums}
-.kpi em{font-style:normal;font-size:12px;font-weight:600;color:var(--green)}
-.row2{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
-.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
-.card h4{font-size:13px;font-weight:600;display:flex;justify-content:space-between;color:var(--ink)}
-.card h4 span{font-weight:500;color:var(--mute)}
-.chart{position:relative;margin-top:10px}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:140px 24px 80px;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero>*:not(canvas){position:relative;z-index:1}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 40%,transparent,var(--bg) 85%);z-index:0;pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;font-size:13.5px;color:#c8cbd1;background:rgba(255,255,255,.04);position:relative}
+.badge::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 60%,var(--a),var(--b),var(--c),transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4s linear infinite}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.badge b{font-weight:500;font-size:12px;color:#07080a;background:var(--ink);padding:3px 9px;border-radius:999px}
+.hero h1{font-weight:600;font-size:clamp(50px,7.4vw,112px);line-height:.96;letter-spacing:-.055em;margin:28px auto 22px;max-width:11.5em;background:linear-gradient(180deg,#fff 35%,#8d939d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .grad{-webkit-text-fill-color:transparent}
+.hero .sub{font-size:19px;color:var(--mute);max-width:33em;margin:0 auto}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.note{font:500 12.5px "Geist Mono";color:#646a73;margin-top:16px}
+/* assemble */
+#assemble{height:300vh}
+.astage{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;perspective:2400px;overflow:hidden}
+.aglow{position:absolute;left:50%;top:55%;width:70vw;height:50vh;transform:translate(-50%,-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(122,92,255,.22),rgba(255,61,127,.08) 50%,transparent 75%);filter:blur(30px);pointer-events:none}
+.scaler{width:1120px;height:660px;transform:scale(var(--sc,1));flex:none}
+.app3d{position:relative;width:1120px;height:660px;transform-style:preserve-3d;transform-origin:50% 50%;will-change:transform}
+.L{position:absolute;transform-style:preserve-3d;will-change:transform}
+.frame{inset:0;border-radius:16px;background:linear-gradient(180deg,#0f1115,#0b0c0f);border:1px solid var(--line2);box-shadow:0 60px 120px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.02) inset}
+.bar{height:42px;display:flex;align-items:center;gap:7px;padding:0 16px;border-bottom:1px solid var(--line)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#262a31}
+.bar span{margin-left:12px;font:500 12px "Geist Mono";color:#5d636c;background:#0a0b0e;border:1px solid var(--line);border-radius:6px;padding:3px 12px}
+.bar .live{margin-left:auto;display:flex;align-items:center;gap:7px;font:500 12px "Geist Mono";color:var(--ok);background:none;border:0}
+.bar .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.side{position:absolute;left:0;top:42px;bottom:0;width:200px;border-right:1px solid var(--line);padding:16px 12px;font-size:13px;color:#7b818a}
+.side b{display:block;font:500 10.5px "Geist Mono";letter-spacing:.06em;text-transform:uppercase;color:#4f555d;margin:12px 8px 6px}
+.side a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px}
+.side a::before{content:"";width:13px;height:13px;border-radius:4px;border:1.5px solid currentColor;opacity:.6}
+.side a.on{background:rgba(255,255,255,.06);color:var(--ink)}
+.hdr{left:224px;right:24px;top:62px;display:flex;justify-content:space-between;align-items:center}
+.hdr h3{font-weight:600;font-size:19px;letter-spacing:-.02em}
+.seg{display:inline-flex;background:#0a0b0e;border:1px solid var(--line);border-radius:9px;padding:3px}
+.seg button{border:0;background:none;font:500 12.5px "Geist Mono";color:#7b818a;padding:6px 11px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#1d2026;color:var(--ink)}
+.kpis{left:224px;right:24px;top:112px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{border-radius:12px;background:#0f1115;border:1px solid var(--line);padding:14px 16px;transition:border-color .3s,box-shadow .3s}
+.kpi.flash{border-color:rgba(61,220,151,.5);box-shadow:0 0 30px -8px rgba(61,220,151,.4)}
+.kpi small{font-size:12px;color:#7b818a}
+.kpi b{display:block;font:500 25px "Geist Mono";letter-spacing:-.03em;margin:4px 0 2px}
+.kpi em{font:500 12px "Geist Mono";font-style:normal;color:var(--ok)}
+.chartc{left:224px;top:230px;width:540px;height:400px;border-radius:12px;background:#0f1115;border:1px solid var(--line);padding:16px 18px}
+.chartc h4,.srcc h4{font-size:13px;font-weight:500;display:flex;justify-content:space-between;color:var(--ink)}
+.chartc h4 span,.srcc h4 span{color:#646a73;font-weight:400}
+.chart{position:relative;margin-top:16px}
 .chart svg{width:100%;height:auto;display:block;overflow:visible}
-.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;border-radius:8px;padding:6px 9px;transform:translate(-50%,-110%);white-space:nowrap;opacity:0;transition:opacity .15s}
+.tip{position:absolute;top:0;pointer-events:none;background:#1d2026;border:1px solid var(--line2);color:var(--ink);font:500 12px "Geist Mono";border-radius:8px;padding:6px 9px;transform:translate(-50%,-115%);white-space:nowrap;opacity:0;transition:opacity .15s}
 .tip b{display:block;font-size:14px}
-.src{display:grid;gap:10px;margin-top:12px;font-size:13px}
-.src div{display:grid;grid-template-columns:76px 1fr 44px;align-items:center;gap:10px;color:var(--mute)}
-.src i{height:8px;border-radius:9px;background:var(--bg2);overflow:hidden;display:block}
-.src i s{display:block;height:100%;border-radius:9px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
-.src b{color:var(--ink);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-.float{position:absolute;z-index:5;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 60px -24px rgba(15,23,42,.4);padding:12px 14px;text-align:left;font-size:13px;pointer-events:none}
-.f1{right:-34px;top:250px;transform:translateZ(110px);width:250px}
-.f2{left:-40px;bottom:70px;transform:translateZ(150px);display:flex;align-items:center;gap:12px}
-.toast{display:flex;gap:10px;align-items:center;transition:opacity .35s,transform .35s}
+.srcc{left:780px;right:24px;top:230px;height:400px;border-radius:12px;background:#0f1115;border:1px solid var(--line);padding:16px 18px}
+.src{display:grid;gap:14px;margin-top:20px;font-size:13px}
+.src div{display:grid;grid-template-columns:78px 1fr 40px;align-items:center;gap:10px;color:#7b818a}
+.src i{height:6px;border-radius:9px;background:#1a1d22;overflow:hidden;display:block}
+.src i s{display:block;height:100%;border-radius:9px}
+.src b{color:var(--ink);font:500 13px "Geist Mono";text-align:right}
+.mini{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:#7b818a}
+.mini svg{width:100%;height:90px;display:block;margin-top:10px}
+.toastL{right:-40px;top:150px;width:270px}
+.goalL{left:-46px;bottom:60px}
+.fl{border-radius:14px;background:rgba(19,21,25,.92);border:1px solid var(--line2);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);padding:12px 14px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px}
+.toast{display:flex;gap:12px;align-items:center;transition:opacity .35s,transform .35s}
 .toast.out{opacity:0;transform:translateY(-6px)}
-.toast .ic{flex:none;width:34px;height:34px;border-radius:10px;background:#ecfdf5;display:grid;place-items:center;color:var(--green);font-weight:700}
-.toast b{display:block;font-size:13.5px}
-.toast span{color:var(--mute);font-size:12px}
-.ring{width:54px;height:54px;flex:none}
-.f2 b{display:block;font-size:20px;letter-spacing:-.03em}
-.f2 span{color:var(--mute);font-size:12px}
+.toast .ic{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(61,220,151,.12);display:grid;place-items:center;color:var(--ok);font:600 15px "Geist Mono"}
+.toast b{display:block;font-weight:500}
+.toast span{color:#7b818a;font-size:12px}
+.gl2{display:flex;align-items:center;gap:12px}
+.gl2 svg{width:54px;height:54px}
+.gl2 b{display:block;font:500 21px "Geist Mono";letter-spacing:-.03em}
+.gl2 span{color:#7b818a;font-size:12px}
+.call{position:absolute;z-index:5;font:500 12px "Geist Mono";color:#c8cbd1;display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;white-space:nowrap}
+.call i{width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 0 4px rgba(255,61,127,.18)}
 /* integrations */
-.int{padding:72px 0 0;text-align:center;font-size:14px;color:var(--mute)}
-.mq{overflow:hidden;margin-top:22px;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.mq div{display:flex;gap:12px;width:max-content;animation:mq 34s linear infinite}
-.mq span{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14.5px;color:#334155;background:#fff;white-space:nowrap}
-.mq span i{width:18px;height:18px;border-radius:5px;display:inline-block}
-@keyframes mq{to{transform:translateX(-50%)}}
-/* feature rows */
-.frow{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center;padding:56px 0}
-.frow.rev>:first-child{order:2}
-.frow h3{font-size:clamp(28px,3.2vw,40px);line-height:1.08;letter-spacing:-.035em;margin-top:14px}
-.frow p{font-size:17px;color:var(--mute);margin-top:14px;max-width:30em}
-.frow ul{list-style:none;margin-top:22px;display:grid;gap:10px}
-.frow li{display:flex;gap:10px;font-size:15px}
-.frow li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:#eef0ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
-.wid{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#fff,var(--bg2));padding:28px;box-shadow:0 30px 60px -36px rgba(15,23,42,.3);min-height:340px;position:relative;overflow:hidden}
-.wid::before{content:"";position:absolute;inset:-40% -20% auto auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(79,70,229,.12),transparent 65%);pointer-events:none}
-/* briefing */
-.brief{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
-.brief .hd{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
-.brief .hd i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--ind),var(--teal));display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
-.brief .hd b{color:var(--ink)}
-.brief p{font-size:15.5px;line-height:1.55;margin-top:14px;min-height:5.2em;color:var(--ink)}
-.brief p::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--ind);margin-left:2px;vertical-align:-3px;animation:caret 1s steps(1) infinite}
-@keyframes caret{50%{opacity:0}}
-.ins{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.ins div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;color:var(--mute);transition:border-color .3s,transform .3s}
-.ins div.on{border-color:var(--ind);transform:translateY(-3px)}
-.ins b{display:block;font-size:18px;color:var(--ink);letter-spacing:-.02em}
-/* goal */
-.goal{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:center;position:relative}
-.goal svg{width:180px;height:180px;transform:rotate(-90deg)}
-.goal circle{fill:none;stroke-width:14}
-.goal .gt{stroke:#e9ebf2}
-.goal .gp{stroke:url(#gg);stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.2,.7,.2,1)}
-.gcen{position:absolute;left:0;top:0;width:180px;height:180px;display:grid;place-items:center;text-align:center}
-.gcen b{font-size:36px;letter-spacing:-.04em;display:block;line-height:1}
-.gcen span{font-size:12px;color:var(--mute)}
-.goal label{font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
-.goal label output{font-weight:700;color:var(--ink);font-size:15px}
-.goal input[type=range]{width:100%;margin:12px 0 18px;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--ind) var(--p,50%),#e3e6ee var(--p,50%));cursor:pointer}
-.goal input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ind);box-shadow:0 4px 10px rgba(79,70,229,.35)}
-.goal input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--ind)}
-.gmsg{font-size:15px;border-radius:12px;padding:12px 14px;background:#ecfdf5;color:#065f46;transition:background .3s,color .3s}
-.gmsg.warn{background:#fff7ed;color:#9a3412}
-.gstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;font-size:12px;color:var(--mute)}
-.gstats b{display:block;font-size:17px;color:var(--ink)}
-/* sources */
-.srcw .seg{margin-bottom:18px}
-.srow{display:grid;grid-template-columns:110px 1fr 70px;gap:14px;align-items:center;padding:12px 10px;border-radius:12px;transition:background .25s;cursor:default}
-.srow:hover{background:#fff;box-shadow:0 6px 20px -12px rgba(15,23,42,.25)}
-.srow span{font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
-.srow span i{width:10px;height:10px;border-radius:3px}
-.srow .tr{height:12px;border-radius:12px;background:#eceef4;overflow:hidden}
-.srow .tr s{display:block;height:100%;border-radius:12px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
-.srow b{text-align:right;font-variant-numeric:tabular-nums}
+.ints{padding:30px 0 40px}
+.mq{overflow:hidden;margin-top:20px;-webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.mq>div{display:flex;gap:12px;width:max-content}
+.mq span{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;color:#c8cbd1;background:var(--s1);white-space:nowrap}
+.mq span i{width:16px;height:16px;border-radius:5px}
 /* bento */
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
-.bx{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--bg2);position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
-.bx:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(15,23,42,.35)}
-.bx .ico{width:40px;height:40px;border-radius:11px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
-.bx .ico svg{width:20px;height:20px;stroke:var(--ind);fill:none;stroke-width:1.8}
-.bx h4{font-size:18px;letter-spacing:-.02em;margin:16px 0 6px}
-.bx p{font-size:14.5px;color:var(--mute)}
-.bx.w{grid-column:span 2;background:linear-gradient(135deg,#eef0ff,#ecfeff)}
-.bx.dk{background:var(--ink);color:#fff;border-color:var(--ink)}
-.bx.dk p{color:#a5adbd}
-.bx.dk .ico{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12)}
-.bx.dk .ico svg{stroke:#5eead4}
-.spark{position:absolute;right:22px;bottom:22px;width:46%;height:90px}
+.feat{padding:140px 0 120px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:64px}
+.bento .beam{padding:28px}
+.bx-a{grid-column:span 4}.bx-b{grid-column:span 2}.bx-c{grid-column:span 3}.bx-d{grid-column:span 3}.bx-e,.bx-f,.bx-g{grid-column:span 2}
+.bento h3{font-weight:600;font-size:21px;letter-spacing:-.025em}
+.bento p{color:var(--mute);font-size:14.5px;margin-top:6px;max-width:30em}
+.brief{margin-top:22px;border-radius:12px;background:#0a0b0e;border:1px solid var(--line);padding:18px}
+.brief .hd{display:flex;align-items:center;gap:10px;font-size:13px;color:#7b818a}
+.brief .hd i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--a),var(--c));display:grid;place-items:center;font-style:normal;color:#fff}
+.brief .hd b{color:var(--ink);font-weight:500}
+.brief p{font-size:16px;line-height:1.55;margin-top:14px;min-height:5em;color:var(--ink);max-width:none}
+.brief p::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--b);margin-left:2px;vertical-align:-3px;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.ins{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.ins div{border-radius:10px;border:1px solid var(--line);background:#0a0b0e;padding:12px;font-size:12px;color:#7b818a;transition:border-color .3s}
+.ins div.on{border-color:rgba(255,61,127,.6)}
+.ins b{display:block;font:500 18px "Geist Mono";color:var(--ink)}
+.goal{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;margin-top:20px}
+.goal .ring{position:relative;width:150px;height:150px}
+.goal svg{width:150px;height:150px;transform:rotate(-90deg)}
+.goal circle{fill:none;stroke-width:12}
+.goal .gt{stroke:#1a1d22}
+.goal .gp{stroke:url(#gg);stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.16,1,.3,1)}
+.goal .gc{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.goal .gc b{display:block;font:500 28px "Geist Mono";letter-spacing:-.04em}
+.goal .gc span{font-size:11px;color:#7b818a}
+.goal label{font-size:12.5px;color:#7b818a;display:flex;justify-content:space-between}
+.goal label output{font:500 14px "Geist Mono";color:var(--ink)}
+.goal input[type=range]{width:100%;margin:12px 0 14px;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--b) var(--p,50%),#22262c var(--p,50%));cursor:pointer}
+.goal input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,61,127,.3)}
+.goal input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff}
+.gmsg{font-size:13.5px;border-radius:10px;padding:10px 12px;background:rgba(61,220,151,.1);color:#9be8c6}
+.gmsg.warn{background:rgba(255,122,69,.1);color:#ffb38f}
+.srow{display:grid;grid-template-columns:100px 1fr 70px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.srow span{display:flex;align-items:center;gap:8px;color:#c8cbd1}
+.srow span i{width:8px;height:8px;border-radius:2px}
+.srow .tr{height:8px;border-radius:8px;background:#1a1d22;overflow:hidden}
+.srow .tr s{display:block;height:100%;border-radius:8px;transition:width .8s cubic-bezier(.16,1,.3,1)}
+.srow b{text-align:right;font:500 13px "Geist Mono"}
+.alerts{margin-top:20px;display:grid;gap:10px}
+.alerts div{display:flex;gap:12px;align-items:center;border-radius:12px;border:1px solid var(--line);background:#0a0b0e;padding:12px 14px;font-size:13.5px}
+.alerts div i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:600 13px "Geist Mono"}
+.alerts div span{color:#7b818a;font-size:12px;display:block}
+.bx-e .ico,.bx-f .ico,.bx-g .ico{width:36px;height:36px;border-radius:10px;border:1px solid var(--line2);display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:18px;height:18px;stroke:#c8cbd1;fill:none;stroke-width:1.7}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:34px 24px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:500 40px "Geist Mono";letter-spacing:-.05em}
+.stats span{color:var(--mute);font-size:14px}
 /* pricing */
-.pt{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:30px;font-size:14px;font-weight:600}
-.sw{width:50px;height:28px;border-radius:999px;background:#d7dbe5;border:0;position:relative;cursor:pointer;transition:background .25s}
-.sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .25s}
-.sw[aria-checked="true"]{background:var(--ind)}
-.sw[aria-checked="true"]::after{transform:translateX(22px)}
-.save{background:#ecfdf5;color:var(--green);font-size:12px;padding:3px 8px;border-radius:999px}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;text-align:left}
-.tier{border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;background:#fff}
-.tier.f{border:2px solid var(--ind);box-shadow:0 30px 60px -30px rgba(79,70,229,.45);position:relative}
-.tier.f .tag{position:absolute;top:-13px;left:30px;background:var(--ind);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}
-.tier h4{font-size:18px}
-.tier p{font-size:14px;color:var(--mute);margin-top:4px}
-.tier .pr{font-size:46px;font-weight:700;letter-spacing:-.04em;margin:20px 0 4px;font-variant-numeric:tabular-nums}
-.tier .pr span{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0}
-.tier .pr span:last-child{margin-left:6px}
-.tier .pr .cur{font-size:inherit;font-weight:inherit;color:inherit;letter-spacing:inherit}
-.tier .pr.eu .am::after{content:" €"}
-.tier ul{list-style:none;margin:18px 0 26px;display:grid;gap:10px;flex:1;font-size:14.5px}
+.price{padding:140px 0 100px}
+.pt{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:30px;font-size:14px;color:#c8cbd1}
+.sw{width:46px;height:26px;border-radius:999px;background:#22262c;border:0;position:relative;cursor:pointer;transition:background .25s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s}
+.sw[aria-checked="true"]{background:var(--b)}
+.sw[aria-checked="true"]::after{transform:translateX(20px)}
+.save{font:500 12px "Geist Mono";color:var(--ok);background:rgba(61,220,151,.1);padding:3px 8px;border-radius:999px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;text-align:left}
+.tier{padding:30px;display:flex;flex-direction:column}
+.tier.f{background:linear-gradient(180deg,#14121c,#0d0f12);border-color:rgba(122,92,255,.4)}
+.tier .tag{position:absolute;top:24px;right:24px;font:500 11px "Geist Mono";padding:4px 9px;border-radius:999px;background:linear-gradient(90deg,var(--a),var(--b));color:#fff}
+.tier h4{font-weight:600;font-size:18px}
+.tier p{color:var(--mute);font-size:14px;margin-top:4px}
+.tier .pr{font:500 46px "Geist Mono";letter-spacing:-.05em;margin:24px 0 4px}
+.tier .pr span{font:400 14px "Geist";color:var(--mute);letter-spacing:0;margin-left:6px}
+.tier ul{list-style:none;margin:20px 0 26px;display:grid;gap:10px;flex:1;font-size:14.5px;color:#c8cbd1}
 .tier li{display:flex;gap:10px}
-.tier li::before{content:"✓";color:var(--teal);font-weight:700}
+.tier li::before{content:"";flex:none;width:14px;height:14px;margin-top:4px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--c))}
+.tier .btn{width:100%}
 /* faq */
-.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.faq{padding:60px 0 140px;display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
 .acc>div{border-bottom:1px solid var(--line)}
-.acc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;padding:22px 0;text-align:left;cursor:pointer;font-weight:600;font-size:17px;color:var(--ink)}
-.acc button::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-2px);transition:transform .35s}
+.acc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;padding:22px 0;text-align:left;cursor:pointer;font-weight:500;font-size:17px;color:var(--ink)}
+.acc button::after{content:"";flex:none;width:9px;height:9px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg) translate(-2px,-2px);transition:transform .35s}
 .acc button[aria-expanded="true"]::after{transform:rotate(225deg)}
-.acc .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.acc .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1)}
 .acc button[aria-expanded="true"]+.ans{grid-template-rows:1fr}
-.acc .ans p{overflow:hidden;color:var(--mute);max-width:40em}
+.acc .ans p{overflow:hidden;color:var(--mute)}
 .acc button[aria-expanded="true"]+.ans p{padding-bottom:22px}
-/* final cta */
-.fin{margin:0 auto 90px;border-radius:28px;background:radial-gradient(60% 120% at 80% 0%,rgba(20,184,166,.35),transparent 60%),radial-gradient(60% 120% at 10% 100%,rgba(79,70,229,.55),transparent 60%),var(--ink);color:#fff;text-align:center;padding:90px 24px;position:relative;overflow:hidden}
-.fin h2{color:#fff;margin:0 auto;max-width:14em}
-.fin p{color:#b4bccb;font-size:18px;margin:16px auto 0;max-width:30em}
-.fin .cta .btn.g{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
-.foot{border-top:1px solid var(--line);padding:22px 0 36px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.foot a{text-decoration:underline}
-@media (max-width:960px){
-  .nl a:not(.btn){display:none}
-  .ui{grid-template-columns:1fr}.side{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:1fr}
-  .f1{right:-8px;top:auto;bottom:-26px;width:230px}.f2{display:none}
-  .frow,.faq{grid-template-columns:1fr;gap:36px}.frow.rev>:first-child{order:0}
-  .bento,.tiers{grid-template-columns:1fr}.bx.w{grid-column:auto}
-  section{padding:80px 0}
+.fin{position:relative;margin:0 16px 16px;border-radius:28px;overflow:hidden;padding:150px 24px;text-align:center;border:1px solid var(--line)}
+.fin canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.fin>*:not(canvas){position:relative;z-index:1}
+.fin h2{font-size:clamp(46px,6vw,88px);margin:0 auto;max-width:12em}
+.foot{padding:26px 0 36px;font:500 12px "Geist Mono";color:#5d636c;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:980px){
+  .links{display:none}
+  #assemble{height:220vh}
+  .bento{grid-template-columns:1fr}.bx-a,.bx-b,.bx-c,.bx-d,.bx-e,.bx-f,.bx-g{grid-column:auto}
+  .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .tiers,.faq{grid-template-columns:1fr}
+  .call{display:none}
 }
-@media (max-width:520px){
-  .wrap{width:calc(100% - 32px)}
-  .nl .btn{display:none}.cta{flex-direction:column}.cta .btn{width:100%}
-  .main{padding:14px}.scene{margin-top:40px}
-  .goal{grid-template-columns:1fr;justify-items:center}.goal>div:last-child{width:100%}
-  .ins{grid-template-columns:1fr}
-  .wid{padding:18px}
-  .srow{grid-template-columns:84px 1fr 56px;gap:10px}
-  .mh .seg button{padding:6px 8px}
-  .fin{border-radius:20px;padding:64px 20px}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:560px){.logo{font-size:0;gap:0}nav{gap:10px}.wrap{width:calc(100% - 32px)}.nr .btn.g{display:none}.cta{flex-direction:column;align-items:stretch}.goal{grid-template-columns:1fr;justify-items:center}.goal>div:last-child{width:100%}.ins{grid-template-columns:1fr}.fin{padding:100px 20px}}
 </style>
 </head>
 <body>
+<div id="pre" data-out="fade"><div class="pre-l" data-pre-fade><svg viewBox="0 0 26 26" fill="none"><rect x="1" y="1" width="24" height="24" rx="7" stroke="#2a2e35"/><path d="M6 17l4.5-5 3.5 3 6-7" stroke="url(#pg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="pg" x1="0" x2="1"><stop stop-color="#ff7a45"/><stop offset=".5" stop-color="#ff3d7f"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs></svg>Fluxboard</div><span class="pre-c" data-pre-count>000</span><i class="pre-b" data-pre-bar></i></div>
 <div class="cbar"><span class="dot"></span><span data-ih="bar">Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Firma</span><a href="/work/" data-i="more">Mehr Projekte</a></div>
-<div class="navw" id="navw"><div class="wrap">
-  <nav>
-    <a class="logo" href="#"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#0f172a"/><path d="M6 17l4.5-5 3.5 3 6-7" fill="none" stroke="#14b8a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Fluxboard</a>
-    <div class="nl"><a href="#produkt" data-i="n1">Produkt</a><a href="#funktionen" data-i="n2">Funktionen</a><a href="#preise" data-i="n3">Preise</a>
-      <div class="lsw" role="group" aria-label="Sprache"><button type="button" data-lang="de"><span>DE</span></button><button type="button" data-lang="en"><span>EN</span></button></div>
-      <a class="btn p sm" href="#preise" data-i="nav_cta">Kostenlos starten</a></div>
-  </nav>
-</div></div>
+<div class="navw" id="navw"><nav>
+  <a class="logo" href="#"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#edeef0"/><path d="M6 17l4.5-5 3.5 3 6-7" fill="none" stroke="#07080a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Fluxboard</a>
+  <div class="links"><a href="#assemble" data-i="n1">Produkt</a><a href="#features" data-i="n2">Funktionen</a><a href="#preise" data-i="n3">Preise</a><a href="#faq">FAQ</a></div>
+  <div class="nr"><div class="lsw" role="group" aria-label="Sprache"><button type="button" data-lang="de"><span>DE</span></button><button type="button" data-lang="en"><span>EN</span></button></div><a class="btn w" href="#preise" data-magnetic=".2"><span data-magnetic-inner data-i="nav_cta">Kostenlos starten</span></a></div>
+</nav></div>
 
-<header class="hero">
-  <div class="grid-bg"></div><div class="wash"></div>
-  <div class="wrap">
-    <span class="badge"><b data-i="new">Neu</b><span data-i="badge">KI-Wochenreport jeden Montag in deinem Postfach</span></span>
-    <h1 data-ih="h1">Alle Zahlen deines Business. <span>Ein Dashboard.</span></h1>
-    <p class="sub" data-i="sub">Fluxboard verbindet Zahlungen, Social Media und dein CRM und zeigt dir jeden Morgen, was wirklich zählt.</p>
-    <div class="cta"><a class="btn p" href="#preise" data-i="cta1">14 Tage kostenlos testen</a><a class="btn g" href="#produkt" data-i="cta2">Live-Demo ansehen</a></div>
-    <p class="note" data-i="note">Keine Kreditkarte nötig · Setup in 4 Minuten</p>
-    <div class="scene" id="scene">
-      <div class="app3d" id="app3d">
-        <div class="app">
-          <div class="bar"><i></i><i></i><i></i><span>app.fluxboard.io/overview</span><span class="live">Live</span></div>
-          <div class="ui">
-            <div class="side"><b data-i="ws">Workspace</b><a class="on" data-i="m1">Übersicht</a><a data-i="m2">Umsatz</a><a data-i="m3">Content</a><a data-i="m4">Leads</a><b data-i="rep">Reports</b><a data-i="m5">Wochenreport</a><a data-i="m6">Ziele</a></div>
-            <div class="main">
-              <div class="mh"><h3 data-i="hi">Guten Morgen, Lena</h3><div class="seg" id="rng"><button type="button" data-r="d7" aria-pressed="false" data-i="r7">7 T.</button><button type="button" data-r="d30" aria-pressed="true" data-i="r30">30 T.</button><button type="button" data-r="w12" aria-pressed="false" data-i="r12">12 W.</button></div></div>
-              <div class="kpis">
-                <div class="kpi" id="kR"><small data-i="k1">Umsatz (30 T.)</small><b id="vR">48.210 €</b><em>+18,4 %</em></div>
-                <div class="kpi" id="kL"><small data-i="k2">Neue Leads</small><b id="vL">1.284</b><em>+9,1 %</em></div>
-                <div class="kpi"><small data-i="k3">Conversion</small><b>3,8 %</b><em>+0,6 pp</em></div>
-                <div class="kpi"><small data-i="k4">Reichweite</small><b>2,4 Mio.</b><em>+31 %</em></div>
-              </div>
-              <div class="row2">
-                <div class="card"><h4><span data-i="c1">Umsatz vs. Ziel</span><span id="clab" data-i="c1r30">letzte 30 Tage</span></h4>
-                  <div class="chart" id="chart">
-                    <svg viewBox="0 0 600 200" id="csvg" aria-hidden="true"><defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f46e5" stop-opacity=".24"/><stop offset="1" stop-color="#4f46e5" stop-opacity="0"/></linearGradient></defs>
-                      <g stroke="#eef0f4"><path d="M0 40H600M0 90H600M0 140H600M0 190H600"/></g>
-                      <path id="carea" fill="url(#fa)"/><path id="cline" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-                      <path id="cgoal" fill="none" stroke="#14b8a6" stroke-width="2" stroke-dasharray="6 6"/>
-                      <line id="cx" y1="0" y2="200" stroke="#c7cbe0" stroke-dasharray="3 4" opacity="0"/><circle id="cdot" r="5.5" fill="#fff" stroke="#4f46e5" stroke-width="3" opacity="0"/></svg>
-                    <div class="tip" id="tip"></div>
-                  </div></div>
-                <div class="card"><h4><span data-i="c2">Leads nach Quelle</span></h4>
-                  <div class="src"><div>YouTube<i><s style="width:78%;background:#4f46e5"></s></i><b>612</b></div><div>Instagram<i><s style="width:52%;background:#14b8a6"></s></i><b>401</b></div><div>TikTok<i><s style="width:26%;background:#a5b4fc"></s></i><b>198</b></div><div>Newsletter<i><s style="width:10%;background:#99f6e4"></s></i><b>73</b></div></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="float f1"><div class="toast" id="toast"><span class="ic">€</span><div><b id="tt">Neuer Kauf · +129 €</b><span id="ts">Stripe · gerade eben</span></div></div></div>
-        <div class="float f2"><svg class="ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" fill="none" stroke="#e9ebf2" stroke-width="6"/><circle cx="27" cy="27" r="22" fill="none" stroke="#14b8a6" stroke-width="6" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="20" transform="rotate(-90 27 27)"/></svg><div><b>86 %</b><span data-i="fl2">vom Monatsziel</span></div></div>
-      </div>
-    </div>
-  </div>
-</header>
+<main>
+<section class="hero">
+  <canvas id="fx1" aria-hidden="true"></canvas>
+  <span class="badge" data-intro><b data-i="new">Neu</b><span data-i="badge">KI-Wochenreport, jeden Montag im Postfach</span></span>
+  <h1 data-split data-intro data-ih="h1">Alle Zahlen deines Business. <span class="grad">Ein Dashboard.</span></h1>
+  <p class="sub" data-intro data-i="sub">Fluxboard verbindet Zahlungen, Social Media und CRM und sagt dir jeden Morgen in drei Sätzen, was wirklich zählt.</p>
+  <div class="cta" data-intro><a class="btn w" href="#preise" data-magnetic><span data-magnetic-inner data-i="cta1">14 Tage kostenlos testen</span></a><a class="btn g" href="#assemble"><span data-i="cta2">Produkt ansehen</span> <kbd>↓</kbd></a></div>
+  <p class="note" data-intro data-i="note">Keine Kreditkarte · Setup in 4 Minuten · EU-Hosting</p>
+</section>
 
-<div class="int wrap"><span data-i="int">Verbindet sich in Sekunden mit deinen Tools</span></div>
-<div class="mq" aria-hidden="true"><div>
-  <span><i style="background:#635bff"></i>Stripe</span><span><i style="background:#ff0033"></i>YouTube</span><span><i style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)"></i>Instagram</span><span><i style="background:#111"></i>TikTok</span><span><i style="background:#ff7a59"></i>HubSpot</span><span><i style="background:#000"></i>Notion</span><span><i style="background:#4a154b"></i>Slack</span><span><i style="background:#96bf48"></i>Shopify</span><span><i style="background:#0f9d58"></i>Sheets</span><span><i style="background:#2d8cff"></i>Calendly</span>
-  <span><i style="background:#635bff"></i>Stripe</span><span><i style="background:#ff0033"></i>YouTube</span><span><i style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)"></i>Instagram</span><span><i style="background:#111"></i>TikTok</span><span><i style="background:#ff7a59"></i>HubSpot</span><span><i style="background:#000"></i>Notion</span><span><i style="background:#4a154b"></i>Slack</span><span><i style="background:#96bf48"></i>Shopify</span><span><i style="background:#0f9d58"></i>Sheets</span><span><i style="background:#2d8cff"></i>Calendly</span>
-</div></div>
-
-<section id="produkt">
-  <div class="wrap">
-    <div class="center" data-rv><span class="kick" data-i="pr_k">Produkt</span><h2 data-ih="pr_h">Weniger Tabs. <span>Mehr Klarheit.</span></h2><p class="lead" data-i="pr_p">Drei Dinge, die Fluxboard jeden Tag für dich erledigt. Probier sie direkt hier aus.</p></div>
-
-    <div class="frow">
-      <div data-rv><span class="kick" data-i="a_k">Morgens</span><h3 data-i="a_h">Dein Briefing, bevor der Kaffee fertig ist.</h3><p data-i="a_p">Fluxboard liest über Nacht alle deine Quellen und fasst zusammen, was sich verändert hat. In Sätzen, nicht in Tabellen.</p><ul data-ih="a_l"><li>Was gestern überdurchschnittlich lief</li><li>Was heute Aufmerksamkeit braucht</li><li>Eine konkrete Empfehlung</li></ul></div>
-      <div class="wid" data-rv="2">
-        <div class="brief"><div class="hd"><i>✦</i><div><b data-i="b_t">Dein Briefing</b> · <span data-i="b_d">Dienstag, 7:02</span></div></div><p id="type"></p></div>
-        <div class="ins" id="ins"><div><span data-i="i1">Umsatz gestern</span><b>+2.340 €</b></div><div><span data-i="i2">Bestes Video</span><b>41,2K</b></div><div><span data-i="i3">Offene Leads</span><b>27</b></div></div>
-      </div>
-    </div>
-
-    <div class="frow rev" id="funktionen">
-      <div data-rv><span class="kick" data-i="g_k">Ziele</span><h3 data-i="g_h">Ziele, die jeden Tag mitrechnen.</h3><p data-i="g_p">Setz ein Monatsziel und Fluxboard sagt dir, ob du auf Kurs bist und was pro Tag noch fehlt. Zieh am Regler.</p><ul data-ih="g_l"><li>Prognose aus deinem echten Tempo</li><li>Warnung, wenn du abfällst</li><li>Ziele für Umsatz, Leads oder Reichweite</li></ul></div>
-      <div class="wid" data-rv="2">
-        <div class="goal">
-          <div style="position:relative"><svg viewBox="0 0 180 180"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><circle class="gt" cx="90" cy="90" r="76"/><circle class="gp" id="gp" cx="90" cy="90" r="76" stroke-dasharray="477.5" stroke-dashoffset="477.5"/></svg><div class="gcen"><div><b id="gpct">0 %</b><span data-i="g_c">Prognose</span></div></div></div>
-          <div>
-            <label for="gr"><span data-i="g_l1">Monatsziel Umsatz</span><output id="go"></output></label>
-            <input type="range" id="gr" min="30000" max="140000" step="5000" value="75000">
-            <div class="gmsg" id="gmsg"></div>
-            <div class="gstats"><div><span data-i="g_s1">Bisher (Tag 18)</span><b id="gs1"></b></div><div><span data-i="g_s2">Prognose Monatsende</span><b id="gs2"></b></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="frow">
-      <div data-rv><span class="kick" data-i="s_k">Quellen</span><h3 data-i="s_h">Jede Quelle. Ein Blick.</h3><p data-i="s_p">Sieh sofort, welcher Kanal dir Leads bringt und welcher Umsatz. Oft sind das nicht dieselben.</p><ul data-ih="s_l"><li>Attribution bis zum Kauf</li><li>Vergleich über beliebige Zeiträume</li><li>Export als CSV oder in Slack</li></ul></div>
-      <div class="wid srcw" data-rv="2">
-        <div class="seg" id="sseg"><button type="button" aria-pressed="true" data-m="l" data-i="s_b1">Leads</button><button type="button" aria-pressed="false" data-m="r" data-i="s_b2">Umsatz</button></div>
-        <div id="srows"></div>
-      </div>
-    </div>
+<section id="assemble">
+  <div class="astage" id="astage">
+    <div class="aglow"></div>
+    <div class="scaler" id="scaler"><div class="app3d" id="app3d">
+      <div class="L frame" data-z="0" data-x="0" data-y="0"><div class="bar"><i></i><i></i><i></i><span>app.fluxboard.io/overview</span><span class="live">Live</span></div>
+        <div class="side"><b data-i="ws">Workspace</b><a class="on" data-i="m1">Übersicht</a><a data-i="m2">Umsatz</a><a data-i="m3">Content</a><a data-i="m4">Leads</a><b data-i="rep">Reports</b><a data-i="m5">Wochenreport</a><a data-i="m6">Ziele</a></div></div>
+      <div class="L hdr" data-z="70" data-x="-40" data-y="-60"><h3 data-i="hi">Guten Morgen, Lena</h3><div class="seg" id="rng"><button type="button" data-r="d7" aria-pressed="false" data-i="r7">7 T</button><button type="button" data-r="d30" aria-pressed="true" data-i="r30">30 T</button><button type="button" data-r="w12" aria-pressed="false" data-i="r12">12 W</button></div></div>
+      <div class="L kpis" data-z="150" data-x="60" data-y="-110">
+        <div class="kpi" id="kR"><small data-i="k1">Umsatz (30 T)</small><b id="vR">48.210 €</b><em>+18,4 %</em></div>
+        <div class="kpi" id="kL"><small data-i="k2">Neue Leads</small><b id="vL">1.284</b><em>+9,1 %</em></div>
+        <div class="kpi"><small data-i="k3">Conversion</small><b>3,8 %</b><em>+0,6 pp</em></div>
+        <div class="kpi"><small data-i="k4">Reichweite</small><b data-i="k4v">2,4 Mio.</b><em>+31 %</em></div></div>
+      <div class="L chartc" data-z="230" data-x="-120" data-y="40"><h4><span style="color:var(--ink)" data-i="c1">Umsatz vs. Ziel</span><span id="clab" data-i="c1r30">letzte 30 Tage</span></h4>
+        <div class="chart" id="chart"><svg viewBox="0 0 600 300" aria-hidden="true"><defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3d7f" stop-opacity=".28"/><stop offset="1" stop-color="#7a5cff" stop-opacity="0"/></linearGradient><linearGradient id="fl" x1="0" x2="1"><stop stop-color="#ff7a45"/><stop offset=".5" stop-color="#ff3d7f"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs>
+          <g stroke="#1a1d22"><path d="M0 60H600M0 135H600M0 210H600M0 285H600"/></g><path id="carea" fill="url(#fa)"/><path id="cline" fill="none" stroke="url(#fl)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path id="cgoal" fill="none" stroke="#3a3f47" stroke-width="1.5" stroke-dasharray="5 6"/>
+          <line id="cx" y1="0" y2="300" stroke="#3a3f47" stroke-dasharray="3 4" opacity="0"/><circle id="cdot" r="5.5" fill="#07080a" stroke="#ff3d7f" stroke-width="3" opacity="0"/></svg><div class="tip" id="tip"></div></div></div>
+      <div class="L srcc" data-z="230" data-x="140" data-y="60"><h4><span style="color:var(--ink)" data-i="c2">Leads nach Quelle</span><span>30 T</span></h4>
+        <div class="src"><div>YouTube<i><s style="width:78%;background:#ff3d7f"></s></i><b>612</b></div><div>Instagram<i><s style="width:52%;background:#ff7a45"></s></i><b>401</b></div><div>TikTok<i><s style="width:26%;background:#7a5cff"></s></i><b>198</b></div><div>Newsletter<i><s style="width:10%;background:#3a3f47"></s></i><b>73</b></div></div>
+        <div class="mini"><span data-i="mini">Besucher heute</span><svg viewBox="0 0 280 90"><path d="M0 70 L20 64 L40 66 L60 52 L80 58 L100 40 L120 46 L140 30 L160 36 L180 22 L200 28 L220 16 L240 22 L260 10 L280 14" fill="none" stroke="#3ddc97" stroke-width="2"/></svg></div></div>
+      <div class="L toastL fl" data-z="360" data-x="120" data-y="-60"><div class="toast" id="toast"><span class="ic">€</span><div><b id="tt">Neuer Kauf · +129 €</b><span id="ts">Stripe · gerade eben</span></div></div></div>
+      <div class="L goalL fl gl2" data-z="380" data-x="-120" data-y="80"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" fill="none" stroke="#1a1d22" stroke-width="6"/><circle cx="27" cy="27" r="22" fill="none" stroke="#3ddc97" stroke-width="6" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="20" transform="rotate(-90 27 27)"/></svg><div><b>86 %</b><span data-i="fl2">vom Monatsziel</span></div></div>
+    </div></div>
+    <div class="call" id="call1" style="left:7%;top:22%"><i></i><span data-i="cl1">Umsatz live aus Stripe &amp; Shopify</span></div>
+    <div class="call" id="call2" style="right:6%;top:30%"><i></i><span data-i="cl2">Leads aus jedem Kanal</span></div>
+    <div class="call" id="call3" style="left:9%;bottom:16%"><i></i><span data-i="cl3">Ziele, die mitrechnen</span></div>
   </div>
 </section>
 
-<section style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap">
-    <div class="center" data-rv><span class="kick" data-i="bn_k">Und außerdem</span><h2 data-ih="bn_h">Alles, was ein Team <span>wirklich braucht.</span></h2></div>
-    <div class="bento">
-      <div class="bx w" data-rv><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg></div><h4 data-i="bx1h">KI-Wochenreport</h4><p data-i="bx1p" style="max-width:22em">Jeden Montag drei konkrete Hebel, aus deinen echten Zahlen abgeleitet, direkt in dein Postfach.</p><svg class="spark" viewBox="0 0 200 90" aria-hidden="true"><path d="M0 70 L25 62 L50 66 L75 48 L100 52 L125 34 L150 38 L175 18 L200 10" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/><circle cx="200" cy="10" r="5" fill="#4f46e5"/></svg></div>
-      <div class="bx dk" data-rv="2"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h4 data-i="bx2h">EU-Hosting</h4><p data-i="bx2p">Daten bleiben in Frankfurt. DSGVO-konform ab Tag eins.</p></div>
-      <div class="bx" data-rv><div class="ico"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></div><h4 data-i="bx3h">Smarte Alerts</h4><p data-i="bx3p">Benachrichtigung, wenn etwas ungewöhnlich gut oder schlecht läuft.</p></div>
-      <div class="bx" data-rv="2"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M17 11a3 3 0 100-6M22 21a5 5 0 00-5-5"/></svg></div><h4 data-i="bx4h">Fürs ganze Team</h4><p data-i="bx4p">Rollen, geteilte Dashboards und Kommentare an jeder Zahl.</p></div>
-      <div class="bx" data-rv="3"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h4 data-i="bx5h">App für unterwegs</h4><p data-i="bx5p">Dein Dashboard auf iOS und Android, mit Widget für den Homescreen.</p></div>
-    </div>
+<section class="ints wrap center"><span class="kick"><i></i><span data-i="int">Verbindet sich in Sekunden mit deinen Tools</span></span>
+  <div class="mq" data-marquee="40"><div>
+    <span><i style="background:#635bff"></i>Stripe</span><span><i style="background:#ff0033"></i>YouTube</span><span><i style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)"></i>Instagram</span><span><i style="background:#fff"></i>TikTok</span><span><i style="background:#ff7a59"></i>HubSpot</span><span><i style="background:#fff"></i>Notion</span><span><i style="background:#4a154b"></i>Slack</span><span><i style="background:#96bf48"></i>Shopify</span><span><i style="background:#0f9d58"></i>Sheets</span><span><i style="background:#2d8cff"></i>Calendly</span></div></div>
+</section>
+
+<section class="feat wrap" id="features">
+  <div class="center"><span class="kick"><i></i><span data-i="f_k">Funktionen</span></span><h2 data-split data-ih="f_h">Weniger Tabs.<br>Mehr Klarheit.</h2><p class="lead" data-reveal data-i="f_p">Fluxboard erledigt jeden Morgen die Arbeit, für die du sonst zehn Tabs öffnest. Probier es direkt hier aus.</p></div>
+  <div class="bento" data-stagger>
+    <div class="beam bx-a"><h3 data-i="b1h">Dein Briefing, bevor der Kaffee fertig ist.</h3><p data-i="b1p">Über Nacht liest Fluxboard alle Quellen und fasst zusammen, was sich verändert hat. In Sätzen, nicht in Tabellen.</p>
+      <div class="brief"><div class="hd"><i>✦</i><div><b data-i="bt">Briefing</b> · <span data-i="bd">Dienstag, 7:02</span></div></div><p id="type"></p></div>
+      <div class="ins" id="ins"><div><span data-i="i1">Umsatz gestern</span><b>+2.340 €</b></div><div><span data-i="i2">Bestes Video</span><b>41,2K</b></div><div><span data-i="i3">Offene Leads</span><b>27</b></div></div></div>
+    <div class="beam bx-b"><h3 data-i="b2h">Alerts, die sich melden.</h3><p data-i="b2p">Wenn etwas ungewöhnlich gut oder schlecht läuft.</p>
+      <div class="alerts" id="alerts"><div><i style="background:rgba(61,220,151,.12);color:#3ddc97">↑</i><div><b data-i="al1">Reel läuft 4× über Schnitt</b><span data-i="al1s">Instagram · vor 12 Min.</span></div></div><div><i style="background:rgba(255,122,69,.12);color:#ff7a45">!</i><div><b data-i="al2">Checkout-Abbrüche +38 %</b><span data-i="al2s">Stripe · vor 1 Std.</span></div></div><div><i style="background:rgba(122,92,255,.14);color:#9f8bff">✦</i><div><b data-i="al3">Ziel diese Woche erreicht</b><span data-i="al3s">Umsatz · heute</span></div></div></div></div>
+    <div class="beam bx-c"><h3 data-i="b3h">Ziele, die jeden Tag mitrechnen.</h3><p data-i="b3p">Zieh am Regler.</p>
+      <div class="goal"><div class="ring"><svg viewBox="0 0 150 150"><defs><linearGradient id="gg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ff7a45"/><stop offset=".5" stop-color="#ff3d7f"/><stop offset="1" stop-color="#7a5cff"/></linearGradient></defs><circle class="gt" cx="75" cy="75" r="62"/><circle class="gp" id="gp" cx="75" cy="75" r="62" stroke-dasharray="389.6" stroke-dashoffset="389.6"/></svg><div class="gc"><div><b id="gpct">0 %</b><span data-i="gc">Prognose</span></div></div></div>
+        <div><label for="gr"><span data-i="gl">Monatsziel</span><output id="go"></output></label><input type="range" id="gr" min="30000" max="140000" step="5000" value="75000"><div class="gmsg" id="gmsg"></div></div></div></div>
+    <div class="beam bx-d"><h3 data-i="b4h">Jede Quelle. Ein Blick.</h3><p data-i="b4p">Welcher Kanal Leads bringt und welcher Umsatz. Oft nicht derselbe.</p>
+      <div class="seg" id="sseg" style="margin-top:18px"><button type="button" aria-pressed="true" data-m="l" data-i="sb1">Leads</button><button type="button" aria-pressed="false" data-m="r" data-i="sb2">Umsatz</button></div><div id="srows" style="margin-top:8px"></div></div>
+    <div class="beam bx-e"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3 data-i="b5h">EU-Hosting</h3><p data-i="b5p">Daten bleiben in Frankfurt. DSGVO-konform ab Tag eins.</p></div>
+    <div class="beam bx-f"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M17 11a3 3 0 100-6M22 21a5 5 0 00-5-5"/></svg></div><h3 data-i="b6h">Fürs ganze Team</h3><p data-i="b6p">Rollen, geteilte Dashboards, Kommentare an jeder Zahl.</p></div>
+    <div class="beam bx-g"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3 data-i="b7h">App für unterwegs</h3><p data-i="b7p">iOS und Android, mit Widget für den Homescreen.</p></div>
   </div>
 </section>
 
-<section id="preise">
-  <div class="wrap center">
-    <div data-rv><span class="kick" data-i="p_k">Preise</span><h2 data-ih="p_h">Einfach. <span>Monatlich kündbar.</span></h2></div>
-    <div class="pt"><span data-i="p_m">Monatlich</span><button class="sw" id="sw" type="button" role="switch" aria-checked="false" aria-label="Jährlich"></button><span data-i="p_y">Jährlich</span><span class="save" data-i="p_s">2 Monate gratis</span></div>
-    <div class="tiers">
-      <div class="tier" data-rv><h4>Solo</h4><p data-i="t1p">Für Creator und Selbstständige.</p><div class="pr"><span class="cur"></span><em class="am" data-m="19" data-y="15" style="font-style:normal">19</em><span data-i="pm">/ Monat</span></div><ul data-ih="t1l"><li>5 Datenquellen</li><li>Tägliches Briefing</li><li>1 Monatsziel</li></ul><a class="btn g" href="#preise" data-i="tb">Kostenlos testen</a></div>
-      <div class="tier f" data-rv="2"><span class="tag" data-i="tf">Beliebt</span><h4>Team</h4><p data-i="t2p">Für wachsende Teams bis 10 Personen.</p><div class="pr"><span class="cur"></span><em class="am" data-m="49" data-y="39" style="font-style:normal">49</em><span data-i="pm">/ Monat</span></div><ul data-ih="t2l"><li>Unbegrenzte Quellen</li><li>KI-Wochenreport</li><li>Geteilte Dashboards</li><li>Slack-Alerts</li></ul><a class="btn i" href="#preise" data-i="tb">Kostenlos testen</a></div>
-      <div class="tier" data-rv="3"><h4>Scale</h4><p data-i="t3p">Für Unternehmen mit mehreren Marken.</p><div class="pr"><span class="cur"></span><em class="am" data-m="129" data-y="107" style="font-style:normal">129</em><span data-i="pm">/ Monat</span></div><ul data-ih="t3l"><li>Mehrere Workspaces</li><li>API-Zugang</li><li>Persönliches Onboarding</li></ul><a class="btn g" href="#preise" data-i="tc">Kontakt</a></div>
-    </div>
+<section class="wrap"><div class="stats" data-stagger><div><b>4′</b><span data-i="st1">Setup, ohne Code</span></div><div><b>40+</b><span data-i="st2">Integrationen</span></div><div><b>EU</b><span data-i="st3">Hosting in Frankfurt</span></div><div><b>99,9 %</b><span data-i="st4">Verfügbarkeit, Ziel</span></div></div></section>
+
+<section class="price wrap center" id="preise">
+  <span class="kick"><i></i><span data-i="p_k">Preise</span></span><h2 data-split data-ih="p_h">Einfach.<br>Monatlich kündbar.</h2>
+  <div class="pt"><span data-i="p_m">Monatlich</span><button class="sw" id="sw" type="button" role="switch" aria-checked="false" aria-label="Jährlich"></button><span data-i="p_y">Jährlich</span><span class="save" data-i="p_s">2 Monate gratis</span></div>
+  <div class="tiers" data-stagger>
+    <div class="beam tier"><h4>Solo</h4><p data-i="t1p">Für Creator und Selbstständige.</p><div class="pr"><span class="cur" style="font:inherit;color:inherit;margin:0"></span><em class="am" data-m="19" data-y="15" style="font-style:normal">19</em><span data-i="pm">/ Monat</span></div><ul data-ih="t1l"><li>5 Datenquellen</li><li>Tägliches Briefing</li><li>1 Monatsziel</li></ul><a class="btn g" href="#preise" data-i="tb">Kostenlos testen</a></div>
+    <div class="beam tier f"><span class="tag" data-i="tf">Beliebt</span><h4>Team</h4><p data-i="t2p">Für wachsende Teams bis 10 Personen.</p><div class="pr"><span class="cur" style="font:inherit;color:inherit;margin:0"></span><em class="am" data-m="49" data-y="39" style="font-style:normal">49</em><span data-i="pm">/ Monat</span></div><ul data-ih="t2l"><li>Unbegrenzte Quellen</li><li>KI-Wochenreport</li><li>Geteilte Dashboards</li><li>Slack-Alerts</li></ul><a class="btn w" href="#preise" data-i="tb">Kostenlos testen</a></div>
+    <div class="beam tier"><h4>Scale</h4><p data-i="t3p">Für Unternehmen mit mehreren Marken.</p><div class="pr"><span class="cur" style="font:inherit;color:inherit;margin:0"></span><em class="am" data-m="129" data-y="107" style="font-style:normal">129</em><span data-i="pm">/ Monat</span></div><ul data-ih="t3l"><li>Mehrere Workspaces</li><li>API-Zugang</li><li>Persönliches Onboarding</li></ul><a class="btn g" href="#preise" data-i="tc">Kontakt</a></div>
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap faq">
-    <div data-rv><span class="kick">FAQ</span><h2 data-ih="q_h">Gute <span>Fragen.</span></h2></div>
-    <div class="acc" data-acc data-rv="2">
-      <div><button aria-expanded="true" data-i="q1">Wie lange dauert das Setup?</button><div class="ans"><p data-i="a1">Rund vier Minuten. Du verbindest deine Tools per Klick, Fluxboard lädt die letzten 12 Monate automatisch.</p></div></div>
-      <div><button aria-expanded="false" data-i="q2">Brauche ich technisches Wissen?</button><div class="ans"><p data-i="a2">Nein. Keine Formeln, kein Code. Wenn du eine App installieren kannst, kannst du Fluxboard einrichten.</p></div></div>
-      <div><button aria-expanded="false" data-i="q3">Kann ich jederzeit kündigen?</button><div class="ans"><p data-i="a3">Ja, monatlich und mit einem Klick in den Einstellungen. Deine Daten kannst du vorher exportieren.</p></div></div>
-      <div><button aria-expanded="false" data-i="q4">Wo liegen meine Daten?</button><div class="ans"><p data-i="a4">Auf Servern in Frankfurt am Main, verschlüsselt im Ruhezustand und bei der Übertragung.</p></div></div>
-    </div>
+<section class="wrap faq" id="faq">
+  <div><span class="kick"><i></i>FAQ</span><h2 data-split data-ih="q_h">Gute<br>Fragen.</h2></div>
+  <div class="acc" data-acc>
+    <div><button aria-expanded="true" data-i="q1">Wie lange dauert das Setup?</button><div class="ans"><p data-i="a1">Rund vier Minuten. Du verbindest deine Tools per Klick, Fluxboard lädt die letzten 12 Monate automatisch.</p></div></div>
+    <div><button aria-expanded="false" data-i="q2">Brauche ich technisches Wissen?</button><div class="ans"><p data-i="a2">Nein. Keine Formeln, kein Code. Wenn du eine App installieren kannst, kannst du Fluxboard einrichten.</p></div></div>
+    <div><button aria-expanded="false" data-i="q3">Kann ich jederzeit kündigen?</button><div class="ans"><p data-i="a3">Ja, monatlich und mit einem Klick. Deine Daten kannst du vorher exportieren.</p></div></div>
+    <div><button aria-expanded="false" data-i="q4">Wo liegen meine Daten?</button><div class="ans"><p data-i="a4">Auf Servern in Frankfurt am Main, verschlüsselt im Ruhezustand und bei der Übertragung.</p></div></div>
   </div>
 </section>
 
-<div class="wrap"><div class="fin" data-rv>
-  <h2 data-ih="f_h">Starte deinen Morgen mit Klarheit.</h2>
-  <p data-i="f_p">14 Tage kostenlos, keine Kreditkarte, in vier Minuten eingerichtet.</p>
-  <div class="cta"><a class="btn i" href="#preise" data-i="cta1">14 Tage kostenlos testen</a><a class="btn g" href="#produkt" data-i="cta2">Live-Demo ansehen</a></div>
-</div></div>
-
+<section class="fin"><canvas id="fx2" aria-hidden="true"></canvas>
+  <h2 data-split data-ih="fin_h">Starte deinen Morgen mit Klarheit.</h2><p class="lead" data-reveal data-i="fin_p" style="margin:18px auto 0">14 Tage kostenlos, keine Kreditkarte, in vier Minuten eingerichtet.</p>
+  <div class="cta" data-reveal><a class="btn w" href="#preise" data-magnetic><span data-magnetic-inner data-i="cta1">14 Tage kostenlos testen</span></a></div>
+</section>
+</main>
 <div class="wrap foot"><span data-ih="foot">Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Beispieldaten · Markennamen gehören ihren Inhabern</span><span><a href="/impressum" data-i="imp">Impressum</a> · <a href="/datenschutz" data-i="priv">Datenschutz</a></span></div>
 
 <script>
 window.I18N={
-de:{_title:"Fluxboard · SaaS-Landingpage (Konzept)",bar:'Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Firma',more:"Mehr Projekte",n1:"Produkt",n2:"Funktionen",n3:"Preise",nav_cta:"Kostenlos starten",new:"Neu",badge:"KI-Wochenreport jeden Montag in deinem Postfach",h1:'Alle Zahlen deines Business. <span>Ein Dashboard.</span>',sub:"Fluxboard verbindet Zahlungen, Social Media und dein CRM und zeigt dir jeden Morgen, was wirklich zählt.",cta1:"14 Tage kostenlos testen",cta2:"Live-Demo ansehen",note:"Keine Kreditkarte nötig · Setup in 4 Minuten",
-ws:"Workspace",m1:"Übersicht",m2:"Umsatz",m3:"Content",m4:"Leads",rep:"Reports",m5:"Wochenreport",m6:"Ziele",hi:"Guten Morgen, Lena",r7:"7 T.",r30:"30 T.",r12:"12 W.",k1:"Umsatz (30 T.)",k2:"Neue Leads",k3:"Conversion",k4:"Reichweite",c1:"Umsatz vs. Ziel",c1r30:"letzte 30 Tage",c1r7:"letzte 7 Tage",c1r12:"letzte 12 Wochen",c2:"Leads nach Quelle",fl2:"vom Monatsziel",int:"Verbindet sich in Sekunden mit deinen Tools",
-pr_k:"Produkt",pr_h:'Weniger Tabs. <span>Mehr Klarheit.</span>',pr_p:"Drei Dinge, die Fluxboard jeden Tag für dich erledigt. Probier sie direkt hier aus.",
-a_k:"Morgens",a_h:"Dein Briefing, bevor der Kaffee fertig ist.",a_p:"Fluxboard liest über Nacht alle deine Quellen und fasst zusammen, was sich verändert hat. In Sätzen, nicht in Tabellen.",a_l:"<li>Was gestern überdurchschnittlich lief</li><li>Was heute Aufmerksamkeit braucht</li><li>Eine konkrete Empfehlung</li>",b_t:"Dein Briefing",b_d:"Dienstag, 7:02",i1:"Umsatz gestern",i2:"Bestes Video",i3:"Offene Leads",
-g_k:"Ziele",g_h:"Ziele, die jeden Tag mitrechnen.",g_p:"Setz ein Monatsziel und Fluxboard sagt dir, ob du auf Kurs bist und was pro Tag noch fehlt. Zieh am Regler.",g_l:"<li>Prognose aus deinem echten Tempo</li><li>Warnung, wenn du abfällst</li><li>Ziele für Umsatz, Leads oder Reichweite</li>",g_c:"Prognose",g_l1:"Monatsziel Umsatz",g_s1:"Bisher (Tag 18)",g_s2:"Prognose Monatsende",
-s_k:"Quellen",s_h:"Jede Quelle. Ein Blick.",s_p:"Sieh sofort, welcher Kanal dir Leads bringt und welcher Umsatz. Oft sind das nicht dieselben.",s_l:"<li>Attribution bis zum Kauf</li><li>Vergleich über beliebige Zeiträume</li><li>Export als CSV oder in Slack</li>",s_b1:"Leads",s_b2:"Umsatz",
-bn_k:"Und außerdem",bn_h:'Alles, was ein Team <span>wirklich braucht.</span>',bx1h:"KI-Wochenreport",bx1p:"Jeden Montag drei konkrete Hebel, aus deinen echten Zahlen abgeleitet, direkt in dein Postfach.",bx2h:"EU-Hosting",bx2p:"Daten bleiben in Frankfurt. DSGVO-konform ab Tag eins.",bx3h:"Smarte Alerts",bx3p:"Benachrichtigung, wenn etwas ungewöhnlich gut oder schlecht läuft.",bx4h:"Fürs ganze Team",bx4p:"Rollen, geteilte Dashboards und Kommentare an jeder Zahl.",bx5h:"App für unterwegs",bx5p:"Dein Dashboard auf iOS und Android, mit Widget für den Homescreen.",
-p_k:"Preise",p_h:'Einfach. <span>Monatlich kündbar.</span>',p_m:"Monatlich",p_y:"Jährlich",p_s:"2 Monate gratis",pm:"/ Monat",t1p:"Für Creator und Selbstständige.",t1l:"<li>5 Datenquellen</li><li>Tägliches Briefing</li><li>1 Monatsziel</li>",tf:"Beliebt",t2p:"Für wachsende Teams bis 10 Personen.",t2l:"<li>Unbegrenzte Quellen</li><li>KI-Wochenreport</li><li>Geteilte Dashboards</li><li>Slack-Alerts</li>",t3p:"Für Unternehmen mit mehreren Marken.",t3l:"<li>Mehrere Workspaces</li><li>API-Zugang</li><li>Persönliches Onboarding</li>",tb:"Kostenlos testen",tc:"Kontakt",
-q_h:'Gute <span>Fragen.</span>',q1:"Wie lange dauert das Setup?",a1:"Rund vier Minuten. Du verbindest deine Tools per Klick, Fluxboard lädt die letzten 12 Monate automatisch.",q2:"Brauche ich technisches Wissen?",a2:"Nein. Keine Formeln, kein Code. Wenn du eine App installieren kannst, kannst du Fluxboard einrichten.",q3:"Kann ich jederzeit kündigen?",a3:"Ja, monatlich und mit einem Klick in den Einstellungen. Deine Daten kannst du vorher exportieren.",q4:"Wo liegen meine Daten?",a4:"Auf Servern in Frankfurt am Main, verschlüsselt im Ruhezustand und bei der Übertragung.",
-f_h:"Starte deinen Morgen mit Klarheit.",f_p:"14 Tage kostenlos, keine Kreditkarte, in vier Minuten eingerichtet.",foot:'Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Beispieldaten · Markennamen gehören ihren Inhabern',imp:"Impressum",priv:"Datenschutz",
-_brief:["Gestern war dein zweitbester Dienstag. Das neue YouTube-Video bringt 3× mehr Leads als dein Schnitt.","27 Leads warten seit über 48 Stunden auf eine Antwort. Das sind rund 3.900 € potenzieller Umsatz.","Empfehlung: Poste heute einen Short zum Video von gestern. Ähnliche Shorts brachten dir +38 % Reichweite."],
+de:{_title:"Fluxboard · Analytics für Creator-Businesses (Konzept)",bar:'Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Firma',more:"Mehr Projekte",n1:"Produkt",n2:"Funktionen",n3:"Preise",nav_cta:"Kostenlos starten",new:"Neu",badge:"KI-Wochenreport, jeden Montag im Postfach",h1:'Alle Zahlen deines Business. <span class="grad">Ein Dashboard.</span>',sub:"Fluxboard verbindet Zahlungen, Social Media und CRM und sagt dir jeden Morgen in drei Sätzen, was wirklich zählt.",cta1:"14 Tage kostenlos testen",cta2:"Produkt ansehen",note:"Keine Kreditkarte · Setup in 4 Minuten · EU-Hosting",
+ws:"Workspace",m1:"Übersicht",m2:"Umsatz",m3:"Content",m4:"Leads",rep:"Reports",m5:"Wochenreport",m6:"Ziele",hi:"Guten Morgen, Lena",r7:"7 T",r30:"30 T",r12:"12 W",k1:"Umsatz (30 T)",k2:"Neue Leads",k3:"Conversion",k4:"Reichweite",k4v:"2,4 Mio.",c1:"Umsatz vs. Ziel",c1r30:"letzte 30 Tage",c1r7:"letzte 7 Tage",c1r12:"letzte 12 Wochen",c2:"Leads nach Quelle",mini:"Besucher heute",fl2:"vom Monatsziel",cl1:"Umsatz live aus Stripe & Shopify",cl2:"Leads aus jedem Kanal",cl3:"Ziele, die mitrechnen",int:"Verbindet sich in Sekunden mit deinen Tools",
+f_k:"Funktionen",f_h:"Weniger Tabs.<br>Mehr Klarheit.",f_p:"Fluxboard erledigt jeden Morgen die Arbeit, für die du sonst zehn Tabs öffnest. Probier es direkt hier aus.",b1h:"Dein Briefing, bevor der Kaffee fertig ist.",b1p:"Über Nacht liest Fluxboard alle Quellen und fasst zusammen, was sich verändert hat. In Sätzen, nicht in Tabellen.",bt:"Briefing",bd:"Dienstag, 7:02",i1:"Umsatz gestern",i2:"Bestes Video",i3:"Offene Leads",
+b2h:"Alerts, die sich melden.",b2p:"Wenn etwas ungewöhnlich gut oder schlecht läuft.",al1:"Reel läuft 4× über Schnitt",al1s:"Instagram · vor 12 Min.",al2:"Checkout-Abbrüche +38 %",al2s:"Stripe · vor 1 Std.",al3:"Ziel diese Woche erreicht",al3s:"Umsatz · heute",b3h:"Ziele, die jeden Tag mitrechnen.",b3p:"Zieh am Regler.",gc:"Prognose",gl:"Monatsziel",b4h:"Jede Quelle. Ein Blick.",b4p:"Welcher Kanal Leads bringt und welcher Umsatz. Oft nicht derselbe.",sb1:"Leads",sb2:"Umsatz",b5h:"EU-Hosting",b5p:"Daten bleiben in Frankfurt. DSGVO-konform ab Tag eins.",b6h:"Fürs ganze Team",b6p:"Rollen, geteilte Dashboards, Kommentare an jeder Zahl.",b7h:"App für unterwegs",b7p:"iOS und Android, mit Widget für den Homescreen.",
+st1:"Setup, ohne Code",st2:"Integrationen",st3:"Hosting in Frankfurt",st4:"Verfügbarkeit, Ziel",p_k:"Preise",p_h:"Einfach.<br>Monatlich kündbar.",p_m:"Monatlich",p_y:"Jährlich",p_s:"2 Monate gratis",pm:"/ Monat",t1p:"Für Creator und Selbstständige.",t1l:"<li>5 Datenquellen</li><li>Tägliches Briefing</li><li>1 Monatsziel</li>",tf:"Beliebt",t2p:"Für wachsende Teams bis 10 Personen.",t2l:"<li>Unbegrenzte Quellen</li><li>KI-Wochenreport</li><li>Geteilte Dashboards</li><li>Slack-Alerts</li>",t3p:"Für Unternehmen mit mehreren Marken.",t3l:"<li>Mehrere Workspaces</li><li>API-Zugang</li><li>Persönliches Onboarding</li>",tb:"Kostenlos testen",tc:"Kontakt",
+q_h:"Gute<br>Fragen.",q1:"Wie lange dauert das Setup?",a1:"Rund vier Minuten. Du verbindest deine Tools per Klick, Fluxboard lädt die letzten 12 Monate automatisch.",q2:"Brauche ich technisches Wissen?",a2:"Nein. Keine Formeln, kein Code. Wenn du eine App installieren kannst, kannst du Fluxboard einrichten.",q3:"Kann ich jederzeit kündigen?",a3:"Ja, monatlich und mit einem Klick. Deine Daten kannst du vorher exportieren.",q4:"Wo liegen meine Daten?",a4:"Auf Servern in Frankfurt am Main, verschlüsselt im Ruhezustand und bei der Übertragung.",fin_h:"Starte deinen Morgen mit Klarheit.",fin_p:"14 Tage kostenlos, keine Kreditkarte, in vier Minuten eingerichtet.",
+foot:'Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Beispieldaten · Markennamen gehören ihren Inhabern',imp:"Impressum",priv:"Datenschutz",
+_brief:["Gestern war dein zweitbester Dienstag. Das neue YouTube-Video bringt 3× mehr Leads als dein Schnitt.","27 Leads warten seit über 48 Stunden auf eine Antwort. Das sind rund 3.900 € möglicher Umsatz.","Empfehlung: Poste heute einen Short zum Video von gestern. Ähnliche Shorts brachten dir +38 % Reichweite."],
 _toasts:[["Neuer Kauf · +129 €","Stripe · gerade eben"],["Neuer Lead · YouTube","vor 1 Min."],["Ziel-Update · 86 %","Monatsziel Umsatz"],["Neuer Kauf · +249 €","Shopify · gerade eben"]],
-_goalOk:"Auf Kurs. Du erreichst dein Ziel voraussichtlich am {d}. Tag.",_goalNo:"Es fehlen {x} pro Tag, um das Ziel zu schaffen.",_tipPre:"Tag",_tipW:"Woche",_tipD:["Mo","Di","Mi","Do","Fr","Sa","So"]},
-en:{_title:"Fluxboard · SaaS landing page (concept)",bar:'Concept project by <b>Jan-Louis Bolze</b> · fictional brand, not a real company',more:"More projects",n1:"Product",n2:"Features",n3:"Pricing",nav_cta:"Start free",new:"New",badge:"AI weekly report in your inbox every Monday",h1:'Every number in your business. <span>One dashboard.</span>',sub:"Fluxboard connects payments, social media and your CRM and shows you what actually matters every morning.",cta1:"Try free for 14 days",cta2:"Watch the live demo",note:"No credit card needed · set up in 4 minutes",
-ws:"Workspace",m1:"Overview",m2:"Revenue",m3:"Content",m4:"Leads",rep:"Reports",m5:"Weekly report",m6:"Goals",hi:"Good morning, Lena",r7:"7 d",r30:"30 d",r12:"12 w",k1:"Revenue (30 d)",k2:"New leads",k3:"Conversion",k4:"Reach",c1:"Revenue vs. goal",c1r30:"last 30 days",c1r7:"last 7 days",c1r12:"last 12 weeks",c2:"Leads by source",fl2:"of monthly goal",int:"Connects to your tools in seconds",
-pr_k:"Product",pr_h:'Fewer tabs. <span>More clarity.</span>',pr_p:"Three things Fluxboard does for you every day. Try them right here.",
-a_k:"Mornings",a_h:"Your briefing before the coffee is ready.",a_p:"Overnight, Fluxboard reads all your sources and sums up what changed. In sentences, not spreadsheets.",a_l:"<li>What performed above average yesterday</li><li>What needs your attention today</li><li>One concrete recommendation</li>",b_t:"Your briefing",b_d:"Tuesday, 7:02",i1:"Revenue yesterday",i2:"Top video",i3:"Open leads",
-g_k:"Goals",g_h:"Goals that keep count every day.",g_p:"Set a monthly goal and Fluxboard tells you whether you are on track and what is missing per day. Drag the slider.",g_l:"<li>Forecast from your real pace</li><li>A warning when you fall behind</li><li>Goals for revenue, leads or reach</li>",g_c:"Forecast",g_l1:"Monthly revenue goal",g_s1:"So far (day 18)",g_s2:"Forecast at month end",
-s_k:"Sources",s_h:"Every source. One view.",s_p:"See instantly which channel brings you leads and which brings revenue. Often they are not the same.",s_l:"<li>Attribution through to purchase</li><li>Compare any time ranges</li><li>Export to CSV or Slack</li>",s_b1:"Leads",s_b2:"Revenue",
-bn_k:"And also",bn_h:'Everything a team <span>actually needs.</span>',bx1h:"AI weekly report",bx1p:"Three concrete levers every Monday, drawn from your real numbers, straight to your inbox.",bx2h:"EU hosting",bx2p:"Data stays in Frankfurt. GDPR-compliant from day one.",bx3h:"Smart alerts",bx3p:"Get notified when something goes unusually well or badly.",bx4h:"For the whole team",bx4p:"Roles, shared dashboards and comments on every number.",bx5h:"App on the go",bx5p:"Your dashboard on iOS and Android, with a home-screen widget.",
-p_k:"Pricing",p_h:'Simple. <span>Cancel monthly.</span>',p_m:"Monthly",p_y:"Yearly",p_s:"2 months free",pm:"/ month",t1p:"For creators and freelancers.",t1l:"<li>5 data sources</li><li>Daily briefing</li><li>1 monthly goal</li>",tf:"Popular",t2p:"For growing teams up to 10 people.",t2l:"<li>Unlimited sources</li><li>AI weekly report</li><li>Shared dashboards</li><li>Slack alerts</li>",t3p:"For companies with several brands.",t3l:"<li>Multiple workspaces</li><li>API access</li><li>Personal onboarding</li>",tb:"Try for free",tc:"Contact",
-q_h:'Good <span>questions.</span>',q1:"How long does setup take?",a1:"About four minutes. Connect your tools with a click and Fluxboard loads the last 12 months automatically.",q2:"Do I need technical knowledge?",a2:"No. No formulas, no code. If you can install an app, you can set up Fluxboard.",q3:"Can I cancel anytime?",a3:"Yes, monthly and with one click in settings. You can export your data first.",q4:"Where is my data stored?",a4:"On servers in Frankfurt am Main, encrypted at rest and in transit.",
-f_h:"Start your morning with clarity.",f_p:"14 days free, no credit card, set up in four minutes.",foot:'Concept · design &amp; build: <a href="/">Jan-Louis Bolze</a> · sample data · brand names belong to their owners',imp:"Imprint",priv:"Privacy",
+_goalOk:"Auf Kurs. Ziel voraussichtlich an Tag {d}.",_goalNo:"Es fehlen {x} pro Tag zum Ziel.",_tipPre:"Tag",_tipW:"Woche",_tipD:["Mo","Di","Mi","Do","Fr","Sa","So"]},
+en:{_title:"Fluxboard · Analytics for creator businesses (concept)",bar:'Concept project by <b>Jan-Louis Bolze</b> · fictional brand, not a real company',more:"More projects",n1:"Product",n2:"Features",n3:"Pricing",nav_cta:"Start free",new:"New",badge:"AI weekly report, every Monday in your inbox",h1:'Every number in your business. <span class="grad">One dashboard.</span>',sub:"Fluxboard connects payments, social media and CRM and tells you every morning, in three sentences, what actually matters.",cta1:"Try free for 14 days",cta2:"See the product",note:"No credit card · set up in 4 minutes · EU hosting",
+ws:"Workspace",m1:"Overview",m2:"Revenue",m3:"Content",m4:"Leads",rep:"Reports",m5:"Weekly report",m6:"Goals",hi:"Good morning, Lena",r7:"7 d",r30:"30 d",r12:"12 w",k1:"Revenue (30 d)",k2:"New leads",k3:"Conversion",k4:"Reach",k4v:"2.4M",c1:"Revenue vs. goal",c1r30:"last 30 days",c1r7:"last 7 days",c1r12:"last 12 weeks",c2:"Leads by source",mini:"Visitors today",fl2:"of monthly goal",cl1:"Revenue live from Stripe & Shopify",cl2:"Leads from every channel",cl3:"Goals that keep count",int:"Connects to your tools in seconds",
+f_k:"Features",f_h:"Fewer tabs.<br>More clarity.",f_p:"Every morning Fluxboard does the work you would otherwise open ten tabs for. Try it right here.",b1h:"Your briefing before the coffee is ready.",b1p:"Overnight, Fluxboard reads every source and sums up what changed. In sentences, not spreadsheets.",bt:"Briefing",bd:"Tuesday, 7:02",i1:"Revenue yesterday",i2:"Top video",i3:"Open leads",
+b2h:"Alerts that speak up.",b2p:"When something goes unusually well or badly.",al1:"Reel running 4× above average",al1s:"Instagram · 12 min ago",al2:"Checkout drop-offs +38%",al2s:"Stripe · 1 h ago",al3:"Weekly goal reached",al3s:"Revenue · today",b3h:"Goals that keep count every day.",b3p:"Drag the slider.",gc:"Forecast",gl:"Monthly goal",b4h:"Every source. One view.",b4p:"Which channel brings leads and which brings revenue. Often not the same.",sb1:"Leads",sb2:"Revenue",b5h:"EU hosting",b5p:"Data stays in Frankfurt. GDPR-compliant from day one.",b6h:"For the whole team",b6p:"Roles, shared dashboards, comments on every number.",b7h:"App on the go",b7p:"iOS and Android, with a home-screen widget.",
+st1:"setup, no code",st2:"integrations",st3:"hosting in Frankfurt",st4:"uptime, target",p_k:"Pricing",p_h:"Simple.<br>Cancel monthly.",p_m:"Monthly",p_y:"Yearly",p_s:"2 months free",pm:"/ month",t1p:"For creators and freelancers.",t1l:"<li>5 data sources</li><li>Daily briefing</li><li>1 monthly goal</li>",tf:"Popular",t2p:"For growing teams up to 10 people.",t2l:"<li>Unlimited sources</li><li>AI weekly report</li><li>Shared dashboards</li><li>Slack alerts</li>",t3p:"For companies with several brands.",t3l:"<li>Multiple workspaces</li><li>API access</li><li>Personal onboarding</li>",tb:"Try for free",tc:"Contact",
+q_h:"Good<br>questions.",q1:"How long does setup take?",a1:"About four minutes. Connect your tools with a click and Fluxboard loads the last 12 months automatically.",q2:"Do I need technical knowledge?",a2:"No. No formulas, no code. If you can install an app, you can set up Fluxboard.",q3:"Can I cancel anytime?",a3:"Yes, monthly and with one click. You can export your data first.",q4:"Where is my data stored?",a4:"On servers in Frankfurt am Main, encrypted at rest and in transit.",fin_h:"Start your morning with clarity.",fin_p:"14 days free, no credit card, set up in four minutes.",
+foot:'Concept · design &amp; build: <a href="/">Jan-Louis Bolze</a> · sample data · brand names belong to their owners',imp:"Imprint",priv:"Privacy",
 _brief:["Yesterday was your second-best Tuesday. The new YouTube video brings 3× more leads than your average.","27 leads have been waiting over 48 hours for a reply. That is roughly €3,900 in potential revenue.","Recommendation: post a Short about yesterday’s video today. Similar Shorts gave you +38% reach."],
 _toasts:[["New purchase · +€129","Stripe · just now"],["New lead · YouTube","1 min ago"],["Goal update · 86%","Monthly revenue goal"],["New purchase · +€249","Shopify · just now"]],
-_goalOk:"On track. You will likely hit your goal on day {d}.",_goalNo:"You need {x} more per day to reach the goal.",_tipPre:"Day",_tipW:"Week",_tipD:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]}};
+_goalOk:"On track. Goal likely reached on day {d}.",_goalNo:"You need {x} more per day.",_tipPre:"Day",_tipW:"Week",_tipD:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]}};
 </script>
+<script src="/work/vendor/gsap/gsap.min.js"></script>
+<script src="/work/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="/work/vendor/gsap/SplitText.min.js"></script>
+<script src="/work/vendor/lenis/lenis.min.js"></script>
 <script src="/work/concept.js"></script>
+<script src="/work/motion.js"></script>
 <script>
 (function(){
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var $=function(id){return document.getElementById(id)};
+  var g=window.gsap,M=window.M||{};var reduce=!g||M.reduce;var $=function(id){return document.getElementById(id)};
   function L(){return window.I18N[document.documentElement.lang==='en'?'en':'de']}
   function en(){return document.documentElement.lang==='en'}
   function num(v,d){return v.toLocaleString(en()?'en-US':'de-DE',{maximumFractionDigits:d||0,minimumFractionDigits:d||0})}
   function eur(v){return en()?'€'+num(v):num(v)+' €'}
-  addEventListener('scroll',function(){$('navw').classList.toggle('sc',scrollY>10)},{passive:true});
-
-  /* 3D scene: tilted at rest, straightens as it scrolls into view, follows the mouse */
-  var scene=$('scene'),app3d=$('app3d'),mx=0,my=0,cmx=0,cmy=0;
-  scene.addEventListener('pointermove',function(e){var r=scene.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
-  scene.addEventListener('pointerleave',function(){mx=0;my=0});
-  function tick3d(){cmx+=(mx-cmx)*.08;cmy+=(my-cmy)*.08;var r=scene.getBoundingClientRect(),h=innerHeight;
-    var p=Math.min(1,Math.max(0,(h-r.top)/(h*.9)));var rx=reduce?6:(22-22*p)+(-cmy*6),ry=reduce?0:cmx*8;
-    app3d.style.setProperty('--rx',rx.toFixed(2)+'deg');app3d.style.setProperty('--ry',ry.toFixed(2)+'deg');
-    if(!reduce)requestAnimationFrame(tick3d)}
-  tick3d();
-
-  /* interactive chart: three ranges morph into each other, hover shows a tooltip */
-  var N=30,data={
-    d30:[1210,1340,1180,1420,1500,1380,1610,1550,1490,1720,1680,1590,1810,1760,1900,1840,1700,1960,2050,1980,2120,2080,1990,2240,2310,2180,2400,2350,2480,2560],
-    d7:[1980,2120,2080,1990,2240,2310,2560],
-    w12:[7800,8200,8100,9000,9300,9100,10200,10600,10400,11600,12100,12900]};
+  var nw=$('navw'),ly=0;addEventListener('scroll',function(){var y=scrollY;nw.classList.toggle('hide',y>ly&&y>innerHeight*.8);ly=y},{passive:true});
+  document.querySelectorAll('.beam').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.setProperty('--x',(e.clientX-r.left)+'px');b.style.setProperty('--y',(e.clientY-r.top)+'px')})});
+  /* assemble: exploded layers fly into place and the app tilts flat */
+  var app=$('app3d'),layers=[].slice.call(app.querySelectorAll('.L')),calls=[$('call1'),$('call2'),$('call3')];
+  function fit(){var s=Math.min(1,(innerHeight-120)/660,Math.max((innerWidth-60)/1120,innerWidth<700?.46:0));$('scaler').style.setProperty('--sc',s)}addEventListener('resize',fit);fit();
+  function assemble(p){var e=1-Math.pow(1-Math.min(1,p/.8),3);
+    app.style.transform='rotateX('+(52*(1-e))+'deg) rotateZ('+(-28*(1-e))+'deg) translateY('+(60*(1-e))+'px) scale('+(.86+.14*e)+')';
+    layers.forEach(function(l){var z=+l.dataset.z*(1-e)*1.6,x=+l.dataset.x*(1-e),y=+l.dataset.y*(1-e);l.style.transform='translate3d('+x+'px,'+y+'px,'+z+'px)'});
+    calls.forEach(function(c,i){var a=.15+i*.18,v=Math.max(0,Math.min(1,(p-a)/.08))*Math.max(0,Math.min(1,(.95-p)/.08));c.style.opacity=v;c.style.transform='translateY('+(1-v)*10+'px)'})}
+  if(reduce)assemble(1);else{assemble(0);ScrollTrigger.create({trigger:'#assemble',start:'top top',end:'bottom bottom',scrub:true,onUpdate:function(s){assemble(s.progress)}})}
+  /* chart: three ranges morph, hover shows a tooltip */
+  var N=30,data={d30:[1210,1340,1180,1420,1500,1380,1610,1550,1490,1720,1680,1590,1810,1760,1900,1840,1700,1960,2050,1980,2120,2080,1990,2240,2310,2180,2400,2350,2480,2560],d7:[1980,2120,2080,1990,2240,2310,2560],w12:[7800,8200,8100,9000,9300,9100,10200,10600,10400,11600,12100,12900]};
   function res(a){var o=[];for(var i=0;i<N;i++){var t=i/(N-1)*(a.length-1),k=Math.floor(t),f=t-k;o.push(a[k]+(a[Math.min(k+1,a.length-1)]-a[k])*f)}return o}
-  var cur=res(data.d30).map(function(){return 0}),target=res(data.d30),range='d30',max=1;
-  function scale(arr){return Math.max.apply(null,arr)*1.15}
-  function path(arr,m){return arr.map(function(v,i){return (i?'L':'M')+(i/(N-1)*600).toFixed(1)+' '+(195-v/m*170).toFixed(1)}).join(' ')}
-  var anim=null;
-  function morph(to){var from=cur.slice(),fm=max,tm=scale(to),t0=performance.now();cancelAnimationFrame(anim);
-    (function st(t){var p=reduce?1:Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);cur=from.map(function(v,i){return v+(to[i]-v)*e});max=fm+(tm-fm)*e;
-      var d=path(cur,max);$('cline').setAttribute('d',d);$('carea').setAttribute('d',d+' L600 200 L0 200 Z');
-      var g0=to[0]*1.05,g1=to[N-1]*.92;$('cgoal').setAttribute('d','M0 '+(195-g0/max*170).toFixed(1)+' L600 '+(195-g1/max*170).toFixed(1));
-      if(p<1)anim=requestAnimationFrame(st)})(t0)}
-  function setRange(r){range=r;target=res(data[r]);morph(target);document.querySelectorAll('#rng button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.r===r)});
-    var lab=$('clab');lab.setAttribute('data-i',r==='d7'?'c1r7':r==='w12'?'c1r12':'c1r30');lab.textContent=L()[lab.getAttribute('data-i')]}
+  var cur=res(data.d30).map(function(){return 0}),target=res(data.d30),range='d30',max=1,anim;
+  function path(arr,m){return arr.map(function(v,i){return(i?'L':'M')+(i/(N-1)*600).toFixed(1)+' '+(292-v/m*250).toFixed(1)}).join(' ')}
+  function morph(to){var from=cur.slice(),fm=max,tm=Math.max.apply(null,to)*1.12,t0=performance.now();cancelAnimationFrame(anim);
+    (function st(t){var p=reduce?1:Math.min(1,(t-t0)/800),e=1-Math.pow(1-p,3);cur=from.map(function(v,i){return v+(to[i]-v)*e});max=fm+(tm-fm)*e;var d=path(cur,max);
+      $('cline').setAttribute('d',d);$('carea').setAttribute('d',d+' L600 300 L0 300 Z');$('cgoal').setAttribute('d','M0 '+(292-to[0]*1.05/max*250).toFixed(1)+' L600 '+(292-to[N-1]*.92/max*250).toFixed(1));if(p<1)anim=requestAnimationFrame(st)})(t0)}
+  function setRange(r){range=r;target=res(data[r]);morph(target);document.querySelectorAll('#rng button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.r===r)});var lab=$('clab');lab.setAttribute('data-i',r==='d7'?'c1r7':r==='w12'?'c1r12':'c1r30');lab.textContent=L()[lab.getAttribute('data-i')]}
   document.querySelectorAll('#rng button').forEach(function(b){b.addEventListener('click',function(){setRange(b.dataset.r)})});
   var started=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;morph(target)}}).observe($('chart'));
   var chart=$('chart'),tip=$('tip');
-  chart.addEventListener('pointermove',function(e){var r=chart.getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
-    var src=data[range],k=Math.round(x*(src.length-1)),v=src[k],px=k/(src.length-1)*600,py=195-v/max*170;
+  chart.addEventListener('pointermove',function(e){var r=chart.getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),src=data[range],k=Math.round(x*(src.length-1)),v=src[k],px=k/(src.length-1)*600,py=292-v/max*250;
     $('cx').setAttribute('x1',px);$('cx').setAttribute('x2',px);$('cx').setAttribute('opacity',1);$('cdot').setAttribute('cx',px);$('cdot').setAttribute('cy',py);$('cdot').setAttribute('opacity',1);
-    var l=L(),lab=range==='w12'?l._tipW+' '+(k+1):range==='d7'?l._tipD[k]:l._tipPre+' '+(k+1);
-    tip.innerHTML='<span>'+lab+'</span><b>'+eur(v)+'</b>';tip.style.left=(px/600*100)+'%';tip.style.top=(py/200*r.height)+'px';tip.style.opacity=1});
+    var l=L(),lab=range==='w12'?l._tipW+' '+(k+1):range==='d7'?l._tipD[k]:l._tipPre+' '+(k+1);tip.innerHTML='<span>'+lab+'</span><b>'+eur(v)+'</b>';tip.style.left=(px/600*100)+'%';tip.style.top=(py/300*r.height)+'px';tip.style.opacity=1});
   chart.addEventListener('pointerleave',function(){tip.style.opacity=0;$('cx').setAttribute('opacity',0);$('cdot').setAttribute('opacity',0)});
-
-  /* live: revenue ticks up, a toast cycles */
+  /* live ticks */
   var rev=48210,leads=1284,ti=0;
-  function live(){var l=L(),t=l._toasts[ti%l._toasts.length],toast=$('toast');toast.classList.add('out');
-    setTimeout(function(){$('tt').textContent=t[0];$('ts').textContent=t[1];toast.classList.remove('out')},350);
+  function live(){var l=L(),t=l._toasts[ti%l._toasts.length],toast=$('toast');toast.classList.add('out');setTimeout(function(){$('tt').textContent=t[0];$('ts').textContent=t[1];toast.classList.remove('out')},350);
     if(ti%4===0||ti%4===3){rev+=ti%4===0?129:249;$('vR').textContent=eur(rev);$('kR').classList.add('flash');setTimeout(function(){$('kR').classList.remove('flash')},900)}
-    if(ti%4===1){leads++;$('vL').textContent=num(leads);$('kL').classList.add('flash');setTimeout(function(){$('kL').classList.remove('flash')},900)}
-    ti++}
+    if(ti%4===1){leads++;$('vL').textContent=num(leads);$('kL').classList.add('flash');setTimeout(function(){$('kL').classList.remove('flash')},900)}ti++}
   if(!reduce)setInterval(live,3200);
-
-  /* briefing typewriter */
+  /* briefing */
   var bi=0,typing=null,bseen=false;
-  function type(){var s=L()._brief[bi%3],i=0,el=$('type');clearInterval(typing);el.textContent='';
-    document.querySelectorAll('#ins div').forEach(function(d,k){d.classList.toggle('on',k===bi%3)});
-    if(reduce){el.textContent=s;return}
-    typing=setInterval(function(){i++;el.textContent=s.slice(0,i);if(i>=s.length){clearInterval(typing);setTimeout(function(){bi++;type()},2600)}},24)}
+  function type(){var s=L()._brief[bi%3],i=0,el=$('type');clearInterval(typing);el.textContent='';document.querySelectorAll('#ins div').forEach(function(d,k){d.classList.toggle('on',k===bi%3)});
+    if(reduce){el.textContent=s;return}typing=setInterval(function(){i++;el.textContent=s.slice(0,i);if(i>=s.length){clearInterval(typing);setTimeout(function(){bi++;type()},2600)}},22)}
   new IntersectionObserver(function(es){if(es[0].isIntersecting&&!bseen){bseen=true;type()}}).observe($('type'));
-
-  /* goal ring */
+  /* goal */
   var sofar=46380,day=18,days=30;
-  function goal(){var g=+$('gr').value,proj=sofar/day*days,pct=proj/g,el=$('gr'),l=L();
-    el.style.setProperty('--p',((g-el.min)/(el.max-el.min)*100)+'%');
-    $('go').textContent=eur(g);$('gs1').textContent=eur(sofar);$('gs2').textContent=eur(Math.round(proj));
-    $('gpct').textContent=num(Math.round(pct*100))+' %';$('gp').style.strokeDashoffset=(477.5*(1-Math.min(1,pct))).toFixed(1);
-    var m=$('gmsg');if(pct>=1){m.classList.remove('warn');m.textContent=l._goalOk.replace('{d}',Math.max(day,Math.ceil(g/(sofar/day))))}
-    else{m.classList.add('warn');m.textContent=l._goalNo.replace('{x}',eur(Math.ceil((g-sofar)/(days-day)-sofar/day)))}}
+  function goal(){var gv=+$('gr').value,proj=sofar/day*days,pct=proj/gv,el=$('gr'),l=L();el.style.setProperty('--p',((gv-el.min)/(el.max-el.min)*100)+'%');
+    $('go').textContent=eur(gv);$('gpct').textContent=num(Math.round(pct*100))+' %';$('gp').style.strokeDashoffset=(389.6*(1-Math.min(1,pct))).toFixed(1);
+    var m=$('gmsg');if(pct>=1){m.classList.remove('warn');m.textContent=l._goalOk.replace('{d}',Math.max(day,Math.ceil(gv/(sofar/day))))}else{m.classList.add('warn');m.textContent=l._goalNo.replace('{x}',eur(Math.ceil((gv-sofar)/(days-day)-sofar/day)))}}
   $('gr').addEventListener('input',goal);goal();
-
   /* sources */
-  var SRC=[["YouTube","#4f46e5",612,18400],["Instagram","#14b8a6",401,9100],["TikTok","#a5b4fc",198,2300],["Newsletter","#0ea5e9",73,14200],["Podcast","#99f6e4",44,4100]],mode='l';
+  var SRC=[["YouTube","#ff3d7f",612,18400],["Instagram","#ff7a45",401,9100],["TikTok","#7a5cff",198,2300],["Newsletter","#3ddc97",73,14200],["Podcast","#5d636c",44,4100]],mode='l';
   function srows(){var k=mode==='l'?2:3,mx=Math.max.apply(null,SRC.map(function(s){return s[k]}));
     $('srows').innerHTML=SRC.map(function(s){return '<div class="srow"><span><i style="background:'+s[1]+'"></i>'+s[0]+'</span><div class="tr"><s style="width:0;background:'+s[1]+'" data-w="'+(s[k]/mx*100).toFixed(1)+'"></s></div><b>'+(mode==='l'?num(s[k]):eur(s[k]))+'</b></div>'}).join('');
     requestAnimationFrame(function(){requestAnimationFrame(function(){document.querySelectorAll('#srows s').forEach(function(x){x.style.width=x.dataset.w+'%'})})})}
   document.querySelectorAll('#sseg button').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.m;document.querySelectorAll('#sseg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});srows()})});
   var sseen=false;new IntersectionObserver(function(es){if(es[0].isIntersecting&&!sseen){sseen=true;srows()}}).observe($('srows'));
-
-  /* pricing toggle */
+  /* alerts slide in one by one */
+  if(!reduce)g.from('#alerts div',{x:30,opacity:0,stagger:.25,duration:1,scrollTrigger:{trigger:'#alerts',start:'top 85%',once:true}});
+  /* pricing */
   var yearly=false;
-  function prices(){document.querySelectorAll('.am').forEach(function(a){var to=+(yearly?a.dataset.y:a.dataset.m),from=+a.textContent||to,t0=performance.now();
-    (function st(t){var p=reduce?1:Math.min(1,(t-t0)/400);a.textContent=Math.round(from+(to-from)*p);if(p<1)requestAnimationFrame(st)})(t0)});
-    document.querySelectorAll('.cur').forEach(function(c){c.textContent=en()?'€':''});
-    document.querySelectorAll('.pr').forEach(function(p){p.classList.toggle('eu',!en())})}
-  $('sw').addEventListener('click',function(){yearly=!yearly;this.setAttribute('aria-checked',yearly);prices()});
-  prices();
-
-  /* language switch: re-render the dynamic parts */
-  document.addEventListener('click',function(e){if(!e.target.closest('.lsw button'))return;setTimeout(function(){
-    $('vR').textContent=eur(rev);$('vL').textContent=num(leads);goal();if(sseen)srows();prices();if(bseen)type();var lab=$('clab');lab.textContent=L()[lab.getAttribute('data-i')]},0)});
+  function prices(){document.querySelectorAll('.am').forEach(function(a){var to=+(yearly?a.dataset.y:a.dataset.m),from=+a.textContent||to,t0=performance.now();(function st(t){var p=reduce?1:Math.min(1,(t-t0)/400);a.textContent=Math.round(from+(to-from)*p)+(en()?'':' €');if(p<1)requestAnimationFrame(st)})(t0)});
+    document.querySelectorAll('.cur').forEach(function(c){c.textContent=en()?'€':''})}
+  document.querySelectorAll('.am').forEach(function(a){a.textContent=a.dataset.m});
+  $('sw').addEventListener('click',function(){yearly=!yearly;this.setAttribute('aria-checked',yearly);prices()});prices();
+  document.addEventListener('langchange',function(){$('vR').textContent=eur(rev);$('vL').textContent=num(leads);goal();if(sseen)srows();prices();if(bseen)type();var lab=$('clab');lab.textContent=L()[lab.getAttribute('data-i')]});
 })();
+</script>
+<script type="module">
+import {flux} from './flux.js';
+try{flux(document.getElementById('fx1'));flux(document.getElementById('fx2'))}catch(e){console.error(e)}
 </script>
 </body>
 </html>

@@ -3,273 +3,465 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NERO Supercars · Vermietung (Konzept)</title>
+<title>NERO · Supercar-Vermietung München (Konzept)</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#070707">
+<meta name="theme-color" content="#030303">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/work/fonts/fonts.css">
 <link rel="stylesheet" href="/work/concept.css">
-<link rel="preload" href="img/hero.webp" as="image">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/work/motion.css">
+<link rel="preload" href="model/nero.glb" as="fetch" crossorigin>
 <style>
-/* VOICE: confident, short sentences, a little cocky like the cars
-   IDEA: a private night showroom you can walk around: the car is a live 3D object you turn with your hand
-   PICTURE: black floor, one coloured light bar, the car caught in it; photos like a car-magazine shoot
-   COLOUR/TYPE: #070707 black, #e3172a red (switchable showroom light), #c9ccd1 silver; Syncopate wide caps, Inter body
-   LAYOUT: full-screen 3D showroom hero, spec counters, fleet cards, how-it-works with photo, alpine experience band, booking + FAQ */
+/* NERO v2: references are the manufacturers themselves (Lamborghini, Rimac, McLaren):
+   black stage, one object, wide expanded type, numbers as heroes, chapters you scroll through.
+   Colour: #030303 night, #ECE7DE bone, #8A857D ash, #C9A46A champagne (used only for light). */
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#070707;--bg2:#111112;--ink:#f2f2f0;--mute:#8f9196;--si:#c9ccd1;--glow:#e3172a;--red:#e3172a;--line:rgba(255,255,255,.1);--lsw-on:#070707}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.55 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--bg:#030303;--bg2:#0b0b0b;--bone:#ece7de;--ash:#8a857d;--line:rgba(236,231,222,.12);--gold:#c9a46a;--lsw-on:#030303;--cur:#ece7de;--cur-ink:#030303;--cur-font:"Archivo"}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--bone);font:400 16px/1.6 "Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.wrap{width:min(1280px,100% - 48px);margin:0 auto}
-.cap{font:700 11px/1 "Syncopate",sans-serif;letter-spacing:.28em;text-transform:uppercase}
-nav{position:absolute;left:0;right:0;z-index:20}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:82px}
-.logo{font:700 22px/1 "Syncopate",sans-serif;letter-spacing:.32em;display:flex;align-items:center;gap:12px}
-.logo i{width:22px;height:3px;background:var(--glow);display:inline-block;transition:background .6s}
-.nl{display:flex;align-items:center;gap:30px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--si)}
-.nl a:hover{color:#fff}
-.nl .lsw{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;font:700 11px/1 "Syncopate",sans-serif;letter-spacing:.2em;text-transform:uppercase;transition:background .25s,transform .25s,border-color .25s;cursor:pointer;border:0;color:inherit}
-.btn.p{background:var(--red);color:#fff}
-.btn.p:hover{background:#ff2338;transform:translateY(-2px)}
-.btn.g{border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);backdrop-filter:blur(6px)}
-.btn.g:hover{border-color:#fff}
-.btn.sm{height:42px;padding:0 18px}
-.show{position:relative;height:100svh;min-height:680px;max-height:1000px;overflow:hidden;background:radial-gradient(70% 55% at 50% 72%,color-mix(in srgb,var(--glow) 16%,transparent),transparent 70%),#050505;transition:background .8s}
-.show .fb{position:absolute;inset:0;background:url(img/hero.webp) center 62%/cover;opacity:.9;transition:opacity 1.2s}
-.show.ready .fb{opacity:0}
-#cv{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
-#cv:active{cursor:grabbing}
-.bar{position:absolute;left:50%;top:21%;width:min(62vw,820px);height:2px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--glow) 20%,#fff 50%,var(--glow) 80%,transparent);box-shadow:0 0 30px 4px color-mix(in srgb,var(--glow) 55%,transparent);opacity:.85;transition:background .8s,box-shadow .8s}
-.word{position:absolute;left:50%;top:15%;transform:translateX(-50%);font:700 clamp(90px,21vw,330px)/.8 "Syncopate",sans-serif;letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.09);white-space:nowrap;pointer-events:none;user-select:none}
-.hcopy{position:absolute;left:0;right:0;bottom:0;padding-bottom:44px;z-index:5;pointer-events:none;background:linear-gradient(to top,rgba(5,5,5,.92),rgba(5,5,5,.6) 50%,transparent)}
-.hcopy .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
-.hcopy .wrap>*{pointer-events:auto}
-.hcopy .cap{color:var(--glow);transition:color .8s}
-h1{font-weight:600;font-size:clamp(40px,5.4vw,78px);line-height:.98;letter-spacing:-.04em;margin:16px 0 14px}
-.sub{font-size:17px;color:#c3c5ca;max-width:30em}
-.hr{display:flex;flex-direction:column;align-items:flex-end;gap:18px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
-.moods{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--mute)}
-.moods button{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.2);cursor:pointer;background:var(--c);transition:transform .2s,border-color .2s}
-.moods button[aria-pressed="true"]{border-color:#fff;transform:scale(1.15)}
-.hint{position:absolute;left:50%;top:calc(21% + 22px);transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);pointer-events:none;transition:opacity .6s}
-.hint svg{width:18px;height:18px}
-.load{position:absolute;right:24px;top:96px;z-index:4;font:500 11px/1 "Inter",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
-.show.ready .load{opacity:0;transition:opacity .6s}
-.specs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
-.specs div{padding:30px 26px;border-right:1px solid var(--line)}
-.specs div:last-child{border-right:0}
-.specs small{color:var(--mute)}
-.specs b{display:flex;align-items:baseline;gap:6px;font-weight:600;font-size:clamp(34px,4vw,52px);letter-spacing:-.04em;margin-top:10px}
-.specs b em{font-style:normal;font-size:15px;color:var(--mute);font-weight:500;letter-spacing:0}
-section{padding:110px 0}
-.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
-.sh h2{font-weight:600;font-size:clamp(34px,4.2vw,58px);line-height:1;letter-spacing:-.04em;max-width:13em}
-.sh p{color:var(--mute);max-width:26em}
-.sh .cap{color:var(--glow);display:block;margin-bottom:16px}
-.fleet{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
-.car{position:relative;background:var(--bg2);border:1px solid var(--line);overflow:hidden;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end}
-.car img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.9)}
-.car:hover img{transform:scale(1.06);filter:saturate(1.1)}
-.car::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,.2) 55%,transparent)}
-.car .in{position:relative;z-index:2;padding:24px}
-.car .cap{color:var(--red);font-size:10px}
-.car h3{font-weight:600;font-size:26px;letter-spacing:-.03em;margin:10px 0 4px}
-.car p{font-size:14px;color:#b4b6bb}
-.car .pr{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
-.car .pr b{font-size:20px}
-.car .pr b span{font-size:13px;color:var(--mute);font-weight:400}
-.car .pr a{font:700 10px/1 "Syncopate",sans-serif;letter-spacing:.2em;display:inline-flex;align-items:center;gap:8px}
-.car .pr a::after{content:"→";font-family:"Inter";font-size:16px;transition:transform .3s}
-.car:hover .pr a::after{transform:translateX(4px)}
-.how{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.how .ph{position:relative;aspect-ratio:4/3;overflow:hidden}
-.how .ph img{width:100%;height:100%;object-fit:cover}
-.how .ph span{position:absolute;left:18px;bottom:18px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);border:1px solid var(--line);padding:10px 14px;font-size:13px}
-.steps>div{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
-.steps>div:first-child{border-top:1px solid var(--line)}
-.steps b{font:700 26px/1 "Syncopate",sans-serif;color:transparent;-webkit-text-stroke:1px var(--red)}
-.steps h3{font-weight:600;font-size:20px;letter-spacing:-.02em;margin-bottom:4px}
-.steps p{color:var(--mute);font-size:15px}
-.exp{position:relative;min-height:620px;display:flex;align-items:flex-end;overflow:hidden;padding:0}
-.exp img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
-.exp::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.35) 60%,rgba(0,0,0,.15))}
-.exp .wrap{position:relative;z-index:2;padding:90px 0}
-.exp h2{font-weight:600;font-size:clamp(36px,5vw,70px);line-height:.98;letter-spacing:-.04em;max-width:11em;margin:16px 0}
-.exp p{color:#c9cbd0;max-width:32em;margin-bottom:28px}
-.exp ul{display:flex;gap:28px;flex-wrap:wrap;list-style:none;margin-bottom:34px;font-size:14px;color:#dcdde0}
-.exp li{display:flex;align-items:center;gap:10px}
-.exp li::before{content:"";width:18px;height:1px;background:var(--red)}
-.book{display:grid;grid-template-columns:repeat(4,1fr) auto;background:var(--bg2);border:1px solid var(--line)}
-.book label{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border-right:1px solid var(--line);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.book select,.book input{background:none;border:0;color:var(--ink);font:500 16px "Inter",sans-serif;letter-spacing:0;text-transform:none;outline:none;padding:2px 0;color-scheme:dark}
-.book select option{background:#111}
-.book .btn{height:auto;min-height:84px}
-.cnote{grid-column:1/-1;padding:12px 20px;font-size:13px;color:#ff9aa4;border-top:1px solid var(--line)}
-.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;margin-top:100px}
-.faq h2{font-weight:600;font-size:clamp(32px,3.6vw,48px);letter-spacing:-.04em;line-height:1}
+.wrap{width:min(1400px,100% - 64px);margin:0 auto}
+.k{font:500 11px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--ash);display:inline-flex;gap:12px;align-items:center}
+.k b{color:var(--gold);font-weight:500}
+.wide{font-stretch:125%}
+h2{font-weight:600;font-stretch:112%;font-size:clamp(40px,5.6vw,92px);line-height:.94;letter-spacing:-.035em}
+.lead{font-size:18px;color:#bdb7ad;max-width:30em;line-height:1.55}
+.pill{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px;border-radius:999px;background:var(--bone);color:var(--bg);font:600 13px "Archivo",sans-serif;letter-spacing:.06em;text-transform:uppercase;font-stretch:112%;transition:background .3s;border:0;cursor:pointer}
+.pill:hover{background:#fff}
+.pill.o{background:transparent;color:var(--bone);border:1px solid rgba(236,231,222,.35)}
+.pill.o:hover{border-color:var(--bone)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+/* preloader */
+#pre{background:#000;display:grid;place-items:center}
+.pre-mark{font-weight:800;font-stretch:125%;font-size:clamp(48px,9vw,140px);letter-spacing:.08em;color:var(--bone);padding-left:.08em}
+.pre-meta{position:absolute;left:32px;right:32px;bottom:28px;display:flex;justify-content:space-between;font:500 11px "Geist Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
+.pre-meta b{color:var(--gold);font-weight:500}
+.pre-bar{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold)}
+/* nav */
+.cbar{position:relative;z-index:60}
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 32px;transition:transform .5s cubic-bezier(.16,1,.3,1),background .4s,padding .4s}
+.nav.sc{background:linear-gradient(rgba(3,3,3,.85),rgba(3,3,3,0));padding:16px 32px}
+.nav.hide{transform:translateY(-110%)}
+.wm{font-weight:800;font-stretch:125%;font-size:19px;letter-spacing:.24em}
+.links{display:flex;gap:34px;font:500 11px "Geist Mono",monospace;letter-spacing:.2em;text-transform:uppercase}
+.links a{color:#cfc9bf;position:relative}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--bone);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nr{display:flex;justify-content:flex-end;align-items:center;gap:16px}
+.nr .lsw{color:var(--bone)}
+.nr .pill{height:42px;padding:0 20px;font-size:11.5px}
+/* story */
+#story{position:relative;height:620vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.giant{position:absolute;left:0;right:0;top:15%;text-align:center;font-weight:800;font-stretch:125%;font-size:27vw;line-height:.8;letter-spacing:-.02em;color:#121212;user-select:none;pointer-events:none;white-space:nowrap}
+.giant span{display:inline-block;background:linear-gradient(180deg,#1c1c1c 10%,#0a0a0a 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy{position:absolute;left:32px;right:32px;bottom:44px;display:grid;grid-template-columns:1.2fr 1fr auto;gap:40px;align-items:end;z-index:3}
+.hero-copy h1{font-weight:600;font-stretch:112%;font-size:clamp(34px,4.2vw,68px);line-height:.98;letter-spacing:-.035em;max-width:11em}
+.hero-copy p{color:#bdb7ad;max-width:24em;font-size:16px}
+.cue{display:flex;flex-direction:column;align-items:center;gap:12px;font:500 10px "Geist Mono",monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--ash)}
+.cue i{width:1px;height:56px;background:linear-gradient(var(--bone),transparent);transform-origin:top;animation:cue 2.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.ch{position:absolute;z-index:3;opacity:0;visibility:hidden;will-change:opacity,transform}
+.ch h2{font-size:clamp(36px,4.4vw,74px);margin:18px 0 18px}
+.ch .lead{font-size:17px}
+.c1{left:32px;top:50%;transform:translateY(-50%);max-width:560px}
+.c3{right:150px;top:50%;transform:translateY(-50%);max-width:520px;text-align:right}
+.c3 .lead{margin-left:auto}
+.c4{left:32px;bottom:64px;max-width:640px}
+.c2{left:32px;right:32px;bottom:56px;display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.spec{display:flex;gap:56px}
+.spec div{border-top:1px solid var(--line);padding-top:16px;min-width:150px}
+.spec b{display:block;font-weight:600;font-stretch:112%;font-size:clamp(48px,5.4vw,88px);line-height:.9;letter-spacing:-.04em}
+.spec b small{font-size:.32em;font-weight:500;letter-spacing:0;margin-left:6px;color:var(--ash)}
+.spec>div>span{font:500 10.5px "Geist Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
+.paint{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.paint .sw{display:flex;gap:10px}
+.paint button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:var(--c);cursor:pointer;position:relative;transition:transform .3s}
+.paint button::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--bone);opacity:0;transform:scale(.8);transition:all .35s cubic-bezier(.16,1,.3,1)}
+.paint button[aria-pressed="true"]::after{opacity:1;transform:none}
+.paint button:hover{transform:scale(1.08)}
+.paint em{font:500 10.5px "Geist Mono",monospace;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
+.paint em b{color:var(--bone);font-weight:500}
+.rail{position:absolute;right:32px;top:50%;transform:translateY(-50%);z-index:3;list-style:none;display:grid;gap:14px;font:500 10px "Geist Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:#56524c;opacity:0}
+.rail li{display:flex;align-items:center;justify-content:flex-end;gap:12px;transition:color .4s}
+.rail li::after{content:"";width:18px;height:1px;background:currentColor;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.rail li.on{color:var(--bone)}
+.rail li.on::after{width:42px;background:var(--gold)}
+/* fleet */
+.fleet{position:relative;background:var(--bg)}
+.fl-pin{height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.fl-track{display:flex;gap:28px;padding-left:32px;padding-right:32px;will-change:transform}
+.fl-head{flex:none;width:min(520px,38vw);padding-right:40px;display:flex;flex-direction:column;justify-content:center}
+.fl-head h2{margin:22px 0 24px}
+.car{flex:none;width:min(820px,62vw)}
+.car figure{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#0c0c0c}
+.car figure img{width:100%;height:100%;object-fit:cover}
+.car .tag{position:absolute;left:18px;top:16px;font:500 10.5px "Geist Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--bone)}
+.car-meta{display:grid;grid-template-columns:1fr auto;gap:16px 24px;padding:22px 2px 0;border-bottom:1px solid var(--line);padding-bottom:22px}
+.car h3{font-weight:600;font-stretch:118%;font-size:30px;letter-spacing:-.02em;line-height:1}
+.car .sub{color:var(--ash);font-size:14px;margin-top:6px}
+.car .px{text-align:right}
+.car .px b{display:block;font-weight:600;font-stretch:112%;font-size:30px;letter-spacing:-.02em;line-height:1}
+.car .px span{color:var(--ash);font-size:13px}
+.car .row{display:flex;gap:28px;padding-top:16px;font:500 11px "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#bdb7ad}
+.car .row a{margin-left:auto;color:var(--bone);display:inline-flex;gap:8px;align-items:center}
+.car .row a::after{content:"→";transition:transform .4s}
+.car:hover .row a::after{transform:translateX(5px)}
+/* details */
+.det{padding:200px 0 160px}
+.words{font-weight:500;font-stretch:112%;font-size:clamp(30px,3.9vw,64px);line-height:1.08;letter-spacing:-.03em;max-width:17em}
+.words span{opacity:.14;transition:none}
+.det-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:140px;align-items:end}
+.det-grid figure{position:relative;overflow:hidden;border-radius:4px}
+.det-grid img{width:100%;height:100%;object-fit:cover}
+.det-grid figcaption{margin-top:16px;display:flex;justify-content:space-between;gap:16px;font:500 10.5px "Geist Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--ash)}
+.det-grid figcaption b{color:var(--bone);font-weight:500}
+.d1{grid-column:1/8}.d1 .im{aspect-ratio:16/9}
+.d2{grid-column:9/13;margin-bottom:120px}.d2 .im{aspect-ratio:4/5}
+.d3{grid-column:3/7;margin-top:40px}.d3 .im{aspect-ratio:4/5}
+.d4{grid-column:8/13;align-self:center}
+.d4 p{color:#bdb7ad;font-size:18px;max-width:24em}
+.d4 ul{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+.d4 li{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.d4 li span{color:var(--ash)}
+/* delivery */
+.del{padding:120px 0 160px}
+.del-g{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+.del h2{margin:22px 0 24px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:1px solid var(--line)}
+.stats3 div{padding:20px 16px 0 0}
+.stats3 b{display:block;font-weight:600;font-stretch:112%;font-size:44px;letter-spacing:-.03em;line-height:1}
+.stats3 span{font:500 10px "Geist Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--ash)}
+.map{position:relative;aspect-ratio:1/1;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:radial-gradient(circle at 60% 40%,#121212,#070707 70%)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .st{stroke:#262626;stroke-width:1.2;fill:none}
+.map .st2{stroke:#1a1a1a;stroke-width:6;fill:none;stroke-linecap:round}
+.map .river{stroke:#16222b;stroke-width:14;fill:none;stroke-linecap:round}
+.map #route{stroke:var(--gold);stroke-width:2.5;fill:none;stroke-linecap:round}
+.map .glow{stroke:var(--gold);stroke-width:10;fill:none;opacity:.18;filter:blur(6px)}
+.map .lab{font:500 10px "Geist Mono",monospace;letter-spacing:.14em;fill:var(--bone);text-transform:uppercase}
+.map .lab2{font:500 9px "Geist Mono",monospace;letter-spacing:.14em;fill:var(--ash);text-transform:uppercase}
+.timer{position:absolute;left:24px;bottom:22px;display:flex;align-items:baseline;gap:10px}
+.timer b{font-weight:600;font-stretch:112%;font-size:64px;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.timer span{font:500 10px "Geist Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
+/* experience */
+.exp{position:relative;height:230vh}
+.exp-media{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.exp-media img{width:100%;height:100%;object-fit:cover;transform-origin:50% 60%}
+.exp-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,3,3,.55),rgba(3,3,3,.1) 40%,rgba(3,3,3,.85))}
+.exp-copy{position:absolute;left:0;right:0;top:100vh;z-index:3}
+.exp-card{width:min(1400px,100% - 64px);margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:end}
+.exp-card h2{font-size:clamp(48px,7.4vw,128px)}
+.exp-card ul{list-style:none;margin:24px 0 32px;border-top:1px solid var(--line)}
+.exp-card li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.exp-card li span{color:var(--ash)}
+/* booking */
+.book{padding:180px 0 140px}
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.bk h2{font-size:clamp(56px,8vw,140px);margin-top:22px}
+.bk form{display:grid;gap:0;border-top:1px solid var(--line)}
+.fld{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:6px 0}
+.fld label{font:500 10.5px "Geist Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
+.fld select,.fld input{width:100%;height:56px;background:transparent;border:0;color:var(--bone);font:500 18px "Archivo",sans-serif;font-stretch:108%;appearance:none;-webkit-appearance:none;outline:none;cursor:pointer;color-scheme:dark}
+.fld select option{background:#111}
+.sum{margin-top:28px;padding:26px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(180deg,#0d0d0d,#080808)}
+.sum div{display:flex;justify-content:space-between;padding:7px 0;font-size:15px;color:#bdb7ad}
+.sum .tot{border-top:1px solid var(--line);margin-top:10px;padding-top:16px;color:var(--bone);align-items:baseline}
+.sum .tot b{font-weight:600;font-stretch:112%;font-size:40px;letter-spacing:-.03em}
+.bk .pill{margin-top:24px;width:100%;justify-content:center;height:60px}
+.cnote{margin-top:14px;font-size:13px;color:var(--gold)}
+/* faq */
+.faq{padding:40px 0 140px}
+.fq{display:grid;grid-template-columns:1fr 1.3fr;gap:80px}
+.acc>div{border-bottom:1px solid var(--line)}
 .acc{border-top:1px solid var(--line)}
-.acc div{border-bottom:1px solid var(--line)}
-.acc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;background:none;border:0;color:var(--ink);font:500 17px "Inter",sans-serif;text-align:left;cursor:pointer}
-.acc button::after{content:"+";font-size:24px;font-weight:300;transition:transform .3s;color:var(--red)}
+.acc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;background:none;border:0;color:var(--bone);text-align:left;font:500 20px "Archivo",sans-serif;font-stretch:108%;letter-spacing:-.01em;cursor:pointer}
+.acc button::after{content:"+";font:300 26px "Archivo";color:var(--gold);transition:transform .4s cubic-bezier(.16,1,.3,1)}
 .acc button[aria-expanded="true"]::after{transform:rotate(45deg)}
-.acc p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease;color:var(--mute)}
-.acc p>span{overflow:hidden}
-.acc button[aria-expanded="true"]+p{grid-template-rows:1fr;padding-bottom:22px}
-.foot{border-top:1px solid var(--line);padding:24px 0 40px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:90px}
-.foot a{text-decoration:underline}
-@media (max-width:980px){.nl a:not(.btn){display:none}.hcopy .wrap{grid-template-columns:1fr}.hr{align-items:flex-start}.cta{justify-content:flex-start}.specs{grid-template-columns:repeat(2,1fr)}.specs div:nth-child(2){border-right:0}.specs div:nth-child(-n+2){border-bottom:1px solid var(--line)}.fleet{grid-template-columns:1fr}.car{min-height:380px}.how{grid-template-columns:1fr;gap:36px}.book{grid-template-columns:1fr 1fr}.book label{border-bottom:1px solid var(--line)}.book .btn{grid-column:1/-1;min-height:64px}.faq{grid-template-columns:1fr;gap:28px}section{padding:80px 0}}
-@media (max-width:560px){.wrap{width:calc(100% - 32px)}.nl .btn{display:none}.logo{font-size:18px}.show{min-height:720px}.hcopy{padding-bottom:28px}.cta{flex-direction:column;width:100%}.cta .btn{width:100%}.hr{width:100%}.book{grid-template-columns:1fr}.book label{border-right:0}.word{top:18%}.bar{top:24%}.hint{top:calc(24% + 20px)}}
+.acc .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1)}
+.acc button[aria-expanded="true"]+.ans{grid-template-rows:1fr}
+.acc .ans p{overflow:hidden;color:#bdb7ad;max-width:38em}
+.acc button[aria-expanded="true"]+.ans p{padding-bottom:26px}
+/* footer */
+.foot{border-top:1px solid var(--line);padding:56px 0 24px;overflow:hidden}
+.fwm{font-weight:800;font-stretch:125%;font-size:23.5vw;line-height:.78;letter-spacing:-.03em;text-align:center;color:var(--bone);overflow:hidden;margin:0 -2vw}
+.fwm span{display:inline-block}
+.fmeta{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:40px;font:500 10.5px "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ash)}
+.fmeta a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:980px){
+  .wrap{width:calc(100% - 40px)}
+  .links{display:none}.nav{grid-template-columns:1fr auto;padding:18px 20px}.nav.sc{padding:12px 20px}
+  .hero-copy{left:20px;right:20px;bottom:28px;grid-template-columns:1fr;gap:14px}.cue{display:none}
+  .giant{top:22%;font-size:30vw}
+  .c1,.c3,.c4{left:20px;right:20px;top:auto;bottom:40px;transform:none;text-align:left;max-width:none}
+  .c3 .lead{margin-left:0}
+  .c2{left:20px;right:20px;bottom:32px;flex-direction:column;align-items:flex-start}
+  .spec{gap:22px}.spec div{min-width:0}
+  .paint{align-items:flex-start}
+  .rail{display:none}
+  .fl-pin{height:auto;display:block;padding:120px 0 40px}
+  .fl-track{flex-direction:column;padding:0 20px;gap:56px}
+  .fl-head{width:auto;padding:0}
+  .car{width:100%}
+  .det{padding:120px 0}
+  .det-grid{grid-template-columns:1fr;gap:48px;margin-top:80px}
+  .d1,.d2,.d3,.d4{grid-column:auto;margin:0}
+  .del-g,.exp-card,.bk,.fq{grid-template-columns:1fr;gap:44px}
+  .exp-card{width:calc(100% - 40px)}
+  .book{padding:120px 0 80px}
+  .fld{grid-template-columns:110px 1fr}
+}
+@media (max-width:560px){
+  .nr .pill{display:none}
+  .car-meta{grid-template-columns:1fr}.car .px{text-align:left}
+  .car .row{flex-wrap:wrap;gap:12px 20px}
+  .stats3 b{font-size:32px}
+  .timer b{font-size:44px}
+}
+@media (prefers-reduced-motion:reduce){.cue i{animation:none}}
 </style>
 </head>
 <body>
+<div id="pre" data-out="up"><div class="pre-mark" data-pre-fade>NERO</div><div class="pre-meta" data-pre-fade><span data-i="pre">Supercar-Vermietung · München</span><span><b data-pre-count>000</b></span></div><i class="pre-bar" data-pre-bar></i></div>
 <div class="cbar"><span class="dot"></span><span data-ih="bar">Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Vermietung</span><a href="/work/" data-i="more">Mehr Projekte</a></div>
-<header class="show" id="show">
-  <nav><div class="wrap">
-    <a class="logo" href="#"><i></i>NERO</a>
-    <div class="nl"><a href="#fleet" data-i="n1">Flotte</a><a href="#exp" data-i="n2">Erlebnisse</a><a href="#book" data-i="n3">Buchen</a>
-      <div class="lsw" role="group" aria-label="Sprache"><button type="button" data-lang="de"><span>DE</span></button><button type="button" data-lang="en"><span>EN</span></button></div>
-      <a class="btn p sm" href="#book" data-i="nav_cta">Anfragen</a></div>
-  </div></nav>
-  <div class="fb" aria-hidden="true"></div>
-  <div class="word" aria-hidden="true">NERO</div>
-  <div class="bar" aria-hidden="true"></div>
-  <canvas id="cv" aria-label="3D-Modell des Fahrzeugs, zum Drehen ziehen" data-ia="aria-label:cv"></canvas>
-  <div class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 12h8M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg><span data-i="hint">Ziehen zum Drehen</span></div>
-  <div class="load" id="load" data-i="load">Lade 3D-Modell…</div>
-  <div class="hcopy"><div class="wrap">
-    <div><span class="cap" data-i="eyebrow">Supercar-Vermietung · München</span>
-      <h1 data-i="h1">Fahr, was andere nur posten.</h1>
-      <p class="sub" data-i="sub">Lamborghini, Ferrari, McLaren. Vor deine Tür geliefert, vollversichert, ab 24 Stunden.</p></div>
-    <div class="hr">
-      <div class="moods" role="group" aria-label="Showroom-Licht"><span data-i="mood">Showroom-Licht</span>
-        <button type="button" style="--c:#e3172a" data-mood="#e3172a" aria-pressed="true" aria-label="Rot"></button>
-        <button type="button" style="--c:#f5f1e8" data-mood="#f5f1e8" aria-pressed="false" aria-label="Weiß"></button>
-        <button type="button" style="--c:#d4a24c" data-mood="#d4a24c" aria-pressed="false" aria-label="Gold"></button>
-        <button type="button" style="--c:#2f7bff" data-mood="#2f7bff" aria-pressed="false" aria-label="Blau"></button></div>
-      <div class="cta"><a class="btn p" href="#book" data-i="cta1">Fahrzeug anfragen</a><a class="btn g" href="#fleet" data-i="cta2">Flotte ansehen</a></div>
-    </div>
-  </div></div>
+
+<header class="nav" id="nav">
+  <a class="wm" href="#story">NERO</a>
+  <nav class="links"><a href="#fleet" data-i="n1">Flotte</a><a href="#delivery" data-i="n2">Lieferung</a><a href="#exp" data-i="n3">Alpen-Tour</a></nav>
+  <div class="nr"><div class="lsw" role="group" aria-label="Sprache"><button type="button" data-lang="de"><span>DE</span></button><button type="button" data-lang="en"><span>EN</span></button></div><a class="pill" href="#book" data-magnetic><span data-magnetic-inner data-i="cta">Anfragen</span></a></div>
 </header>
 
-<div class="wrap">
-  <div class="specs">
-    <div data-rv><small data-i="sp1">Leistung bis</small><b><span data-count="830">830</span><em>PS</em></b></div>
-    <div data-rv="2"><small data-i="sp2">0–100 km/h ab</small><b><span data-count="2.8">2,8</span><em>s</em></b></div>
-    <div data-rv="3"><small data-i="sp3">Fahrzeuge in der Flotte</small><b><span data-count="14">14</span><em data-i="sp3u">Modelle</em></b></div>
-    <div data-rv="4"><small data-i="sp4">Lieferung in München</small><b><span data-count="90">90</span><em>min</em></b></div>
-  </div>
-
-  <section id="fleet">
-    <div class="sh"><div><span class="cap" data-i="fl_c">Die Flotte</span><h2 data-rv data-i="fl_h">Drei Charaktere. Alle bereit, wenn du es bist.</h2></div><p data-rv="2" data-i="fl_p">Jedes Fahrzeug wird vor der Übergabe geprüft, gereinigt und vollgetankt geliefert.</p></div>
-    <div class="fleet">
-      <article class="car" data-rv><img src="img/studio.webp" alt="" loading="lazy"><div class="in"><span class="cap" data-i="f1s">V8 · Biturbo · Hinterrad</span><h3>McLaren 750S</h3><p data-i="f1p">Leicht, brutal, präzise. Für Fahrer mit Erfahrung.</p><div class="pr"><b>1.690 € <span data-i="pd">/ Tag</span></b><a href="#book" data-i="sel">Wählen</a></div></div></article>
-      <article class="car" data-rv="2"><img src="img/interior.webp" alt="" loading="lazy"><div class="in"><span class="cap" data-i="f2s">V10 · Allrad</span><h3>Lamborghini Huracán EVO</h3><p data-i="f2p">Der Klassiker für deinen ersten Supercar-Tag.</p><div class="pr"><b>1.290 € <span data-i="pd">/ Tag</span></b><a href="#book" data-i="sel">Wählen</a></div></div></article>
-      <article class="car" data-rv="3"><img src="img/villa.webp" alt="" loading="lazy"><div class="in"><span class="cap" data-i="f3s">V6 Hybrid · 830 PS</span><h3>Ferrari 296 GTB</h3><p data-i="f3p">Leise durch die Stadt, laut auf der Landstraße.</p><div class="pr"><b>1.490 € <span data-i="pd">/ Tag</span></b><a href="#book" data-i="sel">Wählen</a></div></div></article>
+<main>
+<section id="story">
+  <div class="stage" id="stage">
+    <div class="giant" aria-hidden="true"><span id="giant">NERO</span></div>
+    <canvas id="cv" aria-label="3D-Showroom: Supersportwagen"></canvas>
+    <div class="hero-copy" id="heroCopy">
+      <div><span class="k" data-intro><b>●</b><span data-i="eyebrow">Supercar-Vermietung · München</span></span><h1 data-split data-intro data-i="h1" style="margin-top:20px">Für Nächte, über die man noch redet.</h1></div>
+      <p data-intro data-i="sub">Kuratierte Supersportwagen, geprüft, vollgetankt und in 60 Minuten dort, wo du bist.</p>
+      <div class="cue" data-intro><i></i><span>Scroll</span></div>
     </div>
-  </section>
-
-  <section class="how">
-    <div class="ph" data-rv><img src="img/villa.webp" alt="" loading="lazy"><span data-i="how_tag">Übergabe vor deiner Tür · München & Umland</span></div>
-    <div><div class="sh" style="margin-bottom:26px"><div><span class="cap" data-i="how_c">So läuft's</span><h2 data-rv data-i="how_h">Anfragen. Ankommen. Fahren.</h2></div></div>
-      <div class="steps">
-        <div data-rv><b>01</b><div><h3 data-i="s1h">Anfrage in 60 Sekunden</h3><p data-i="s1p">Fahrzeug, Datum, Dauer. Wir bestätigen innerhalb von 15 Minuten.</p></div></div>
-        <div data-rv="2"><b>02</b><div><h3 data-i="s2h">Lieferung zu dir</h3><p data-i="s2p">Wir bringen das Auto nach Hause, ins Hotel oder an den Flughafen. Einweisung inklusive.</p></div></div>
-        <div data-rv="3"><b>03</b><div><h3 data-i="s3h">Fahren, ohne Sorgen</h3><p data-i="s3p">Vollkasko, 24/7-Service und 300 Freikilometer pro Tag.</p></div></div>
-      </div></div>
-  </section>
-</div>
-
-<section class="exp" id="exp">
-  <img src="img/road.webp" alt="" loading="lazy" id="expImg">
-  <div class="wrap">
-    <span class="cap" style="color:var(--red)" data-i="ex_c">Erlebnis</span>
-    <h2 data-rv data-i="ex_h">Alpen-Tour: 340 Kilometer, 11 Pässe, ein Tag.</h2>
-    <p data-rv="2" data-i="ex_p">Mit Guide, Fotograf und Mittagessen auf 2.000 Metern. Du fährst, wir kümmern uns um den Rest.</p>
-    <ul data-rv="3"><li data-i="ex1">Startpunkt München</li><li data-i="ex2">Max. 4 Fahrzeuge</li><li data-i="ex3">Fotos & Video inklusive</li></ul>
-    <a class="btn p" href="#book" data-i="ex_cta">Tour anfragen · ab 2.900 €</a>
+    <div class="ch c1" data-a=".12" data-b=".33"><span class="k"><b>01</b> <span data-i="c1k">Präsenz</span></span><h2 data-i="c1h">Kein Mietwagen. Ein Auftritt.</h2><p class="lead" data-i="c1p">Jedes Fahrzeug wird vor der Übergabe von Hand aufbereitet, technisch geprüft und mit vollem Tank geliefert.</p></div>
+    <div class="ch c2" data-a=".36" data-b=".56">
+      <div class="spec"><div><b><span class="cn" data-to="830">0</span><small>PS</small></b><span data-i="s1">Leistung bis</span></div><div><b><span class="cn" data-to="2.8" data-dec="1">0</span><small>s</small></b><span data-i="s2">0 – 100 km/h</span></div><div><b><span class="cn" data-to="340">0</span><small>km/h</small></b><span data-i="s3">Spitze</span></div></div>
+      <div class="paint"><em><span data-i="paint">Lack</span> · <b id="pname">Nero Assoluto</b></em><div class="sw" id="sw">
+        <button type="button" style="--c:#0b0b0c" data-paint="#0b0b0c" data-n="Nero Assoluto" aria-pressed="true" aria-label="Nero Assoluto"></button>
+        <button type="button" style="--c:#d9d6cf" data-paint="#cfcac0" data-n="Bianco Perla" aria-pressed="false" aria-label="Bianco Perla"></button>
+        <button type="button" style="--c:#5a5e63" data-paint="#4a4e53" data-n="Grigio Titanio" aria-pressed="false" aria-label="Grigio Titanio"></button>
+        <button type="button" style="--c:#1d3b2e" data-paint="#123326" data-n="Verde Notte" aria-pressed="false" aria-label="Verde Notte"></button>
+        <button type="button" style="--c:#b8875a" data-paint="#9c6a3c" data-n="Bronzo" aria-pressed="false" aria-label="Bronzo"></button></div></div>
+    </div>
+    <div class="ch c3" data-a=".58" data-b=".77"><span class="k"><b>03</b> <span data-i="c3k">Lieferung</span></span><h2 data-i="c3h">In 60 Minuten vor deiner Tür.</h2><p class="lead" data-i="c3p">Hotel, Flughafen oder Zuhause. Mit persönlicher Einweisung und ohne Papierkram am Tresen.</p></div>
+    <div class="ch c4" data-a=".8" data-b="1.2"><span class="k"><b>04</b> <span data-i="c4k">Sorglos</span></span><h2 data-i="c4h">Vollkasko. 300 km pro Tag. Rund um die Uhr erreichbar.</h2><a class="pill" href="#book" data-magnetic><i></i><span data-magnetic-inner data-i="c4c">Verfügbarkeit prüfen</span></a></div>
+    <ol class="rail" id="rail"><li data-i="r1">Präsenz</li><li data-i="r2">Leistung</li><li data-i="r3">Lieferung</li><li data-i="r4">Sorglos</li></ol>
   </div>
 </section>
 
-<div class="wrap">
-  <section id="book">
-    <div class="sh"><div><span class="cap" data-i="bk_c">Buchen</span><h2 data-rv data-i="bk_h">Verfügbarkeit prüfen.</h2></div><p data-rv="2" data-i="bk_p">Unverbindlich. Wir melden uns mit einem festen Angebot.</p></div>
-    <form class="book" data-concept>
-      <label><span data-i="b1">Fahrzeug</span><select><option>McLaren 750S</option><option>Lamborghini Huracán EVO</option><option>Ferrari 296 GTB</option></select></label>
-      <label><span data-i="b2">Abholung</span><input type="date" value="2026-12-19"></label>
-      <label><span data-i="b3">Dauer</span><select><option data-i="d1">24 Stunden</option><option data-i="d2">48 Stunden</option><option data-i="d3">Wochenende</option><option data-i="d4">1 Woche</option></select></label>
-      <label><span data-i="b5">Lieferung</span><select><option data-i="l1">München Stadt</option><option data-i="l2">Flughafen MUC</option><option data-i="l3">Abholung im Showroom</option></select></label>
-      <button class="btn p" type="submit" data-i="b4">Anfragen</button>
-      <span class="cnote" hidden data-i="cnote">Konzeptseite: Hier wird nichts gebucht oder gespeichert.</span>
-    </form>
-    <div class="faq">
-      <h2 data-rv data-i="fq_h">Fragen, kurz beantwortet.</h2>
-      <div class="acc" data-acc>
-        <div><button type="button" aria-expanded="true" data-i="q1">Wie alt muss ich sein?</button><p><span data-i="a1">Ab 25 Jahren und mit mindestens 3 Jahren Führerschein. Für den McLaren ab 28.</span></p></div>
-        <div><button type="button" aria-expanded="false" data-i="q2">Was kostet die Kaution?</button><p><span data-i="a2">Je nach Modell 5.000 bis 10.000 €, als Kreditkarten-Reservierung. Sie wird nach der Rückgabe sofort freigegeben.</span></p></div>
-        <div><button type="button" aria-expanded="false" data-i="q3">Darf ich das Auto auf die Rennstrecke nehmen?</button><p><span data-i="a3">Nur im Rahmen unserer betreuten Track-Days. Dafür gibt es eigene Pakete mit Instruktor.</span></p></div>
-        <div><button type="button" aria-expanded="false" data-i="q4">Kann ich das Auto verschenken?</button><p><span data-i="a4">Ja, als Gutschein für jedes Modell und jede Tour, 3 Jahre gültig.</span></p></div>
-      </div>
+<section class="fleet" id="fleet">
+  <div class="fl-pin" id="flPin">
+    <div class="fl-track" id="flTrack">
+      <div class="fl-head"><span class="k"><b>●</b> <span data-i="f_k">Die Flotte</span></span><h2 data-split data-ih="f_h">Drei Charaktere.<br>Ein Anspruch.</h2><p class="lead" data-i="f_p">Ausgewählte Supersportwagen, nie älter als zwei Jahre, gewartet beim Hersteller.</p></div>
+      <article class="car" data-cursor="Ansehen"><figure><img src="img/hall.webp" alt="Schwarzes Mittelmotor-Coupé im Halbdunkel" data-gl data-gl-rgb="1.2" loading="lazy"><span class="tag on-gl">01 · Coupé</span></figure>
+        <div class="car-meta"><div><h3 data-i="v1h">V8 Biturbo</h3><p class="sub" data-i="v1s">Mittelmotor-Coupé · Hinterradantrieb</p></div><div class="px"><b>1.690 €</b><span data-i="day">pro Tag</span></div></div>
+        <div class="row"><span>750 PS</span><span>2,8 s</span><span>332 km/h</span><a href="#book" data-car="0" data-i="pick">Wählen</a></div></article>
+      <article class="car" data-cursor="Ansehen"><figure><img src="img/roadster.webp" alt="Silberner offener Roadster im Studio" data-gl data-gl-rgb="1.2" loading="lazy"><span class="tag on-gl">02 · Spyder</span></figure>
+        <div class="car-meta"><div><h3 data-i="v2h">V10 Spyder</h3><p class="sub" data-i="v2s">Offen · Allrad · Saugmotor</p></div><div class="px"><b>1.290 €</b><span data-i="day">pro Tag</span></div></div>
+        <div class="row"><span>640 PS</span><span>3,1 s</span><span>325 km/h</span><a href="#book" data-car="1" data-i="pick">Wählen</a></div></article>
+      <article class="car" data-cursor="Ansehen"><figure><img src="img/gt.webp" alt="Grand Tourer bei Nacht" data-gl data-gl-rgb="1.2" loading="lazy"><span class="tag on-gl">03 · Grand Tourer</span></figure>
+        <div class="car-meta"><div><h3 data-i="v3h">V12 Grand Tourer</h3><p class="sub" data-i="v3s">Frontmotor · vier Sitze · Reisekomfort</p></div><div class="px"><b>1.890 €</b><span data-i="day">pro Tag</span></div></div>
+        <div class="row"><span>800 PS</span><span>2,9 s</span><span>340 km/h</span><a href="#book" data-car="2" data-i="pick">Wählen</a></div></article>
     </div>
-  </section>
-  <div class="foot"><span data-ih="foot">Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Fotos KI-generiert · Preise fiktiv</span><span><a href="/impressum" data-i="imp">Impressum</a> · <a href="/datenschutz" data-i="priv">Datenschutz</a></span></div>
-</div>
+  </div>
+</section>
+
+<section class="det" id="details">
+  <div class="wrap">
+    <span class="k"><b>●</b> <span data-i="d_k">Übergabe-Standard</span></span>
+    <p class="words" id="words" data-i="d_w" style="margin-top:28px">Jedes Detail wird vor jeder Übergabe geprüft. Von Hand. Jedes Mal. Weil der erste Eindruck nicht beim Fahren beginnt, sondern beim ersten Blick.</p>
+    <div class="det-grid">
+      <figure class="d1"><div class="im"><img src="img/headlight.webp" alt="Scheinwerfer bei Nacht" data-gl loading="lazy"></div><figcaption><b data-i="d1a">Licht</b><span data-i="d1b">Funktionsprüfung, 46 Punkte</span></figcaption></figure>
+      <figure class="d2"><div class="im"><img src="img/cockpit.webp" alt="Lenkrad mit Schaltwippen" data-gl loading="lazy"></div><figcaption><b data-i="d2a">Cockpit</b><span data-i="d2b">Aufbereitet, desinfiziert</span></figcaption></figure>
+      <figure class="d3"><div class="im"><img src="img/wheel.webp" alt="Rad mit Keramikbremse" data-gl loading="lazy"></div><figcaption><b data-i="d3a">Räder</b><span data-i="d3b">Reifendruck, Profil, Bremsen</span></figcaption></figure>
+      <div class="d4"><p data-reveal data-i="d4p">Unser Werkstattteam prüft jedes Fahrzeug nach einer festen Liste, bevor es das Haus verlässt. Du bekommst das Protokoll bei der Übergabe.</p>
+        <ul data-stagger><li><span data-i="l1a">Prüfpunkte</span><b>120</b></li><li><span data-i="l2a">Fahrzeugalter</span><b data-i="l2b">max. 24 Monate</b></li><li><span data-i="l3a">Versicherung</span><b data-i="l3b">Vollkasko inklusive</b></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="del" id="delivery">
+  <div class="wrap del-g">
+    <div><span class="k"><b>●</b> <span data-i="dl_k">Lieferung</span></span><h2 data-split data-ih="dl_h">Wir kommen<br>zu dir.</h2><p class="lead" data-reveal data-i="dl_p">Bestätigung in 15 Minuten, Lieferung in München und Umgebung in der Regel innerhalb einer Stunde. Abholung dort, wo du die Fahrt beendest.</p>
+      <div class="stats3" data-stagger><div><b>15′</b><span data-i="st1">Bestätigung</span></div><div><b>60′</b><span data-i="st2">Lieferung</span></div><div><b>24/7</b><span data-i="st3">Concierge</span></div></div></div>
+    <div class="map" id="map">
+      <svg viewBox="0 0 600 600" aria-hidden="true">
+        <path class="river" d="M-20 120 C 90 160, 150 240, 210 300 S 330 420, 380 470 S 520 560, 640 590"/>
+        <g class="st2"><path d="M0 330 L600 250"/><path d="M120 0 L210 600"/><path d="M420 0 L380 600"/><path d="M0 520 L600 470"/></g>
+        <g class="st"><path d="M0 80 L600 40"/><path d="M0 200 L600 150"/><path d="M0 420 L600 380"/><path d="M60 0 L90 600"/><path d="M280 0 L300 600"/><path d="M520 0 L500 600"/><path d="M0 0 L600 600"/><path d="M600 0 L240 600"/><path d="M160 40 C 260 120, 340 120, 460 60"/><path d="M40 560 C 180 470, 330 520, 560 420"/></g>
+        <path class="glow" d="M136 470 C 180 440, 200 420, 214 380 S 240 300, 300 286 S 400 270, 418 220 S 440 150, 468 128"/>
+        <path id="route" d="M136 470 C 180 440, 200 420, 214 380 S 240 300, 300 286 S 400 270, 418 220 S 440 150, 468 128"/>
+        <circle cx="136" cy="470" r="5" fill="#ece7de"/><circle cx="468" cy="128" r="9" fill="none" stroke="#c9a46a"/><circle cx="468" cy="128" r="3.5" fill="#c9a46a"/>
+        <circle id="dot" r="6" fill="#ece7de"/>
+        <text class="lab" x="150" y="496" data-i="m1">NERO Garage</text><text class="lab2" x="150" y="512" data-i="m1b">Schwabing</text>
+        <text class="lab" x="484" y="132" data-i="m2">Dein Hotel</text><text class="lab2" x="484" y="148" data-i="m2b">Altstadt</text>
+      </svg>
+      <div class="timer"><b id="tm">00:00</b><span data-i="tmu">Minuten unterwegs</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="exp">
+  <div class="exp-media"><img src="img/alps.webp" alt="Supersportwagen auf einem Alpenpass zur blauen Stunde" id="expImg" loading="lazy"></div>
+  <div class="exp-copy"><div class="exp-card">
+    <div><span class="k"><b>●</b> <span data-i="e_k">Erlebnis</span></span><h2 data-split data-ih="e_h" style="margin-top:22px">Alpen-Tour.<br>340 km. 11 Pässe.</h2></div>
+    <div><p class="lead" data-reveal data-i="e_p">Ein Tag, geführt von einem Instruktor, mit Fotograf und Mittagessen auf 2.000 Metern. Du fährst. Wir kümmern uns um alles andere.</p>
+      <ul data-stagger><li><span data-i="e1a">Start</span><b data-i="e1b">München, 6:30 Uhr</b></li><li><span data-i="e2a">Gruppe</span><b data-i="e2b">max. 4 Fahrzeuge</b></li><li><span data-i="e3a">Inklusive</span><b data-i="e3b">Fotos &amp; Video</b></li></ul>
+      <a class="pill" href="#book" data-magnetic><i></i><span data-magnetic-inner data-i="e_c">Tour anfragen · ab 2.900 €</span></a></div>
+  </div></div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap bk">
+    <div><span class="k"><b>●</b> <span data-i="b_k">Anfrage</span></span><h2 data-split data-ih="b_h">Dein<br>Termin.</h2><p class="lead" data-reveal data-i="b_p" style="margin-top:24px">Unverbindlich. Wir bestätigen Verfügbarkeit und Preis innerhalb von 15 Minuten.</p></div>
+    <form data-concept id="bkf">
+      <div class="fld"><label for="bc" data-i="fl1">Fahrzeug</label><select id="bc"><option value="0">V8 Biturbo · 1.690 €</option><option value="1">V10 Spyder · 1.290 €</option><option value="2">V12 Grand Tourer · 1.890 €</option></select></div>
+      <div class="fld"><label for="bd" data-i="fl2">Abholung</label><input id="bd" type="date"></div>
+      <div class="fld"><label for="bn" data-i="fl3">Dauer</label><select id="bn"><option value="1" data-i="o1">1 Tag</option><option value="2" data-i="o2">2 Tage</option><option value="3" data-i="o3">3 Tage</option><option value="7" data-i="o7">1 Woche</option></select></div>
+      <div class="fld"><label for="bl" data-i="fl4">Lieferung</label><select id="bl"><option value="0" data-i="lo1">Abholung in der Garage</option><option value="90" data-i="lo2">München Stadt · 90 €</option><option value="190" data-i="lo3">Flughafen MUC · 190 €</option></select></div>
+      <div class="sum"><div><span id="sCar">V8 Biturbo</span><span id="sDays">1 × 1.690 €</span></div><div><span data-i="sDel">Lieferung</span><span id="sDel">0 €</span></div><div><span data-i="sIns">Vollkasko &amp; 300 km/Tag</span><span data-i="incl">inklusive</span></div><div class="tot"><span data-i="sTot">Gesamt</span><b id="sTot">1.690 €</b></div></div>
+      <button class="pill" type="submit" data-magnetic=".15"><i></i><span data-magnetic-inner data-i="send">Anfrage senden</span></button>
+      <p class="cnote" hidden data-i="cnote">Konzeptseite: Diese Anfrage wird nicht gesendet und nicht gespeichert.</p>
+    </form>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap fq">
+    <div><span class="k"><b>●</b> FAQ</span><h2 data-split data-ih="q_h" style="margin-top:22px">Kurz<br>beantwortet.</h2></div>
+    <div class="acc" data-acc>
+      <div><button aria-expanded="true" data-i="q1">Wie alt muss ich sein?</button><div class="ans"><p data-i="a1">Ab 25 Jahren mit mindestens drei Jahren Führerschein. Für Fahrzeuge über 750 PS ab 28.</p></div></div>
+      <div><button aria-expanded="false" data-i="q2">Wie hoch ist die Kaution?</button><div class="ans"><p data-i="a2">Je nach Fahrzeug zwischen 5.000 und 10.000 €, als Vorautorisierung auf deiner Kreditkarte.</p></div></div>
+      <div><button aria-expanded="false" data-i="q3">Darf ich auf die Rennstrecke?</button><div class="ans"><p data-i="a3">Nur im Rahmen unserer geführten Track Days, mit eigener Versicherung und Instruktor.</p></div></div>
+      <div><button aria-expanded="false" data-i="q4">Kann ich eine Fahrt verschenken?</button><div class="ans"><p data-i="a4">Ja. Gutscheine gibt es für einzelne Tage und für die Alpen-Tour, digital oder als Karte.</p></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="fwm" aria-hidden="true"><span id="fwm">NERO</span></div>
+  <div class="wrap fmeta"><span data-ih="foot">Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Fotos KI-generiert · 3D-Modell „Car Concept“ von Eric Chadwick, Darmstadt Graphics Group (CC BY 4.0), angepasst</span><span><a href="/impressum" data-i="imp">Impressum</a> · <a href="/datenschutz" data-i="priv">Datenschutz</a></span></div>
+</footer>
 
 <script>
 window.I18N={
-de:{_title:"NERO Supercars · Vermietung (Konzept)",bar:'Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Vermietung',more:"Mehr Projekte",n1:"Flotte",n2:"Erlebnisse",n3:"Buchen",nav_cta:"Anfragen",cv:"3D-Modell des Fahrzeugs, zum Drehen ziehen",hint:"Ziehen zum Drehen",load:"Lade 3D-Modell…",eyebrow:"Supercar-Vermietung · München",h1:"Fahr, was andere nur posten.",sub:"Lamborghini, Ferrari, McLaren. Vor deine Tür geliefert, vollversichert, ab 24 Stunden.",mood:"Showroom-Licht",cta1:"Fahrzeug anfragen",cta2:"Flotte ansehen",sp1:"Leistung bis",sp2:"0–100 km/h ab",sp3:"Fahrzeuge in der Flotte",sp3u:"Modelle",sp4:"Lieferung in München",fl_c:"Die Flotte",fl_h:"Drei Charaktere. Alle bereit, wenn du es bist.",fl_p:"Jedes Fahrzeug wird vor der Übergabe geprüft, gereinigt und vollgetankt geliefert.",f1s:"V8 · Biturbo · Hinterrad",f1p:"Leicht, brutal, präzise. Für Fahrer mit Erfahrung.",f2s:"V10 · Allrad",f2p:"Der Klassiker für deinen ersten Supercar-Tag.",f3s:"V6 Hybrid · 830 PS",f3p:"Leise durch die Stadt, laut auf der Landstraße.",pd:"/ Tag",sel:"Wählen",how_tag:"Übergabe vor deiner Tür · München & Umland",how_c:"So läuft's",how_h:"Anfragen. Ankommen. Fahren.",s1h:"Anfrage in 60 Sekunden",s1p:"Fahrzeug, Datum, Dauer. Wir bestätigen innerhalb von 15 Minuten.",s2h:"Lieferung zu dir",s2p:"Wir bringen das Auto nach Hause, ins Hotel oder an den Flughafen. Einweisung inklusive.",s3h:"Fahren, ohne Sorgen",s3p:"Vollkasko, 24/7-Service und 300 Freikilometer pro Tag.",ex_c:"Erlebnis",ex_h:"Alpen-Tour: 340 Kilometer, 11 Pässe, ein Tag.",ex_p:"Mit Guide, Fotograf und Mittagessen auf 2.000 Metern. Du fährst, wir kümmern uns um den Rest.",ex1:"Startpunkt München",ex2:"Max. 4 Fahrzeuge",ex3:"Fotos & Video inklusive",ex_cta:"Tour anfragen · ab 2.900 €",bk_c:"Buchen",bk_h:"Verfügbarkeit prüfen.",bk_p:"Unverbindlich. Wir melden uns mit einem festen Angebot.",b1:"Fahrzeug",b2:"Abholung",b3:"Dauer",b5:"Lieferung",b4:"Anfragen",d1:"24 Stunden",d2:"48 Stunden",d3:"Wochenende",d4:"1 Woche",l1:"München Stadt",l2:"Flughafen MUC",l3:"Abholung im Showroom",cnote:"Konzeptseite: Hier wird nichts gebucht oder gespeichert.",fq_h:"Fragen, kurz beantwortet.",q1:"Wie alt muss ich sein?",a1:"Ab 25 Jahren und mit mindestens 3 Jahren Führerschein. Für den McLaren ab 28.",q2:"Was kostet die Kaution?",a2:"Je nach Modell 5.000 bis 10.000 €, als Kreditkarten-Reservierung. Sie wird nach der Rückgabe sofort freigegeben.",q3:"Darf ich das Auto auf die Rennstrecke nehmen?",a3:"Nur im Rahmen unserer betreuten Track-Days. Dafür gibt es eigene Pakete mit Instruktor.",q4:"Kann ich das Auto verschenken?",a4:"Ja, als Gutschein für jedes Modell und jede Tour, 3 Jahre gültig.",foot:'Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Fotos KI-generiert · Preise fiktiv',imp:"Impressum",priv:"Datenschutz"},
-en:{_title:"NERO Supercars · Rental (concept)",bar:'Concept project by <b>Jan-Louis Bolze</b> · fictional brand, not a real rental company',more:"More projects",n1:"Fleet",n2:"Experiences",n3:"Book",nav_cta:"Enquire",cv:"3D model of the car, drag to rotate",hint:"Drag to rotate",load:"Loading 3D model…",eyebrow:"Supercar rental · Munich",h1:"Drive what others only post.",sub:"Lamborghini, Ferrari, McLaren. Delivered to your door, fully insured, from 24 hours.",mood:"Showroom light",cta1:"Request a car",cta2:"View the fleet",sp1:"Up to",sp2:"0–100 km/h from",sp3:"Cars in the fleet",sp3u:"models",sp4:"Delivery in Munich",fl_c:"The fleet",fl_h:"Three characters. All ready when you are.",fl_p:"Every car is inspected, cleaned and delivered with a full tank.",f1s:"V8 · twin-turbo · RWD",f1p:"Light, brutal, precise. For experienced drivers.",f2s:"V10 · AWD",f2p:"The classic for your first supercar day.",f3s:"V6 hybrid · 830 hp",f3p:"Quiet in town, loud on the open road.",pd:"/ day",sel:"Select",how_tag:"Handover at your door · Munich & surroundings",how_c:"How it works",how_h:"Enquire. Arrive. Drive.",s1h:"Enquiry in 60 seconds",s1p:"Car, date, duration. We confirm within 15 minutes.",s2h:"Delivered to you",s2p:"We bring the car to your home, hotel or the airport. Briefing included.",s3h:"Drive without worries",s3p:"Fully comprehensive cover, 24/7 service and 300 free km per day.",ex_c:"Experience",ex_h:"Alpine tour: 340 kilometres, 11 passes, one day.",ex_p:"With a guide, a photographer and lunch at 2,000 metres. You drive, we handle the rest.",ex1:"Starting in Munich",ex2:"Max. 4 cars",ex3:"Photos & video included",ex_cta:"Request the tour · from €2,900",bk_c:"Book",bk_h:"Check availability.",bk_p:"No obligation. We come back with a fixed offer.",b1:"Car",b2:"Pick-up",b3:"Duration",b5:"Delivery",b4:"Enquire",d1:"24 hours",d2:"48 hours",d3:"Weekend",d4:"1 week",l1:"Munich city",l2:"MUC airport",l3:"Collect at the showroom",cnote:"Concept page: nothing is booked or stored here.",fq_h:"Questions, answered briefly.",q1:"How old do I need to be?",a1:"25 or older with at least 3 years of driving licence. 28 for the McLaren.",q2:"How much is the deposit?",a2:"€5,000 to €10,000 depending on the car, as a credit card hold. Released right after return.",q3:"Can I take the car to a track?",a3:"Only on our supervised track days, which come as separate packages with an instructor.",q4:"Can I give it as a gift?",a4:"Yes, as a voucher for any car or tour, valid for 3 years.",foot:'Concept · design &amp; build: <a href="/">Jan-Louis Bolze</a> · photos AI-generated · prices fictional',imp:"Imprint",priv:"Privacy"}};
+de:{_title:"NERO · Supercar-Vermietung München (Konzept)",pre:"Supercar-Vermietung · München",bar:'Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Vermietung',more:"Mehr Projekte",n1:"Flotte",n2:"Lieferung",n3:"Alpen-Tour",cta:"Anfragen",
+eyebrow:"Supercar-Vermietung · München",h1:"Für Nächte, über die man noch redet.",sub:"Kuratierte Supersportwagen, geprüft, vollgetankt und in 60 Minuten dort, wo du bist.",
+c1k:"Präsenz",c1h:"Kein Mietwagen. Ein Auftritt.",c1p:"Jedes Fahrzeug wird vor der Übergabe von Hand aufbereitet, technisch geprüft und mit vollem Tank geliefert.",s1:"Leistung bis",s2:"0 – 100 km/h",s3:"Spitze",paint:"Lack",
+c3k:"Lieferung",c3h:"In 60 Minuten vor deiner Tür.",c3p:"Hotel, Flughafen oder Zuhause. Mit persönlicher Einweisung und ohne Papierkram am Tresen.",c4k:"Sorglos",c4h:"Vollkasko. 300 km pro Tag. Rund um die Uhr erreichbar.",c4c:"Verfügbarkeit prüfen",r1:"Präsenz",r2:"Leistung",r3:"Lieferung",r4:"Sorglos",
+f_k:"Die Flotte",f_h:"Drei Charaktere.<br>Ein Anspruch.",f_p:"Ausgewählte Supersportwagen, nie älter als zwei Jahre, gewartet beim Hersteller.",v1h:"V8 Biturbo",v1s:"Mittelmotor-Coupé · Hinterradantrieb",v2h:"V10 Spyder",v2s:"Offen · Allrad · Saugmotor",v3h:"V12 Grand Tourer",v3s:"Frontmotor · vier Sitze · Reisekomfort",day:"pro Tag",pick:"Wählen",
+d_k:"Übergabe-Standard",d_w:"Jedes Detail wird vor jeder Übergabe geprüft. Von Hand. Jedes Mal. Weil der erste Eindruck nicht beim Fahren beginnt, sondern beim ersten Blick.",d1a:"Licht",d1b:"Funktionsprüfung, 46 Punkte",d2a:"Cockpit",d2b:"Aufbereitet, desinfiziert",d3a:"Räder",d3b:"Reifendruck, Profil, Bremsen",d4p:"Unser Werkstattteam prüft jedes Fahrzeug nach einer festen Liste, bevor es das Haus verlässt. Du bekommst das Protokoll bei der Übergabe.",l1a:"Prüfpunkte",l2a:"Fahrzeugalter",l2b:"max. 24 Monate",l3a:"Versicherung",l3b:"Vollkasko inklusive",
+dl_k:"Lieferung",dl_h:"Wir kommen<br>zu dir.",dl_p:"Bestätigung in 15 Minuten, Lieferung in München und Umgebung in der Regel innerhalb einer Stunde. Abholung dort, wo du die Fahrt beendest.",st1:"Bestätigung",st2:"Lieferung",st3:"Concierge",m1:"NERO Garage",m1b:"Schwabing",m2:"Dein Hotel",m2b:"Altstadt",tmu:"Minuten unterwegs",
+e_k:"Erlebnis",e_h:"Alpen-Tour.<br>340 km. 11 Pässe.",e_p:"Ein Tag, geführt von einem Instruktor, mit Fotograf und Mittagessen auf 2.000 Metern. Du fährst. Wir kümmern uns um alles andere.",e1a:"Start",e1b:"München, 6:30 Uhr",e2a:"Gruppe",e2b:"max. 4 Fahrzeuge",e3a:"Inklusive",e3b:"Fotos & Video",e_c:"Tour anfragen · ab 2.900 €",
+b_k:"Anfrage",b_h:"Dein<br>Termin.",b_p:"Unverbindlich. Wir bestätigen Verfügbarkeit und Preis innerhalb von 15 Minuten.",fl1:"Fahrzeug",fl2:"Abholung",fl3:"Dauer",fl4:"Lieferung",o1:"1 Tag",o2:"2 Tage",o3:"3 Tage",o7:"1 Woche",lo1:"Abholung in der Garage",lo2:"München Stadt · 90 €",lo3:"Flughafen MUC · 190 €",sDel:"Lieferung",sIns:"Vollkasko & 300 km/Tag",incl:"inklusive",sTot:"Gesamt",send:"Anfrage senden",cnote:"Konzeptseite: Diese Anfrage wird nicht gesendet und nicht gespeichert.",
+q_h:"Kurz<br>beantwortet.",q1:"Wie alt muss ich sein?",a1:"Ab 25 Jahren mit mindestens drei Jahren Führerschein. Für Fahrzeuge über 750 PS ab 28.",q2:"Wie hoch ist die Kaution?",a2:"Je nach Fahrzeug zwischen 5.000 und 10.000 €, als Vorautorisierung auf deiner Kreditkarte.",q3:"Darf ich auf die Rennstrecke?",a3:"Nur im Rahmen unserer geführten Track Days, mit eigener Versicherung und Instruktor.",q4:"Kann ich eine Fahrt verschenken?",a4:"Ja. Gutscheine gibt es für einzelne Tage und für die Alpen-Tour, digital oder als Karte.",
+foot:'Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Fotos KI-generiert · 3D-Modell „Car Concept“ von Eric Chadwick, Darmstadt Graphics Group (CC BY 4.0), angepasst',imp:"Impressum",priv:"Datenschutz",_days:["Tag","Tage"]},
+en:{_title:"NERO · Supercar rental Munich (concept)",pre:"Supercar rental · Munich",bar:'Concept project by <b>Jan-Louis Bolze</b> · fictional brand, not a real rental company',more:"More projects",n1:"Fleet",n2:"Delivery",n3:"Alpine tour",cta:"Enquire",
+eyebrow:"Supercar rental · Munich",h1:"For nights people still talk about.",sub:"Curated supercars, inspected, fully fuelled and wherever you are within 60 minutes.",
+c1k:"Presence",c1h:"Not a rental. An entrance.",c1p:"Every car is detailed by hand, technically inspected and delivered with a full tank.",s1:"Power up to",s2:"0 – 100 km/h",s3:"Top speed",paint:"Paint",
+c3k:"Delivery",c3h:"At your door in 60 minutes.",c3p:"Hotel, airport or home. With a personal walkthrough and no paperwork at a counter.",c4k:"Carefree",c4h:"Fully insured. 300 km a day. Reachable around the clock.",c4c:"Check availability",r1:"Presence",r2:"Power",r3:"Delivery",r4:"Carefree",
+f_k:"The fleet",f_h:"Three characters.<br>One standard.",f_p:"Hand-picked supercars, never older than two years, serviced by the manufacturer.",v1h:"V8 Biturbo",v1s:"Mid-engine coupé · rear-wheel drive",v2h:"V10 Spyder",v2s:"Open top · all-wheel drive · naturally aspirated",v3h:"V12 Grand Tourer",v3s:"Front-engine · four seats · touring comfort",day:"per day",pick:"Choose",
+d_k:"Handover standard",d_w:"Every detail is checked before every handover. By hand. Every time. Because the first impression doesn’t start with the drive, it starts with the first look.",d1a:"Lights",d1b:"Function check, 46 points",d2a:"Cockpit",d2b:"Detailed, disinfected",d3a:"Wheels",d3b:"Pressure, tread, brakes",d4p:"Our workshop team checks every car against a fixed list before it leaves. You get the report at handover.",l1a:"Check points",l2a:"Vehicle age",l2b:"max. 24 months",l3a:"Insurance",l3b:"Fully comprehensive",
+dl_k:"Delivery",dl_h:"We come<br>to you.",dl_p:"Confirmation in 15 minutes, delivery in Munich and the surrounding area usually within an hour. Collection wherever your drive ends.",st1:"Confirmation",st2:"Delivery",st3:"Concierge",m1:"NERO Garage",m1b:"Schwabing",m2:"Your hotel",m2b:"Old town",tmu:"minutes on the road",
+e_k:"Experience",e_h:"Alpine tour.<br>340 km. 11 passes.",e_p:"One day, led by an instructor, with a photographer and lunch at 2,000 metres. You drive. We take care of everything else.",e1a:"Start",e1b:"Munich, 6:30 am",e2a:"Group",e2b:"max. 4 cars",e3a:"Included",e3b:"Photos & video",e_c:"Enquire about the tour · from €2,900",
+b_k:"Enquiry",b_h:"Your<br>date.",b_p:"No obligation. We confirm availability and price within 15 minutes.",fl1:"Car",fl2:"Pick-up",fl3:"Duration",fl4:"Delivery",o1:"1 day",o2:"2 days",o3:"3 days",o7:"1 week",lo1:"Collect at the garage",lo2:"Munich city · €90",lo3:"MUC airport · €190",sDel:"Delivery",sIns:"Insurance & 300 km/day",incl:"included",sTot:"Total",send:"Send enquiry",cnote:"Concept page: this enquiry is not sent or stored.",
+q_h:"Quick<br>answers.",q1:"How old do I need to be?",a1:"25 or older with at least three years of driving licence. 28 for cars above 750 hp.",q2:"How much is the deposit?",a2:"Between €5,000 and €10,000 depending on the car, as a pre-authorisation on your credit card.",q3:"Can I take it on track?",a3:"Only on our guided track days, with separate insurance and an instructor.",q4:"Can I give a drive as a gift?",a4:"Yes. Vouchers are available for single days and the alpine tour, digital or as a card.",
+foot:'Concept · design &amp; build: <a href="/">Jan-Louis Bolze</a> · AI-generated photos · 3D model “Car Concept” by Eric Chadwick, Darmstadt Graphics Group (CC BY 4.0), modified',imp:"Imprint",priv:"Privacy",_days:["day","days"]}};
 </script>
+<script src="/work/vendor/gsap/gsap.min.js"></script>
+<script src="/work/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="/work/vendor/gsap/SplitText.min.js"></script>
+<script src="/work/vendor/lenis/lenis.min.js"></script>
 <script src="/work/concept.js"></script>
+<script src="/work/motion.js"></script>
+<script>
+/* page choreography that does not need WebGL: nav, words scrub, fleet track, map route, alps zoom, booking sum, footer */
+(function(){
+  var g=window.gsap,M=window.M||{};var $=function(s){return document.querySelector(s)};
+  var en=function(){return document.documentElement.lang==='en'};
+  var eur=function(v){var n=v.toLocaleString(en()?'en-US':'de-DE');return en()?'€'+n:n+' €'};
+  /* nav hides on the way down, returns on the way up */
+  var nav=$('#nav'),ly=0;addEventListener('scroll',function(){var y=scrollY;nav.classList.toggle('sc',y>40);nav.classList.toggle('hide',y>ly&&y>innerHeight*.6);ly=y},{passive:true});
+  /* booking summary */
+  var price=[1690,1290,1890],names=['V8 Biturbo','V10 Spyder','V12 Grand Tourer'];
+  function sum(){var c=+$('#bc').value,n=+$('#bn').value,d=+$('#bl').value,L=window.I18N[en()?'en':'de'];
+    $('#sCar').textContent=names[c];$('#sDays').textContent=n+' × '+eur(price[c]);$('#sDel').textContent=eur(d);$('#sTot').textContent=eur(price[c]*n+d)}
+  ['#bc','#bn','#bl'].forEach(function(s){$(s).addEventListener('change',sum)});
+  document.querySelectorAll('[data-car]').forEach(function(a){a.addEventListener('click',function(){$('#bc').value=a.getAttribute('data-car');sum()})});
+  var dd=new Date();dd.setDate(dd.getDate()+7);$('#bd').value=dd.toISOString().slice(0,10);
+  document.addEventListener('langchange',function(){sum();words()});sum();
+  /* word-by-word highlight */
+  var wst=[];
+  function words(){var el=$('#words');if(!el)return;wst.forEach(function(s){s.kill()});wst=[];
+    el.innerHTML=el.textContent.split(/(\s+)/).map(function(w){return /\s+/.test(w)?w:'<span>'+w+'</span>'}).join('');
+    if(!g||M.reduce){el.querySelectorAll('span').forEach(function(s){s.style.opacity=1});return}
+    wst.push(g.to(el.querySelectorAll('span'),{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:el,start:'top 80%',end:'bottom 45%',scrub:true}}).scrollTrigger)}
+  if(!g||M.reduce){words();return}
+  M.onIntro(function(){words()});
+  /* fleet: horizontal scroll while pinned (desktop) */
+  var mm=g.matchMedia();
+  mm.add('(min-width:981px)',function(){var tr=$('#flTrack');
+    g.to(tr,{x:function(){return -(tr.scrollWidth-innerWidth)},ease:'none',scrollTrigger:{trigger:'#flPin',start:'top top',end:function(){return '+='+(tr.scrollWidth-innerWidth)},pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
+    g.utils.toArray('.car').forEach(function(c,i){g.from(c,{opacity:0,y:60,duration:1.2,delay:i*.1,scrollTrigger:{trigger:'#flPin',start:'top 70%',once:true}})});
+  });
+  /* map route draws with the scroll, a dot rides along, minutes tick */
+  var route=$('#route'),L=route.getTotalLength(),dot=$('#dot'),tm=$('#tm');
+  route.style.strokeDasharray=L;route.style.strokeDashoffset=L;
+  var o={p:0};var p0=route.getPointAtLength(0);dot.setAttribute('cx',p0.x);dot.setAttribute('cy',p0.y);
+  g.to(o,{p:1,ease:'none',scrollTrigger:{trigger:'#map',start:'top 75%',end:'bottom 40%',scrub:1},onUpdate:function(){var l=L*o.p,pt=route.getPointAtLength(l);route.style.strokeDashoffset=L-l;dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);
+    var s=Math.round(o.p*58*60+o.p*40);tm.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}});
+  /* alps: slow zoom out while the copy rides over */
+  g.fromTo('#expImg',{scale:1.32},{scale:1,ease:'none',scrollTrigger:{trigger:'#exp',start:'top bottom',end:'bottom bottom',scrub:true}});
+  /* footer wordmark rises */
+  g.from('#fwm',{yPercent:100,ease:'expo.out',duration:1.6,scrollTrigger:{trigger:'.foot',start:'top 85%',once:true}});
+})();
+</script>
 <script type="module">
-/* 3D showroom: the car loads as a GLB, sits on a reflective floor under a coloured light bar; drag to turn, idle auto-spin */
-import * as THREE from '/work/vendor/three/three.module.min.js';
-import {GLTFLoader} from '/work/vendor/three/GLTFLoader.js';
-import {RoomEnvironment} from '/work/vendor/three/RoomEnvironment.js';
-const show=document.getElementById('show'),cv=document.getElementById('cv'),hint=document.getElementById('hint');
-let renderer=null;
-try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){}
-if(renderer){
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
-  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-  const scene=new THREE.Scene();
-  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
-  const cam=new THREE.PerspectiveCamera(30,1,.1,100);
-  const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(3,6,5);scene.add(key);
-  const rimL=new THREE.PointLight(0xe3172a,40,14,1.6),rimR=new THREE.PointLight(0xe3172a,40,14,1.6),top=new THREE.PointLight(0xe3172a,10,8,1.6);
-  rimL.position.set(-4.2,2.2,-2.4);rimR.position.set(4.2,2.2,-2.4);top.position.set(0,3.6,-2.2);scene.add(rimL,rimR,top);
-  const fc=document.createElement('canvas');fc.width=fc.height=512;const g=fc.getContext('2d'),rg=g.createRadialGradient(256,256,0,256,256,256);rg.addColorStop(0,'rgba(255,255,255,1)');rg.addColorStop(.35,'rgba(255,255,255,.6)');rg.addColorStop(.7,'rgba(255,255,255,.12)');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.fillRect(0,0,512,512);
-  const glow=new THREE.Mesh(new THREE.PlaneGeometry(12,6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(fc),color:0xe3172a,transparent:true,opacity:.34,blending:THREE.AdditiveBlending,depthWrite:false}));glow.rotation.x=-Math.PI/2;glow.position.set(0,.002,-.6);scene.add(glow);
-  const sc=document.createElement('canvas');sc.width=sc.height=256;const sg=sc.getContext('2d'),sr=sg.createRadialGradient(128,128,10,128,128,128);sr.addColorStop(0,'rgba(0,0,0,.95)');sr.addColorStop(1,'rgba(0,0,0,0)');sg.fillStyle=sr;sg.fillRect(0,0,256,256);
-  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(5.6,2.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.005;scene.add(shadow);
-  const pivot=new THREE.Group();scene.add(pivot);
-  function size(){const w=show.clientWidth,h=show.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
-    const narrow=w<700;cam.fov=narrow?40:28;cam.position.set(narrow?7.7:6.4,narrow?3:1.9,narrow?10.7:6.8);cam.lookAt(0,narrow?-.8:.32,0);cam.updateProjectionMatrix()}
-  addEventListener('resize',size);size();
-  let base=0,yaw=0,vel=0,drag=false,lx=0,idle=0;
-  new GLTFLoader().load('model/car.glb',gl=>{
-    const m=gl.scene,box=new THREE.Box3().setFromObject(m),s=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
-    const k=4.4/Math.max(s.x,s.z);m.scale.setScalar(k);m.position.set(-c.x*k,-box.min.y*k,-c.z*k);
-    m.traverse(o=>{if(o.isMesh&&o.material){o.material.envMapIntensity=.85;o.material.roughness=Math.max(o.material.roughness??.5,.32)}});
-    pivot.add(m);base=(s.z>s.x?0:Math.PI/2)-.55;show.classList.add('ready');
-  },x=>{if(x.total)document.getElementById('load').textContent=Math.round(x.loaded/x.total*100)+' %'},()=>{document.getElementById('load').style.display='none'});
-  cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;cv.setPointerCapture(e.pointerId);hint.style.opacity=0});
-  cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;vel=dx*.006;yaw+=vel;idle=0});
-  addEventListener('pointerup',()=>{drag=false});
-  const col=new THREE.Color(0xe3172a);let tgt=col.clone();
-  document.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mood]').forEach(x=>x.setAttribute('aria-pressed',x===b));tgt=new THREE.Color(b.dataset.mood);document.documentElement.style.setProperty('--glow',b.dataset.mood)}));
-  let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(show);
-  const clk=new THREE.Clock();
-  renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clk.getDelta());if(!vis)return;
-    if(!drag){vel*=.94;yaw+=vel;idle+=dt;if(idle>2.5)yaw+=dt*.18}
-    pivot.rotation.y=base+yaw;col.lerp(tgt,.06);rimL.color.copy(col);rimR.color.copy(col);top.color.copy(col);glow.material.color.copy(col);
-    renderer.render(scene,cam)});
+/* the 3D story: camera stations follow the scroll, chapters fade in and out around them */
+import {createCar} from './car.js';
+import {glImages} from '/work/glfx.js';
+const g=window.gsap,M=window.M||{reduce:true,wait(){},onIntro(){}};
+const stage=document.getElementById('stage'),cv=document.getElementById('cv');
+let car=null;
+try{car=createCar(cv,{});M.wait(car.ready)}catch(e){console.error(e)}
+const chs=[...document.querySelectorAll('.ch')],rail=[...document.querySelectorAll('#rail li')],hero=document.getElementById('heroCopy'),giant=document.getElementById('giant'),railEl=document.getElementById('rail');
+const counted=new Set();
+function count(el){if(counted.has(el))return;counted.add(el);const to=+el.dataset.to,dec=+(el.dataset.dec||0),o={v:0};
+  if(!g){el.textContent=to;return}g.to(o,{v:to,duration:1.6,ease:'expo.out',onUpdate(){el.textContent=o.v.toLocaleString(document.documentElement.lang==='en'?'en-US':'de-DE',{minimumFractionDigits:dec,maximumFractionDigits:dec})}})}
+function win(p,a,b){const f=.05;return Math.max(0,Math.min(1,Math.min((p-a)/f,(b-p)/f)))}
+function update(p){
+  if(car)car.setProgress(p);
+  const h=1-Math.min(1,p/.08);hero.style.opacity=h;hero.style.transform=`translateY(${(1-h)*-40}px)`;hero.style.pointerEvents=h<.2?'none':'';
+  giant.style.opacity=.25+.75*h;giant.style.transform=`translateY(${p*-30}vh) scale(${1+p*.15})`;
+  railEl.style.opacity=Math.min(1,Math.max(0,(p-.08)/.05));
+  let active=-1;
+  chs.forEach((c,i)=>{const v=win(p,+c.dataset.a,+c.dataset.b);c.style.opacity=v;c.style.visibility=v>0?'visible':'hidden';
+    const base=c.classList.contains('c1')||c.classList.contains('c3')?'translateY(-50%) ':'';c.style.transform=(innerWidth>980?base:'')+`translateY(${(1-v)*30}px)`;
+    if(v>.5)active=i;if(v>.08){c.querySelectorAll('.cn').forEach(count)}});
+  rail.forEach((r,i)=>r.classList.toggle('on',i===active));
 }
-const ei=document.getElementById('expImg');addEventListener('scroll',()=>{const r=ei.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;ei.style.transform=`translateY(${(r.top/innerHeight)*-6}%)`},{passive:true});
+if(g&&window.ScrollTrigger&&!M.reduce){
+  ScrollTrigger.create({trigger:'#story',start:'top top',end:'bottom bottom',scrub:true,onUpdate:s=>update(s.progress)});
+  update(0);
+  M.onIntro(tl=>{if(car)car.intro(2.6);tl.from(giant,{yPercent:40,opacity:0,duration:2,ease:'expo.out'},0)});
+}else{
+  /* static: show every chapter, no camera flight */
+  if(car){car.ready.then(()=>{car.env=1;car.jump(.25)})}
+  document.querySelectorAll('.ch').forEach(c=>{c.style.opacity=1;c.style.visibility='visible';c.style.position='relative';c.style.transform='none'});
+}
+document.querySelectorAll('#sw button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('pname').textContent=b.dataset.n;if(car)car.setPaint(b.dataset.paint)}));
+glImages();
 </script>
 </body>
 </html>
