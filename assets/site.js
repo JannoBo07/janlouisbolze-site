@@ -1,6 +1,6 @@
 {
 const T={
- en:{skip:"Skip to content",cta_work:"Work with me",cta_ventures:"See what I build",im:"I'm",power:"Power it",powered:"System online",tap:"Tap a chip",
+ en:{skip:"Skip to content",cta_work:"Work with me",cta_ventures:"See what I build",im:"I'm",power:"Power it",powered:"System online",tap:"Tap a chip",log:["booting core…","scanning…","core ok"],link:"link",
   lines:["I build things.","4.2M views in 90 days.","Making the algorithm and robots work for me.","First $10K month at 19.","+8,814% revenue in one month.","Probably building something right now."],
   open:"Open",close:"Close",
   con_title:'Let\'s build <span class="s">something</span>.',con_sub:"Brands, collabs, projects, ideas. Every serious message gets read.",
@@ -8,7 +8,7 @@ const T={
   consent:'Your details are only used to answer your message. <a href="/datenschutz">Privacy</a>',
   imprint:"Imprint",privacy:"Privacy",snd:"Sound on/off",
   s1:"views in 90 days",s2:"views in one month (record)",s3:"earned in 30 days",s4:"revenue vs. month before",earn:"Earnings · 30 days",d1:"Day 1",d30:"Day 30",pay:"Payouts",bon:"Bonuses"},
- de:{skip:"Zum Inhalt springen",cta_work:"Zusammenarbeiten",cta_ventures:"Meine Projekte",im:"Ich bin",power:"Strom an",powered:"System online",tap:"Tipp auf einen Chip",
+ de:{skip:"Zum Inhalt springen",cta_work:"Zusammenarbeiten",cta_ventures:"Meine Projekte",im:"Ich bin",power:"Strom an",powered:"System online",tap:"Tipp auf einen Chip",log:["Kern startet…","Scan läuft…","Kern ok"],link:"verbinde",
   lines:["Ich baue Dinge.","4,2 Mio. Views in 90 Tagen.","Algorithmus und Roboter arbeiten für mich.","Erster 10.000-$-Monat mit 19.","+8.814 % Umsatz in einem Monat.","Baue wahrscheinlich gerade an was."],
   open:"Öffnen",close:"Schließen",
   con_title:'Lass uns was <span class="s">bauen</span>.',con_sub:"Brands, Collabs, Projekte, Ideen. Jede ernsthafte Nachricht wird gelesen.",
@@ -29,7 +29,7 @@ const VENT=[
   d:{en:"My own game. Built because I love tech.",de:"Mein eigenes Spiel. Gebaut, weil ich Tech liebe."},
   links:[["nexus.glowframe.dev","https://nexus.glowframe.dev/?key=5fau-bara-sg7r"]]},
  {id:"ugc",n:"UGC",c:"--cy",role:{en:"Creator",de:"Creator"},m:{en:"4.2M views",de:"4,2 Mio. Views"},
-  d:{en:"Short-form for AI brands. Built from zero across five platforms.",de:"Short-Form für AI-Brands. Von null aufgebaut, auf fünf Plattformen."},links:[],stats:true},
+  d:{en:"I make short-form videos for AI brands and get paid for the reach they bring. Started from zero, now on five platforms.",de:"Ich mache Short-Form-Videos für AI-Brands und werde für die Reichweite bezahlt, die sie bringen. Von null gestartet, heute auf fünf Plattformen."},links:[],stats:true},
  {id:"instagram",n:"Instagram",c:"--am",role:{en:"Journey",de:"Journey"},m:{en:"@raw_jano",de:"@raw_jano"},
   d:{en:"My journey, unfiltered. Body, business and everything in between.",de:"Meine Journey, ungefiltert. Körper, Business und alles dazwischen."},
   links:[["@raw_jano","https://www.instagram.com/raw_jano/"]]}
@@ -75,7 +75,10 @@ const SFX=(()=>{
     click:t=>{tick(t,.045);tone(2350,t,.05,.03)},
     open:t=>{tick(t,.03);tone(1318.5,t,.18,.026);tone(1760,t+.05,.24,.024);tone(3530,t+.05,.12,.006)},
     close:t=>{tone(1760,t,.12,.02);tone(1318.5,t+.045,.18,.018)},
-    boot:t=>{tone(110,t,.6,.03,220);[1046.5,1318.5,1568,2093].forEach((f,i)=>{tone(f,t+.06+i*.075,.6,.026);tone(f*2.01,t+.06+i*.075,.28,.006)})}
+    boot:t=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(880,t+.86);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.01,t+.12);g.gain.linearRampToValueAtTime(.016,t+.8);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(g);g.connect(out);o.start(t);o.stop(t+.95);
+      const c=t+.92;tick(c,.03);tone(110,c,.6,.03,220);[1046.5,1318.5,1568,2093].forEach((f,i)=>{tone(f,c+.04+i*.07,.6,.024);tone(f*2.01,c+.04+i*.07,.28,.006)})},
+    tick:t=>{tone(2637,t,.05,.013);tone(5274,t,.03,.004)}
   };
   return{
     get on(){return on},
@@ -126,7 +129,7 @@ function chipPos(w,h){
   const ys=[290,380,470];return VENT.map((v,i)=>i===2?{x:w*.5,y:ys[2],side:-1,k:2,mid:1}:{x:w*(i<3?.2:.8),y:ys[i<3?i:i-3],side:i<3?-1:1,k:i<3?i:i-3});
 }
 function renderChips(){
-  $('#chips').innerHTML=VENT.map(v=>`<button type="button" class="chip" style="--c:var(${v.c})" data-id="${v.id}" aria-expanded="${openId===v.id}" aria-controls="pop"><span class="pin"></span><span class="n">${esc(v.n)}</span><span class="m">${esc(v.m[lang])}</span></button>`).join('');
+  $('#chips').innerHTML=VENT.map(v=>`<button type="button" class="chip${litSet.has(v.id)?' on':''}" style="--c:var(${v.c})" data-id="${v.id}" aria-expanded="${openId===v.id}" aria-controls="pop"><span class="pin"></span><span class="n">${esc(v.n)}</span><span class="m">${esc(v.m[lang])}</span></button>`).join('');
   $$('.chip').forEach(c=>c.addEventListener('click',e=>{e.stopPropagation();const id=c.dataset.id;if(openId===id)closePop();else{SFX.play('open');openPop(id,true)}}));
   layoutD(true);
 }
@@ -141,25 +144,48 @@ function layoutD(force){
     /* traces 9px apart; the card that branches off first runs outermost, so no trace crosses another */
     const off=p.side<0?24-p.k*9:15-p.k*9,sx=cx+p.side*off,sy=cy+66;if(p.mid)return [[sx,sy],[sx,p.y-32]];const ex=p.x-p.side*w*.18;return [[sx,sy],[sx,p.y],[ex,p.y]]});
   routes.forEach(r=>{let L=0;for(let i=1;i<r.length;i++)L+=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);r.L=L});
+  buildDie(cx,cy,narrow);
   if(openId)placePop();
 }
 function along(r,d){for(let i=1;i<r.length;i++){const s=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);if(d<=s){const t=d/s;return [r[i-1][0]+(r[i][0]-r[i-1][0])*t,r[i-1][1]+(r[i][1]-r[i-1][1])*t]}d-=s}return r[r.length-1]}
 function drawBoard(t){
   layoutD();const [x,w,h]=fit($('#cD'));x.clearRect(0,0,w,h);
   x.fillStyle='rgba(11,13,18,.09)';for(let gx=12;gx<w;gx+=24)for(let gy=12;gy<h;gy+=24)x.fillRect(gx,gy,1,1);
-  const p=powered?Math.min(1,(t-powerT)/1400):0;
-  routes.forEach((r,i)=>{const col=cssv(VENT[i].c),hot=openId===VENT[i].id;
+  routes.forEach((r,i)=>{const col=cssv(VENT[i].c),hot=openId===VENT[i].id,lit=powered?Math.max(0,(t-powerT-LOAD-i*170)*.55):0;
     x.lineWidth=hot?3:2;x.lineJoin='round';x.lineCap='round';
     x.strokeStyle='rgba(11,13,18,.10)';x.beginPath();r.forEach((q,k)=>k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke();
     x.fillStyle='rgba(11,13,18,.18)';r.slice(1,-1).forEach(q=>{x.beginPath();x.arc(q[0],q[1],3,0,7);x.fill()});
-    if(p<=0)return;
-    const lit=Math.min(r.L,p*r.L*1.15);x.strokeStyle=col;x.beginPath();x.moveTo(r[0][0],r[0][1]);let acc=0;
+    if(lit<=0)return;
+    x.strokeStyle=col;x.beginPath();x.moveTo(r[0][0],r[0][1]);let acc=0;
     for(let k=1;k<r.length;k++){const s=Math.hypot(r[k][0]-r[k-1][0],r[k][1]-r[k-1][1]);if(acc+s<=lit){x.lineTo(r[k][0],r[k][1]);acc+=s}else{const q=along(r,lit);x.lineTo(q[0],q[1]);break}}x.stroke();
-    if(p>=1){const n=hot?5:3;for(let m=0;m<n;m++){const d=((t*(hot?.2:.12)+m*r.L/n+i*40)%r.L),q=along(r,d);x.fillStyle=col;x.beginPath();x.arc(q[0],q[1],2.6,0,7);x.fill();
+    if(lit<r.L){const q=along(r,lit);x.fillStyle=col;x.beginPath();x.arc(q[0],q[1],3.4,0,7);x.fill();x.fillStyle=hexA(col,.18);x.beginPath();x.arc(q[0],q[1],8,0,7);x.fill()}
+    else{lightChip(i);const n=hot?5:3;for(let m=0;m<n;m++){const d=((t*(hot?.2:.12)+m*r.L/n+i*40)%r.L),q=along(r,d);x.fillStyle=col;x.beginPath();x.arc(q[0],q[1],2.6,0,7);x.fill();
       for(let k=1;k<7;k++){const q2=along(r,Math.max(0,d-k*5));x.fillStyle=hexA(col,.35-k*.05);x.beginPath();x.arc(q2[0],q2[1],2.2,0,7);x.fill()}}}
   });
 }
-function powerOn(){if(powered)return;powered=true;SFX.play('boot');powerT=performance.now();$('#board').classList.add('powered');$('#power').setAttribute('aria-pressed','true');$('#power .hint').textContent=T[lang].powered;burst()}
+/* ---------- boot: the core loads like a CPU (die traces, scan line, loading bar, boot log), then current runs out to every card ---------- */
+const LOAD=920,litSet=new Set();
+function buildDie(cx,cy,narrow){
+  const c=66;let s='';
+  for(let k=18;k<=114;k+=8)s+=`<path class="pn" d="M${k} 4v3M${k} 125v3M4 ${k}h3M125 ${k}h3"/>`;
+  s+='<path class="tx" d="M14 26h9l6 6v9M118 26h-9l-6 6v9M14 106h9l6-6v-9M118 106h-9l-6-6v-9M38 14v8M94 14v8M38 118v-8M94 118v-8"/>';
+  routes.forEach((r,i)=>{const ex=+(c+r[0][0]-cx).toFixed(1),ey=+(c+r[0][1]-cy).toFixed(1);let d;
+    if(!narrow){const L=ex<c,ix=L?46:86,iy=+(c+(ey-c)*.35).toFixed(1),mx=L?26:106;d=`M${ix} ${iy}L${mx} ${ey}H${ex}`}
+    else{const ix=+(c+(ex-c)*.45).toFixed(1);d=`M${ix} 102L${ex} 116V${ey}`}
+    s+=`<path class="dt" d="${d}"/><path class="dl" pathLength="1" style="stroke:var(${VENT[i].c});transition-delay:${360+i*90}ms" d="${d}"/>`});
+  $('#die').innerHTML=s;
+}
+function bootLog(s){const h=$('#power .hint');h.textContent=s;h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash')}
+function lightChip(i){const id=VENT[i].id;if(litSet.has(id))return;litSet.add(id);
+  const c=$(`.chip[data-id="${id}"]`);if(c){c.classList.add('on');c.classList.remove('ping');void c.offsetWidth;c.classList.add('ping')}
+  SFX.play('tick');
+  if(litSet.size===VENT.length){$('#board').classList.add('done');bootLog(T[lang].powered)}else bootLog(`${T[lang].link} ${VENT[i].n.toLowerCase()} ✓`)}
+function powerOn(){if(powered)return;powered=true;powerT=performance.now();const b=$('#board');b.classList.add('powered','cpu');$('#power').setAttribute('aria-pressed','true');SFX.play('boot');
+  const sc=$('.core .scan'),ld=$('.core .load');
+  if(sc.animate){sc.animate([{transform:'translateY(-34px)',opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.85},{transform:'translateY(132px)',opacity:0}],{duration:LOAD-60,easing:'cubic-bezier(.45,0,.55,1)'});
+    ld.classList.add('on');ld.firstElementChild.animate([{width:'0%'},{width:'28%',offset:.25},{width:'46%',offset:.5},{width:'88%',offset:.8},{width:'100%'}],{duration:LOAD-40,easing:'linear',fill:'forwards'})}
+  const L=T[lang].log;bootLog(L[0]);setTimeout(()=>bootLog(L[1]),300);
+  setTimeout(()=>{b.classList.add('lit');ld.classList.remove('on');bootLog(L[2]);const j=$('.core .jbm');j.animate&&j.animate([{transform:'scale(1.14)',filter:'drop-shadow(0 0 14px rgba(11,13,18,.35))'},{transform:'scale(1)',filter:'drop-shadow(0 0 0 rgba(11,13,18,0))'}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'})},LOAD)}
 $('#power').addEventListener('click',()=>{if(powered)SFX.play('click');powerOn()});
 
 /* ---------- chip detail popover ---------- */
@@ -197,8 +223,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openId)closePop()})
 /* ---------- see what I build: power on and ping every chip ---------- */
 $('#seeBuild').addEventListener('click',()=>{
   SFX.play('click');
-  $('#board').scrollIntoView({behavior:'smooth',block:'center'});powerOn();
-  $$('.chip').forEach((c,i)=>setTimeout(()=>{c.classList.remove('ping');void c.offsetWidth;c.classList.add('ping')},500+i*140));
+  $('#board').scrollIntoView({behavior:'smooth',block:'center'});
+  if(!powered){powerOn();return}
+  $$('.chip').forEach((c,i)=>setTimeout(()=>{c.classList.remove('ping');void c.offsetWidth;c.classList.add('ping')},300+i*140));
 });
 
 /* ---------- contact dialog ---------- */
@@ -207,21 +234,6 @@ $('#openContact').addEventListener('click',()=>{SFX.play('click');if(typeof dlg.
 $('#closeContact').addEventListener('click',()=>{SFX.play('close');dlg.close?dlg.close():dlg.removeAttribute('open')});
 dlg.querySelector('form').addEventListener('submit',()=>SFX.play('click'));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-
-/* ---------- sparkles on power-on (DOM, no extra canvas: a fullscreen canvas broke rendering on macOS Chromium) ---------- */
-function burst(){
-  const b=$('#board'),core=$('.core'),cols=['--cy','--pk','--li','--am','--vi'];
-  const cx=core.offsetLeft,cy=core.offsetTop;
-  for(let i=0;i<18;i++){
-    const s=document.createElement('span');s.className='spark';s.setAttribute('aria-hidden','true');
-    s.style.left=cx+'px';s.style.top=cy+'px';
-    s.innerHTML=`<svg viewBox="0 0 20 20"><path fill="var(${cols[i%5]})" d="M10 0C10.8 6.5 13.5 9.2 20 10 13.5 10.8 10.8 13.5 10 20 9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0Z"/></svg>`;
-    b.appendChild(s);
-    const a=Math.random()*6.283,d=60+Math.random()*140,sc=.5+Math.random()*.9;
-    const an=s.animate([{transform:'translate(0,0) scale(0) rotate(0deg)',opacity:1},{transform:`translate(${Math.cos(a)*d*.6}px,${Math.sin(a)*d*.6}px) scale(${sc}) rotate(90deg)`,opacity:1,offset:.4},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(0) rotate(180deg)`,opacity:0}],{duration:1300+Math.random()*500,easing:'cubic-bezier(.2,.8,.2,1)'});
-    an.onfinish=()=>s.remove();
-  }
-}
 
 let boardVisible=true;
 new IntersectionObserver(es=>es.forEach(e=>{boardVisible=e.isIntersecting;if(e.isIntersecting&&!powered)setTimeout(powerOn,3500)}),{threshold:.2}).observe($('#board'));
@@ -233,6 +245,6 @@ $('#yr').textContent=new Date().getFullYear();
 const sndBtn=$('#snd');sndBtn.setAttribute('aria-pressed',SFX.on);
 sndBtn.addEventListener('click',()=>{SFX.set(!SFX.on);sndBtn.setAttribute('aria-pressed',SFX.on);SFX.play('click')});
 applyText();
-if(shot){powered=true;powerT=-1e6;$('#board').classList.add('powered');$('#power .hint').textContent=T[lang].powered;const o=new URLSearchParams(location.search).get('open');if(o)openPop(o,false)}
+if(shot){powered=true;powerT=-1e6;$('#board').classList.add('powered','cpu','lit');$('#power .hint').textContent=T[lang].powered;const o=new URLSearchParams(location.search).get('open');if(o)openPop(o,false)}
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(loop));
 }
