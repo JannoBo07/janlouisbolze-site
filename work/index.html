@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Websites · JB</title>
+<meta name="description" content="Websites designed and built by Jan-Louis Bolze: one live brand and five concept sites with 3D, interaction and two languages.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f4f5f7;--ink:#0b0d12;--mute:#646b78;--line:rgba(11,13,18,.07);--line2:rgba(11,13,18,.15);--cy:#0095c8;--pk:#ef2b54;--li:#4c9a00;--am:#df7f00;--vi:#6a55f5;--serif:"IBM Plex Serif",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+body{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/64px 64px,var(--bg);color:var(--ink);font:16px/1.6 "Space Grotesk",system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo img{height:38px;width:auto;display:block}
+.hr{display:flex;align-items:center;gap:10px}
+.back{font:12px var(--mono);letter-spacing:.08em;color:var(--mute);border:1px solid var(--line2);border-radius:999px;padding:9px 14px;transition:color .2s,border-color .2s}
+.back:hover{color:var(--ink);border-color:var(--ink)}
+.lang{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:3px;font:12px var(--mono)}
+.lang button{font:inherit;border:0;background:none;color:var(--mute);padding:6px 10px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.intro{padding:72px 0 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end}
+.kick{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px}
+.kick i{width:8px;height:8px;border-radius:2px;background:var(--ink);display:inline-block}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(48px,7vw,92px);line-height:.95;letter-spacing:-.025em;margin-top:18px}
+h1 em{font-style:italic;font-weight:500;color:var(--mute)}
+.intro p{font-size:18px;color:#2f343d;max-width:30em}
+.nums{display:flex;gap:28px;margin-top:22px;font:13px var(--mono);color:var(--mute)}
+.nums b{display:block;font:600 26px "Space Grotesk",sans-serif;color:var(--ink);letter-spacing:-.02em}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0 28px}
+.filters button{font:13px var(--mono);border:1px solid var(--line2);background:#fff;color:var(--mute);border-radius:999px;padding:9px 14px;cursor:pointer;transition:all .2s}
+.filters button sup{font-size:10px;margin-left:4px}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-bottom:40px}
+.card{position:relative;display:block;background:#fff;border:1px solid var(--line2);border-radius:18px;padding:12px;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .3s,opacity .4s;opacity:0;transform:translateY(24px)}
+.card.in{opacity:1;transform:none}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -32px rgba(11,13,18,.4);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.card.hide{display:none}
+.shot{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0b0d12}
+.bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.bar i{width:8px;height:8px;border-radius:50%;background:#dcdfe5}
+.bar span{margin-left:8px;font:11px var(--mono);color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:5px;padding:2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vp{aspect-ratio:16/10;overflow:hidden;position:relative}
+.vp img{display:block;width:100%;height:auto;transition:transform 7s cubic-bezier(.45,0,.25,1)}
+.card:hover .vp img,.card.auto .vp img{transform:translateY(-75%)}
+.vp::after{content:attr(data-hint);position:absolute;right:10px;bottom:10px;font:11px var(--mono);color:#fff;background:rgba(11,13,18,.7);padding:4px 8px;border-radius:6px;opacity:1;transition:opacity .3s}
+.card:hover .vp::after{opacity:0}
+.meta{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:16px 6px 4px}
+.meta h3{font:600 22px/1.2 "Space Grotesk",sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.meta h3 .ar{font-size:16px;color:var(--mute);transition:transform .3s,color .3s}
+.card:hover .meta h3 .ar{transform:translate(3px,-3px);color:var(--c)}
+.meta p{font-size:14.5px;color:var(--mute);margin-top:2px}
+.badge{flex:none;display:inline-flex;align-items:center;gap:7px;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line2);border-radius:999px;padding:6px 10px;color:var(--mute)}
+.badge i{width:7px;height:7px;border-radius:50%;background:#b4b9c3}
+.badge.live{color:var(--li);border-color:color-mix(in srgb,var(--li) 40%,transparent)}
+.badge.live i{background:var(--li);box-shadow:0 0 0 0 rgba(76,154,0,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(76,154,0,0)}100%{box-shadow:0 0 0 0 rgba(76,154,0,0)}}
+.tags{display:flex;gap:6px;flex-wrap:wrap;padding:10px 6px 6px}
+.tags span{font:11.5px var(--mono);color:#3b414c;background:var(--bg2);border-radius:6px;padding:4px 8px}
+.tags span:first-child{color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.note{font:12px var(--mono);color:var(--mute);border-left:2px solid var(--line2);padding-left:12px;margin:8px 0 0}
+.cta{margin:56px 0 80px;border:1px solid var(--line2);border-radius:22px;background:#fff;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 120% at 100% 0%,rgba(0,149,200,.1),transparent 60%),radial-gradient(40% 120% at 0% 100%,rgba(239,43,84,.07),transparent 60%);pointer-events:none}
+.cta h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;max-width:14em;position:relative}
+.cta p{color:var(--mute);margin-top:8px;position:relative}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+@media (max-width:900px){.intro{grid-template-columns:1fr;gap:20px;padding-top:48px}.grid{grid-template-columns:1fr}.cta{padding:32px}}
+@media (max-width:520px){.back{display:none}.nums{gap:20px}.cta .btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="/" aria-label="Jan-Louis Bolze, home"><img src="/assets/jb.svg" alt="JB"></a>
+  <div class="hr"><a class="back" href="/">← janlouisbolze.com</a><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="de">DE</button></div></div>
+</div></header>
+
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <span class="kick"><i></i><span data-i="kick">Work · Websites</span></span>
+      <h1 data-h="h1">Websites I <em>build.</em></h1>
+    </div>
+    <div>
+      <p data-i="lead">One live brand and five concepts. Each concept shows what a site can do for a different industry: 3D, real interaction, two languages.</p>
+      <div class="nums"><div><b>06</b><span data-i="n1">sites</span></div><div><b>03</b><span data-i="n2">with 3D</span></div><div><b>DE/EN</b><span data-i="n3">everywhere</span></div></div>
+    </div>
+  </section>
+
+  <div class="filters" role="group" aria-label="Filter">
+    <button type="button" data-f="all" aria-pressed="true"><span data-i="f1">All</span><sup>6</sup></button>
+    <button type="button" data-f="live" aria-pressed="false"><span data-i="f2">Live</span><sup>1</sup></button>
+    <button type="button" data-f="concept" aria-pressed="false"><span data-i="f3">Concepts</span><sup>5</sup></button>
+  </div>
+
+  <div class="grid">
+    <a class="card" data-k="live" href="https://glowframe.dev/" target="_blank" rel="noopener" style="--c:var(--pk)">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>glowframe.dev</span></div><div class="vp" data-ia="data-hint:hover"><img src="/work/thumbs/glowframe.webp" alt="Glowframe website" loading="lazy"></div></div>
+      <div class="meta"><div><h3>Glowframe <span class="ar">↗</span></h3><p data-i="gf">My brand · faceless reel systems on Claude</p></div><span class="badge live"><i></i>Live</span></div>
+      <div class="tags"><span data-i="gft">Real brand</span><span>Live demo</span><span>EN/DE</span></div>
+    </a>
+    <a class="card" data-k="concept" href="/work/nero/" style="--c:var(--pk)">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>/work/nero</span></div><div class="vp" data-ia="data-hint:hover"><img src="/work/thumbs/nero.webp" alt="NERO concept website" loading="lazy"></div></div>
+      <div class="meta"><div><h3>NERO <span class="ar">→</span></h3><p data-i="ne">Supercar rental · Munich</p></div><span class="badge"><i></i><span data-i="cb">Concept</span></span></div>
+      <div class="tags"><span data-i="net">3D car you can spin</span><span data-i="t_book">Booking</span><span>DE/EN</span></div>
+    </a>
+    <a class="card" data-k="concept" href="/work/aurelian/" style="--c:#1d3a31">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>/work/aurelian</span></div><div class="vp" data-ia="data-hint:hover"><img src="/work/thumbs/aurelian.webp" alt="Aurelian concept website" loading="lazy"></div></div>
+      <div class="meta"><div><h3>Aurelian <span class="ar">→</span></h3><p data-i="au">Longevity clinic · Hamburg</p></div><span class="badge"><i></i><span data-i="cb">Concept</span></span></div>
+      <div class="tags"><span data-i="aut">3D DNA helix</span><span data-i="t_tabs">Interactive diagnostics</span><span>DE/EN</span></div>
+    </a>
+    <a class="card" data-k="concept" href="/work/formwerk/" style="--c:var(--li)">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>/work/formwerk</span></div><div class="vp" data-ia="data-hint:hover"><img src="/work/thumbs/formwerk.webp" alt="FORMWERK concept website" loading="lazy"></div></div>
+      <div class="meta"><div><h3>FORMWERK <span class="ar">→</span></h3><p data-i="fw">Coaching funnel · fitness coaches</p></div><span class="badge"><i></i><span data-i="cb">Concept</span></span></div>
+      <div class="tags"><span data-i="fwt">3D weight plate</span><span data-i="t_calc">Funnel calculator</span><span>DE/EN</span></div>
+    </a>
+    <a class="card" data-k="concept" href="/work/fluxboard/" style="--c:var(--vi)">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>/work/fluxboard</span></div><div class="vp" data-ia="data-hint:hover"><img src="/work/thumbs/fluxboard.webp" alt="Fluxboard concept website" loading="lazy"></div></div>
+      <div class="meta"><div><h3>Fluxboard <span class="ar">→</span></h3><p data-i="fl">SaaS landing page · analytics tool</p></div><span class="badge"><i></i><span data-i="cb">Concept</span></span></div>
+      <div class="tags"><span data-i="flt">Live 3D dashboard</span><span data-i="t_chart">Interactive charts</span><span>DE/EN</span></div>
+    </a>
+    <a class="card" data-k="concept" href="/work/mika-rhodes/" style="--c:#c2562f">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>/work/mika-rhodes</span></div><div class="vp" data-ia="data-hint:hover"><img src="/work/thumbs/mika-rhodes.webp" alt="Mika Rhodes concept website" loading="lazy"></div></div>
+      <div class="meta"><div><h3>Mika Rhodes <span class="ar">→</span></h3><p data-i="mr">Creator &amp; personal brand</p></div><span class="badge"><i></i><span data-i="cb">Concept</span></span></div>
+      <div class="tags"><span data-i="mrt">3D card deck</span><span data-i="t_news">Newsletter</span><span>DE/EN</span></div>
+    </a>
+  </div>
+  <p class="note" data-i="note">Concepts use fictional brands and AI-generated photos. They don't collect any data.</p>
+
+  <section class="cta">
+    <div><h2 data-i="ct_h">Want a site like this for your business?</h2><p data-i="ct_p">Tell me what you're building. I reply to every serious message.</p></div>
+    <a class="btn" href="/#contact"><span data-i="ct_b">Get in touch</span> →</a>
+  </section>
+</main>
+
+<footer><div class="wrap"><a href="/" data-i="home">Home</a><a href="/impressum" data-i="imp">Imprint</a><a href="/datenschutz" data-i="priv">Privacy</a></div></footer>
+
+<script>
+(function(){
+  var T={
+    en:{_t:"Websites · JB",kick:"Work · Websites",h1:'Websites I <em>build.</em>',lead:"One live brand and five concepts. Each concept shows what a site can do for a different industry: 3D, real interaction, two languages.",n1:"sites",n2:"with 3D",n3:"everywhere",f1:"All",f2:"Live",f3:"Concepts",hover:"hover to scroll",
+      gf:"My brand · faceless reel systems on Claude",gft:"Real brand",cb:"Concept",ne:"Supercar rental · Munich",net:"3D car you can spin",t_book:"Booking",au:"Longevity clinic · Hamburg",aut:"3D DNA helix",t_tabs:"Interactive diagnostics",fw:"Coaching funnel · fitness coaches",fwt:"3D weight plate",t_calc:"Funnel calculator",fl:"SaaS landing page · analytics tool",flt:"Live 3D dashboard",t_chart:"Interactive charts",mr:"Creator & personal brand",mrt:"3D card deck",t_news:"Newsletter",
+      note:"Concepts use fictional brands and AI-generated photos. They don't collect any data.",ct_h:"Want a site like this for your business?",ct_p:"Tell me what you're building. I reply to every serious message.",ct_b:"Get in touch",home:"Home",imp:"Imprint",priv:"Privacy"},
+    de:{_t:"Websites · JB",kick:"Arbeit · Websites",h1:'Websites, die ich <em>baue.</em>',lead:"Eine echte Marke und fünf Konzepte. Jedes Konzept zeigt, was eine Website für eine andere Branche leisten kann: 3D, echte Interaktion, zwei Sprachen.",n1:"Websites",n2:"mit 3D",n3:"überall",f1:"Alle",f2:"Live",f3:"Konzepte",hover:"hovern zum Scrollen",
+      gf:"Meine Marke · Faceless-Reel-Systeme mit Claude",gft:"Echte Marke",cb:"Konzept",ne:"Supercar-Vermietung · München",net:"3D-Auto zum Drehen",t_book:"Buchung",au:"Longevity-Klinik · Hamburg",aut:"3D-DNA-Helix",t_tabs:"Interaktive Diagnostik",fw:"Coaching-Funnel · Fitness-Coaches",fwt:"3D-Hantelscheibe",t_calc:"Funnel-Rechner",fl:"SaaS-Landingpage · Analytics-Tool",flt:"Live-3D-Dashboard",t_chart:"Interaktive Charts",mr:"Creatorin & Personal Brand",mrt:"3D-Kartenstapel",t_news:"Newsletter",
+      note:"Konzepte nutzen fiktive Marken und KI-generierte Fotos. Sie sammeln keine Daten.",ct_h:"Du willst so eine Seite für dein Business?",ct_p:"Erzähl mir, was du baust. Ich antworte auf jede ernsthafte Nachricht.",ct_b:"Schreib mir",home:"Startseite",imp:"Impressum",priv:"Datenschutz"}};
+  var touch=matchMedia('(hover:none)').matches;var lang='en';try{var q=new URLSearchParams(location.search).get('lang');lang=q==='de'||q==='en'?q:(localStorage.getItem('lang')||'en')}catch(e){}
+  function apply(){var t=T[lang];document.documentElement.lang=lang;document.title=t._t;
+    document.querySelectorAll('[data-i]').forEach(function(e){var v=t[e.getAttribute('data-i')];if(v!=null)e.textContent=v});
+    document.querySelectorAll('[data-h]').forEach(function(e){var v=t[e.getAttribute('data-h')];if(v!=null)e.innerHTML=v});
+    document.querySelectorAll('[data-ia]').forEach(function(e){var p=e.getAttribute('data-ia').split(':');e.setAttribute(p[0],touch?'':t[p[1]])});
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===lang)})}
+  document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){lang=b.dataset.lang;try{localStorage.setItem('lang',lang)}catch(e){}apply()}});
+  apply();
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){var f=b.dataset.f;
+    document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    cards.forEach(function(c){c.classList.toggle('hide',f!=='all'&&c.dataset.k!==f)})}});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');(function(c){setTimeout(function(){c.style.transitionDelay=''},900)})(e.target);if(touch)setTimeout(function(){e.target.classList.add('auto')},600)}else if(touch){e.target.classList.remove('auto')}})},{threshold:.25});
+    cards.forEach(function(c,i){c.style.transitionDelay=(i%2*90)+'ms';io.observe(c)})}else cards.forEach(function(c){c.classList.add('in')});
+})();
+</script>
+</body>
+</html>

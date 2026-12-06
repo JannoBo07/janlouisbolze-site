@@ -17,7 +17,7 @@ const T={
   imprint:"Impressum",privacy:"Datenschutz",snd:"Ton an/aus",
   s1:"Views in 90 Tagen",s2:"Views in einem Monat (Rekord)",s3:"in 30 Tagen verdient",s4:"Umsatz zum Vormonat",earn:"Einnahmen · 30 Tage",d1:"Tag 1",d30:"Tag 30",pay:"Auszahlungen",bon:"Boni"}
 };
-/* left column: Glowframe, Growth OS, Nexus · right column: UGC, Instagram */
+/* left column: Glowframe, Growth OS, Nexus · right column: UGC, Instagram, Websites */
 const VENT=[
  {id:"glowframe",n:"Glowframe",c:"--pk",role:{en:"CEO",de:"CEO"},m:{en:"CEO",de:"CEO"},
   d:{en:"Faceless reel systems that run on Claude. Content on autopilot.",de:"Faceless-Reel-Systeme, die auf Claude laufen. Content auf Autopilot."},
@@ -32,8 +32,13 @@ const VENT=[
   d:{en:"I make short-form videos for AI brands and get paid for the reach they bring. Started from zero, now on five platforms.",de:"Ich mache Short-Form-Videos für AI-Brands und werde für die Reichweite bezahlt, die sie bringen. Von null gestartet, heute auf fünf Plattformen."},links:[],stats:true},
  {id:"instagram",n:"Instagram",c:"--am",role:{en:"Journey",de:"Journey"},m:{en:"@raw_jano",de:"@raw_jano"},
   d:{en:"My journey, unfiltered. Body, business and everything in between.",de:"Meine Journey, ungefiltert. Körper, Business und alles dazwischen."},
-  links:[["@raw_jano","https://www.instagram.com/raw_jano/"]]}
+  links:[["@raw_jano","https://www.instagram.com/raw_jano/"]]},
+ {id:"websites",n:"Websites",c:"--si",role:{en:"Web design",de:"Webdesign"},m:{en:"6 sites",de:"6 Seiten"},
+  d:{en:"Sites I design and build. One live brand, five concepts with 3D and real interaction.",de:"Seiten, die ich designe und baue. Eine echte Marke, fünf Konzepte mit 3D und echter Interaktion."},
+  links:[],sites:true}
 ];
+/* the Websites popover lists every site; Lätücht joins once it is live */
+const SITES=[["Glowframe","https://glowframe.dev/",{en:"Live",de:"Live"}],["NERO","/work/nero/",{en:"Concept",de:"Konzept"}],["Aurelian","/work/aurelian/",{en:"Concept",de:"Konzept"}],["FORMWERK","/work/formwerk/",{en:"Concept",de:"Konzept"}],["Fluxboard","/work/fluxboard/",{en:"Concept",de:"Konzept"}],["Mika Rhodes","/work/mika-rhodes/",{en:"Concept",de:"Konzept"}]];
 /* cumulative UGC earnings over 30 days (USD), read off the payout app: payouts + bonuses per day */
 const PAY=[0,0,0,0,4220].concat(Array(18).fill(4220),Array(7).fill(12361));
 const BON=[0,0,0,0,0].concat(Array(18).fill(860),Array(7).fill(950));
@@ -122,11 +127,11 @@ function fit(c){const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio|
 /* ---------- circuit board ---------- */
 let powered=false,powerT=0,routes=[],lastW=0,lastH=0;
 function chipPos(w,h){
-  /* 3 chips left, 2 right; o = vertical offset where the trace leaves the core */
-  if(w>=700){const L=[.17,.5,.83],R=[.3,.7],OL=[-30,0,30],OR=[-18,18];
+  /* 3 chips left, 3 right; o = vertical offset where the trace leaves the core */
+  if(w>=700){const L=[.17,.5,.83],R=[.17,.5,.83],OL=[-30,0,30],OR=[-30,0,30];
     return VENT.map((v,i)=>i<3?{x:w*.13,y:h*L[i],side:-1,k:i,o:OL[i]}:{x:w*.87,y:h*R[i-3],side:1,k:i-3,o:OR[i-3]})}
-  /* mobile: two rows of pairs + Nexus centered below; fixed rows leave room for the hint under the cards */
-  const ys=[290,380,470];return VENT.map((v,i)=>i===2?{x:w*.5,y:ys[2],side:-1,k:2,mid:1}:{x:w*(i<3?.2:.8),y:ys[i<3?i:i-3],side:i<3?-1:1,k:i<3?i:i-3});
+  /* mobile: three rows of pairs; fixed rows leave room for the hint under the cards */
+  const ys=[290,380,470];return VENT.map((v,i)=>({x:w*(i<3?.2:.8),y:ys[i%3],side:i<3?-1:1,k:i%3}));
 }
 function renderChips(){
   $('#chips').innerHTML=VENT.map(v=>`<button type="button" class="chip${litSet.has(v.id)?' on':''}" style="--c:var(${v.c})" data-id="${v.id}" aria-expanded="${openId===v.id}" aria-controls="pop"><span class="pin"></span><span class="n">${esc(v.n)}</span><span class="m">${esc(v.m[lang])}</span></button>`).join('');
@@ -142,7 +147,7 @@ function layoutD(force){
   routes=P.map(p=>{
     if(!narrow){const sx=cx+p.side*66,sy=cy+p.o,ex=p.x-p.side*84,ey=p.y,b1=[sx+p.side*30,sy],dy=Math.abs(ey-sy);return [[sx,sy],b1,[b1[0]+p.side*dy,ey],[ex,ey]]}
     /* traces 9px apart; the card that branches off first runs outermost, so no trace crosses another */
-    const off=p.side<0?24-p.k*9:15-p.k*9,sx=cx+p.side*off,sy=cy+66;if(p.mid)return [[sx,sy],[sx,p.y-32]];const ex=p.x-p.side*w*.18;return [[sx,sy],[sx,p.y],[ex,p.y]]});
+    const off=26-p.k*9,sx=cx+p.side*off,sy=cy+66;if(p.mid)return [[sx,sy],[sx,p.y-32]];const ex=p.x-p.side*w*.18;return [[sx,sy],[sx,p.y],[ex,p.y]]});
   routes.forEach(r=>{let L=0;for(let i=1;i<r.length;i++)L+=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);r.L=L});
   buildDie(cx,cy,narrow);
   if(openId)placePop();
@@ -197,6 +202,7 @@ function popHTML(v){
     <div class="eg" role="img" aria-label="${t.earn}: ${lang==='en'?'$13,311':'13.311 $'}"><div class="eh"><span>${t.earn}</span><b>${lang==='en'?'$13,311':'13.311 $'}</b></div>${earnSVG()}
     <div class="ex"><span>${t.d1}</span><span>${t.d30}</span></div>
     <div class="el"><span><i style="background:var(--cy)"></i>${t.pay} ${lang==='en'?'$12.4K':'12,4K $'}</span><span><i style="background:var(--am)"></i>${t.bon} ${lang==='en'?'$950':'950 $'}</span></div></div>`}
+  if(v.sites)extra=`<ul class="sl">${SITES.map(s=>`<li><a href="${s[1]}"${s[1][0]==='/'?'':' target="_blank" rel="noopener"'}><span>${esc(s[0])}</span><em class="${s[2].en==='Live'?'lv':''}">${esc(s[2][lang])}</em></a></li>`).join('')}</ul><a class="go" href="/work/">${lang==='en'?'See all websites':'Alle Websites ansehen'} →</a>`;
   const links=v.links.map(l=>`<a class="go" href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join('');
   return `<div class="ph"><span class="role"><i></i>${esc(v.role[lang])}</span><button type="button" class="x" aria-label="${t.close}"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
    <h3 id="popTitle">${esc(v.n)}</h3><p>${esc(v.d[lang])}</p>${extra}${links?`<div>${links}</div>`:''}`;
@@ -234,6 +240,8 @@ $('#openContact').addEventListener('click',()=>{SFX.play('click');if(typeof dlg.
 $('#closeContact').addEventListener('click',()=>{SFX.play('close');dlg.close?dlg.close():dlg.removeAttribute('open')});
 dlg.querySelector('form').addEventListener('submit',()=>SFX.play('click'));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+/* /#contact (used by the subpages and /work) opens the contact dialog */
+if(location.hash==='#contact')setTimeout(()=>{if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','')},400);
 
 let boardVisible=true;
 new IntersectionObserver(es=>es.forEach(e=>{boardVisible=e.isIntersecting;if(e.isIntersecting&&!powered)setTimeout(powerOn,3500)}),{threshold:.2}).observe($('#board'));

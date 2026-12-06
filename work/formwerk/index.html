@@ -11,104 +11,450 @@
 <link rel="stylesheet" href="/work/concept.css">
 <style>
 /* VOICE: direct, numbers-first coach talking to fitness coaches who are stuck
-   IDEA: an application funnel that feels like a training plan: reps, sets, progress
-   PICTURE: black gym floor, one lime accent like a plate marking; a VSL frame as the hero object
-   COLOUR/TYPE: #0a0a0a ground, #c8ff2e lime, Bebas Neue headlines, Inter body
-   LAYOUT: split hero (promise left, video right), 3-step plan strip, application CTA */
+   IDEA: a funnel that feels like a training plan: reps, sets, progress; the hero object is a 3D bumper plate
+   COLOUR/TYPE: #0a0a0a ground, #c8ff2e lime, Bebas Neue headlines, Inter body */
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0a0a0a;--bg2:#141414;--ink:#f3f3f1;--mute:#9a9a96;--line:rgba(255,255,255,.09);--lime:#c8ff2e;--lsw-on:#0a0a0a}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.55 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+:root{--bg:#0a0a0a;--bg2:#121212;--bg3:#181818;--ink:#f3f3f1;--mute:#9a9a96;--line:rgba(255,255,255,.09);--lime:#c8ff2e;--lsw-on:#0a0a0a}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.wrap{width:min(1200px,100% - 48px);margin:0 auto}
-nav{display:flex;align-items:center;justify-content:space-between;height:76px;border-bottom:1px solid var(--line)}
+img{display:block;max-width:100%}
+.wrap{width:min(1240px,100% - 48px);margin:0 auto}
+.navw{position:sticky;top:0;z-index:100;background:rgba(10,10,10,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:74px}
 .logo{font:400 30px/1 "Bebas Neue",sans-serif;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
 .logo i{width:12px;height:12px;background:var(--lime);display:inline-block;transform:skewX(-14deg)}
 .nl{display:flex;align-items:center;gap:28px;font-size:14px;color:var(--mute)}
 .nl a:hover{color:var(--ink)}
 .nl .lsw{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:4px;font-weight:600;font-size:15px;transition:transform .2s,background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:4px;font:600 15px "Inter",sans-serif;transition:transform .25s,background .25s,box-shadow .25s,border-color .25s;cursor:pointer;border:0}
 .btn.p{background:var(--lime);color:#0a0a0a}
-.btn.p:hover{transform:translateY(-2px)}
-.btn.g{border:1px solid rgba(255,255,255,.22)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 14px 40px -12px rgba(200,255,46,.6)}
+.btn.g{border:1px solid rgba(255,255,255,.22);color:var(--ink);background:transparent}
 .btn.g:hover{border-color:var(--ink)}
 .btn.sm{height:40px;padding:0 16px;font-size:14px}
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:72px 0 64px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--lime);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.btn svg{width:16px;height:16px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--lime);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
 .eyebrow::before{content:"";width:28px;height:2px;background:var(--lime)}
-h1{font:400 clamp(56px,7.4vw,104px)/.9 "Bebas Neue",sans-serif;letter-spacing:.01em;margin:20px 0 22px}
+h2{font:400 clamp(46px,5.6vw,84px)/.92 "Bebas Neue",sans-serif;letter-spacing:.01em;margin-top:16px}
+h2 em{font-style:normal;color:var(--lime)}
+.lead{font-size:18px;color:#bdbdb8;max-width:34em;margin-top:18px}
+section{padding:120px 0;position:relative}
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hbg{position:absolute;inset:0;z-index:0}
+.hbg img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;opacity:.38;filter:saturate(.8)}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0a0a 18%,rgba(10,10,10,.75) 48%,rgba(10,10,10,.35)),linear-gradient(0deg,#0a0a0a 0%,transparent 35%)}
+.hin{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:min(760px,calc(100svh - 110px));padding:56px 0}
+h1{font:400 clamp(62px,8vw,124px)/.88 "Bebas Neue",sans-serif;letter-spacing:.01em;margin:22px 0 24px}
 h1 em{font-style:normal;color:var(--lime)}
-.sub{font-size:18px;color:#c9c9c4;max-width:30em}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:var(--mute)}
+.sub{font-size:19px;color:#cfcfca;max-width:29em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:13px;color:var(--mute)}
 .trust span{display:inline-flex;align-items:center;gap:8px}
 .trust span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
-.vsl{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:radial-gradient(120% 90% at 70% 20%,#2a2f1a 0%,#121410 45%,#0d0d0d 100%);border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
-.vsl .grid{position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/40px 40px}
-.vsl .bars{position:absolute;left:8%;right:8%;bottom:22%;height:46%;display:flex;align-items:flex-end;gap:3%}
-.vsl .bars i{flex:1;background:linear-gradient(to top,rgba(200,255,46,.08),rgba(200,255,46,.5));border-radius:3px 3px 0 0}
-.vsl .play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;background:var(--lime);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(200,255,46,.14)}
-.vsl .play svg{width:30px;height:30px;margin-left:5px}
-.vsl .meta{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#d9d9d4}
-.vsl .meta b{font-weight:600}
-.vsl .prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.12)}
-.vsl .prog i{display:block;width:18%;height:100%;background:var(--lime)}
-.vsl .tag{position:absolute;left:20px;top:18px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.55);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.steps div{padding:30px 28px 32px;border-right:1px solid var(--line)}
-.steps div:last-child{border-right:0}
-.steps b{font:400 44px/1 "Bebas Neue",sans-serif;color:var(--lime)}
-.steps h3{font-size:18px;margin:10px 0 6px}
-.steps p{font-size:14px;color:var(--mute)}
-.band{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:44px 0 72px}
-.band h2{font:400 clamp(34px,4vw,52px)/1 "Bebas Neue",sans-serif;max-width:16em}
-.foot{border-top:1px solid var(--line);padding:22px 0 36px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.plate{position:relative;height:100%;min-height:520px}
+.plate canvas{position:absolute;inset:-10% -14% -10% -6%;width:120%;height:120%;display:block;cursor:grab;touch-action:pan-y}
+.plate canvas:active{cursor:grabbing}
+.plate .chip{position:absolute;z-index:2;background:rgba(18,18,18,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:12px;color:var(--mute);animation:fl 6s ease-in-out infinite;pointer-events:none}
+.plate .chip b{display:block;font:400 32px/1 "Bebas Neue",sans-serif;color:var(--ink);letter-spacing:.02em}
+.plate .chip b em{font-style:normal;color:var(--lime)}
+.plate .c1{left:2%;top:16%}
+.plate .c2{right:0;bottom:14%;animation-delay:-3s}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.plate .hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);white-space:nowrap;pointer-events:none}
+.fallback{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,#1a1a1a 0 14%,#2a2a2a 14.5% 16%,#111 16.5% 70%,var(--lime) 70.5% 71.5%,#151515 72% 100%);display:none}
+.nogl .fallback{display:block}
+/* marquee */
+.mq{overflow:hidden;border-bottom:1px solid var(--line);background:var(--lime);color:#0a0a0a}
+.mq div{display:flex;gap:48px;width:max-content;padding:16px 0;font:400 30px/1 "Bebas Neue",sans-serif;letter-spacing:.04em;animation:mq 28s linear infinite}
+.mq span{display:flex;align-items:center;gap:48px}
+.mq span::after{content:"";width:10px;height:10px;background:#0a0a0a;transform:skewX(-14deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* pain */
+.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.pain div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:30px 28px;transition:border-color .3s,transform .4s}
+.pain div:hover{border-color:rgba(200,255,46,.4);transform:translateY(-4px)}
+.pain b{font:400 52px/1 "Bebas Neue",sans-serif;color:transparent;-webkit-text-stroke:1px #5a5a5a}
+.pain h3{font-size:19px;margin:16px 0 8px}
+.pain p{font-size:15px;color:var(--mute)}
+/* calculator */
+.calc{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;margin-top:56px;align-items:start}
+.sl{padding:22px 0;border-top:1px solid var(--line)}
+.sl:last-of-type{border-bottom:1px solid var(--line)}
+.sl label{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#cfcfca;margin-bottom:14px}
+.sl output{font:400 30px/1 "Bebas Neue",sans-serif;color:var(--ink);letter-spacing:.02em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--lime) var(--p,50%),#2b2b2b var(--p,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--lime);border:4px solid #0a0a0a;box-shadow:0 0 0 1px var(--lime),0 0 20px rgba(200,255,46,.5)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--lime);border:4px solid #0a0a0a;box-shadow:0 0 0 1px var(--lime)}
+input[type=range]:focus-visible{box-shadow:0 0 0 3px rgba(200,255,46,.3)}
+.funnel{background:#0d0d0d;border:1px solid var(--line);border-radius:16px;padding:30px}
+.fs{display:grid;grid-template-columns:120px 1fr auto;gap:16px;align-items:center;padding:10px 0}
+.fs span{font-size:13px;color:var(--mute)}
+.fs .bar{height:40px;border-radius:6px;background:#1b1b1b;position:relative;overflow:hidden}
+.fs .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,rgba(200,255,46,.25),rgba(200,255,46,.85));transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.fs b{font:400 28px/1 "Bebas Neue",sans-serif;min-width:3.4em;text-align:right;letter-spacing:.02em}
+.res{margin-top:22px;padding-top:24px;border-top:1px dashed rgba(255,255,255,.14);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.res small{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.res .big{font:400 clamp(64px,7vw,96px)/.9 "Bebas Neue",sans-serif;color:var(--lime);letter-spacing:.01em;margin-top:8px}
+.res .yr{text-align:right}
+.res .yr b{font:400 34px/1 "Bebas Neue",sans-serif}
+.disc{font-size:12px;color:#6f6f6b;margin-top:16px}
+/* method */
+.meth{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:56px}
+.mph{position:sticky;top:110px;height:min(640px,72vh);border-radius:16px;overflow:hidden}
+.mph img{width:100%;height:100%;object-fit:cover}
+.mph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.7))}
+.mph .rec{position:absolute;left:20px;top:20px;z-index:2;display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.6);padding:7px 12px;border-radius:999px}
+.mph .rec i{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+.mst{display:grid;gap:16px}
+.ms{border:1px solid var(--line);border-radius:14px;padding:32px;background:var(--bg2);opacity:.45;transition:opacity .5s,border-color .5s,transform .5s}
+.ms.on{opacity:1;border-color:rgba(200,255,46,.45);transform:translateX(-6px)}
+.ms .w{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);font-weight:600}
+.ms h3{font:400 42px/1 "Bebas Neue",sans-serif;margin:14px 0 10px;letter-spacing:.01em}
+.ms p{color:#bdbdb8}
+.ms ul{list-style:none;margin-top:18px;display:grid;gap:8px}
+.ms li{display:flex;gap:10px;font-size:14px;color:#cfcfca}
+.ms li::before{content:"";flex:none;width:14px;height:8px;margin-top:6px;border-left:2px solid var(--lime);border-bottom:2px solid var(--lime);transform:rotate(-45deg) scale(.8)}
+/* deliverables */
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:56px}
+.dl div{background:var(--bg);padding:34px 30px;position:relative;overflow:hidden}
+.dl div::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,50%),rgba(200,255,46,.09),transparent 40%);opacity:0;transition:opacity .3s}
+.dl div:hover::before{opacity:1}
+.dl svg{width:30px;height:30px;stroke:var(--lime);fill:none;stroke-width:1.6}
+.dl h4{font-size:18px;margin:18px 0 6px}
+.dl p{font-size:14px;color:var(--mute)}
+/* band */
+.band{position:relative;height:560px;overflow:hidden;display:grid;place-items:center;text-align:center}
+.band img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;opacity:.55;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 50%,rgba(10,10,10,.2),#0a0a0a 90%)}
+.band h2{position:relative;z-index:1;font-size:clamp(60px,9vw,150px);margin:0}
+/* fit */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.fit>div{border-radius:16px;padding:36px;border:1px solid var(--line);background:var(--bg2)}
+.fit>div.y{border-color:rgba(200,255,46,.35);background:linear-gradient(180deg,rgba(200,255,46,.06),transparent 60%),var(--bg2)}
+.fit h3{font:400 34px/1 "Bebas Neue",sans-serif;letter-spacing:.02em;margin-bottom:20px}
+.fit ul{list-style:none;display:grid;gap:14px}
+.fit li{display:flex;gap:14px;color:#cfcfca}
+.fit li::before{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}
+.fit .y li::before{content:"✓";background:var(--lime);color:#0a0a0a}
+.fit .n li::before{content:"✕";background:#2a2a2a;color:#888}
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.acc{border-top:1px solid var(--line)}
+.acc>div{border-bottom:1px solid var(--line)}
+.acc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;color:var(--ink);padding:24px 0;text-align:left;cursor:pointer;font:600 18px "Inter",sans-serif}
+.acc button::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:400;font-size:20px;color:var(--lime);transition:transform .35s,background .35s}
+.acc button[aria-expanded="true"]::after{transform:rotate(45deg);background:rgba(200,255,46,.1)}
+.acc .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.acc button[aria-expanded="true"]+.ans{grid-template-rows:1fr}
+.acc .ans p{overflow:hidden;color:var(--mute);max-width:40em}
+.acc button[aria-expanded="true"]+.ans p{padding-bottom:24px}
+/* apply */
+.apply{background:radial-gradient(80% 120% at 85% 0%,rgba(200,255,46,.12),transparent 55%),var(--bg2);border-top:1px solid var(--line)}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+form{background:#0d0d0d;border:1px solid var(--line);border-radius:16px;padding:32px;display:grid;gap:16px}
+label{display:block;font-size:13px;color:#cfcfca;margin-bottom:8px}
+input[type=text],select{width:100%;height:52px;border-radius:8px;background:#151515;border:1px solid #2a2a2a;color:var(--ink);font:400 16px "Inter",sans-serif;padding:0 14px;transition:border-color .25s}
+input[type=text]:focus,select:focus{outline:none;border-color:var(--lime)}
+.cnote{font-size:13px;color:var(--lime);background:rgba(200,255,46,.08);border:1px solid rgba(200,255,46,.3);border-radius:8px;padding:12px 14px}
+.steps3{display:grid;gap:18px;margin-top:36px}
+.steps3 div{display:flex;gap:16px;align-items:flex-start}
+.steps3 b{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--lime);color:var(--lime);display:grid;place-items:center;font:400 20px "Bebas Neue",sans-serif}
+.steps3 p{color:#bdbdb8;padding-top:7px}
+.foot{border-top:1px solid var(--line);padding:24px 0 36px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .foot a{text-decoration:underline}
-@media (max-width:900px){.hero{grid-template-columns:1fr;gap:36px;padding:48px 0 44px}.nl a:not(.btn){display:none}.steps{grid-template-columns:1fr}.steps div{border-right:0;border-bottom:1px solid var(--line)}.steps div:last-child{border-bottom:0}}
-@media (max-width:480px){.wrap{width:calc(100% - 32px)}.cta{flex-direction:column}.cta .btn{width:100%}.trust{gap:8px 18px}.vsl .play{width:68px;height:68px}.logo{font-size:26px}}
+@media (max-width:960px){
+  .nl a:not(.btn){display:none}
+  .hin{grid-template-columns:1fr;gap:0;min-height:0;padding:44px 0 24px}
+  .plate{min-height:420px}
+  section{padding:88px 0}
+  .pain,.dl{grid-template-columns:1fr}
+  .cgrid,.meth,.fit,.faq,.agrid{grid-template-columns:1fr;gap:36px}
+  .mph{position:relative;top:0;height:420px}
+  .ms.on{transform:none}
+  .band{height:400px}
+}
+@media (max-width:520px){
+  .wrap{width:calc(100% - 32px)}
+  .cta{flex-direction:column}.cta .btn{width:100%}
+  .nl .btn{display:none}.logo{font-size:26px}
+  .plate{min-height:360px}.plate .chip b{font-size:26px}.plate .c1{top:6%}
+  .fs{grid-template-columns:86px 1fr auto;gap:10px}.fs b{font-size:22px}
+  .funnel,form{padding:22px}
+  .mq div{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="cbar"><span class="dot"></span><span data-ih="bar">Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Firma</span><a href="/work/" data-i="more">Mehr Projekte</a></div>
-<div class="wrap">
+<div class="navw"><div class="wrap">
   <nav>
     <a class="logo" href="#"><i></i>FORMWERK</a>
-    <div class="nl"><a href="#plan" data-i="n1">Methode</a><a href="#plan" data-i="n2">Ablauf</a><a href="#apply" data-i="n3">FAQ</a>
+    <div class="nl"><a href="#rechner" data-i="n1">Rechner</a><a href="#methode" data-i="n2">Methode</a><a href="#faq" data-i="n3">FAQ</a>
       <div class="lsw" role="group" aria-label="Sprache"><button type="button" data-lang="de"><span>DE</span></button><button type="button" data-lang="en"><span>EN</span></button></div>
-      <a class="btn p sm" href="#apply" data-i="nav_cta">Bewerben</a></div>
+      <a class="btn p sm" href="#bewerben" data-i="nav_cta">Bewerben</a></div>
   </nav>
-  <header class="hero">
+</div></div>
+
+<header class="hero">
+  <div class="hbg"><img src="img/gym.webp" alt=""></div>
+  <div class="wrap hin">
     <div>
-      <span class="eyebrow" data-i="eyebrow">Für Fitness-Coaches mit 5–20k im Monat</span>
+      <span class="eyebrow" data-i="eyebrow">Für Fitness-Coaches mit 5 bis 20K im Monat</span>
       <h1 data-ih="h1">Von 10K auf 30K im Monat. <em>Ohne mehr Content.</em></h1>
       <p class="sub" data-i="sub">Wir bauen dir den Funnel, der aus Followern Bewerber macht. Du coachst, das System verkauft.</p>
-      <div class="cta"><a class="btn p" href="#apply" data-i="cta1">Kostenlose Analyse anfragen</a><a class="btn g" href="#vsl" data-i="cta2">Video ansehen · 6 Min.</a></div>
+      <div class="cta"><a class="btn p" href="#bewerben" data-i="cta1">Kostenlose Analyse anfragen</a><a class="btn g" href="#rechner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg><span data-i="cta2">Funnel durchrechnen</span></a></div>
       <div class="trust"><span data-i="t1">Bewerbung in 2 Minuten</span><span data-i="t2">Nur 4 neue Coaches pro Monat</span><span data-i="t3">Erst Prognose, dann Start</span></div>
     </div>
-    <div class="vsl" id="vsl" role="img" aria-label="Video-Vorschau">
-      <div class="grid"></div>
-      <div class="bars"><i style="height:22%"></i><i style="height:30%"></i><i style="height:28%"></i><i style="height:41%"></i><i style="height:38%"></i><i style="height:55%"></i><i style="height:63%"></i><i style="height:72%"></i><i style="height:86%"></i><i style="height:100%"></i></div>
-      <span class="tag" data-i="tag">Die Methode</span>
-      <span class="play"><svg viewBox="0 0 24 24" fill="#0a0a0a" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
-      <div class="meta"><b data-i="vtitle">So skalieren Fitness-Coaches planbar</b><span>06:12</span></div>
-      <div class="prog"><i></i></div>
+    <div class="plate" id="plate">
+      <div class="fallback"></div>
+      <canvas id="pcv" aria-hidden="true"></canvas>
+      <div class="chip c1"><span data-i="ch1">Bewerbungen / Woche</span><b>18 <em>↑</em></b></div>
+      <div class="chip c2"><span data-i="ch2">Abschlussquote</span><b>31 %</b></div>
+      <span class="hint" data-i="hint">Ziehen zum Drehen</span>
     </div>
-  </header>
-  <section class="steps" id="plan">
-    <div><b>01</b><h3 data-i="s1h">Analyse</h3><p data-i="s1p">Wir finden den Engpass in deinem Funnel und rechnen dir vorher aus, was er kostet.</p></div>
-    <div><b>02</b><h3 data-i="s2h">Funnel-Build</h3><p data-i="s2p">Story-Sequenzen, VSL und Bewerbungsseite. Fertig gebaut, nicht als Kurs.</p></div>
-    <div><b>03</b><h3 data-i="s3h">Skalieren</h3><p data-i="s3p">Jede Woche ein Engpass weniger. Du siehst jede Stufe in Zahlen.</p></div>
-  </section>
-  <section class="band" id="apply">
-    <h2 data-i="band">Bereit für planbare Bewerbungen statt Zufalls-DMs?</h2>
-    <a class="btn p" href="#apply" data-i="cta1">Kostenlose Analyse anfragen</a>
-  </section>
-  <div class="foot"><span data-ih="foot">Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a></span><span><a href="/impressum" data-i="imp">Impressum</a> · <a href="/datenschutz" data-i="priv">Datenschutz</a></span></div>
-</div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div><span>Reps</span><span>Sets</span><span>Sales</span><span>System statt Zufall</span><span>Bewerber statt DMs</span><span>Reps</span><span>Sets</span><span>Sales</span><span>System statt Zufall</span><span>Bewerber statt DMs</span></div></div>
+
+<section>
+  <div class="wrap">
+    <div data-rv>
+      <span class="eyebrow" data-i="pa_e">Das Problem</span>
+      <h2 data-ih="pa_h">Du bist nicht das Problem. <em>Dein Funnel ist es.</em></h2>
+    </div>
+    <div class="pain">
+      <div data-rv><b>01</b><h3 data-i="pa1h">Reichweite ohne Umsatz</h3><p data-i="pa1p">Deine Reels laufen, aber in den DMs landen Fragen statt Kunden.</p></div>
+      <div data-rv="2"><b>02</b><h3 data-i="pa2h">Jeder Monat startet bei null</h3><p data-i="pa2p">Ohne System hängt dein Umsatz an der Laune des Algorithmus.</p></div>
+      <div data-rv="3"><b>03</b><h3 data-i="pa3h">Du verkaufst statt zu coachen</h3><p data-i="pa3p">Stunden in Erstgesprächen mit Leuten, die nie kaufen wollten.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="calc" id="rechner">
+  <div class="wrap">
+    <div data-rv>
+      <span class="eyebrow" data-i="ca_e">Funnel-Rechner</span>
+      <h2 data-ih="ca_h">Rechne deinen Funnel <em>in 20 Sekunden.</em></h2>
+      <p class="lead" data-i="ca_p">Schieb die Regler auf deine Zahlen und sieh, wo dein Umsatz hängen bleibt.</p>
+    </div>
+    <div class="cgrid">
+      <div data-rv>
+        <div class="sl"><label for="r1"><span data-i="r1">Profilbesuche pro Monat</span><output id="o1"></output></label><input id="r1" type="range" min="2000" max="60000" step="1000" value="8000"></div>
+        <div class="sl"><label for="r2"><span data-i="r2">Bewerbungsrate</span><output id="o2"></output></label><input id="r2" type="range" min="0.3" max="3" step="0.1" value="1"></div>
+        <div class="sl"><label for="r3"><span data-i="r3">Abschlussquote im Gespräch</span><output id="o3"></output></label><input id="r3" type="range" min="10" max="50" step="1" value="25"></div>
+        <div class="sl"><label for="r4"><span data-i="r4">Preis deines Coachings</span><output id="o4"></output></label><input id="r4" type="range" min="500" max="5000" step="100" value="1500"></div>
+      </div>
+      <div class="funnel" data-rv="2">
+        <div class="fs"><span data-i="f1">Profilbesuche</span><div class="bar"><i id="b1"></i></div><b id="v1"></b></div>
+        <div class="fs"><span data-i="f2">Bewerbungen</span><div class="bar"><i id="b2"></i></div><b id="v2"></b></div>
+        <div class="fs"><span data-i="f3">Gespräche</span><div class="bar"><i id="b3"></i></div><b id="v3"></b></div>
+        <div class="fs"><span data-i="f4">Neue Kunden</span><div class="bar"><i id="b4"></i></div><b id="v4"></b></div>
+        <div class="res"><div><small data-i="mo">Umsatz pro Monat</small><div class="big" id="rev"></div></div><div class="yr"><small data-i="yr">Aufs Jahr</small><b id="yrv"></b></div></div>
+        <p class="disc" data-i="disc">Beispielrechnung: 60 % der Bewerber bekommen ein Gespräch. Keine Umsatzgarantie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="methode">
+  <div class="wrap">
+    <div data-rv>
+      <span class="eyebrow" data-i="me_e">Die Methode</span>
+      <h2 data-ih="me_h">Drei Phasen. <em>Wie ein Trainingsplan.</em></h2>
+    </div>
+    <div class="meth">
+      <div class="mph"><img src="img/coach.webp" alt="" loading="lazy"><span class="rec"><i></i>VSL · Take 3</span></div>
+      <div class="mst">
+        <div class="ms" data-ms><div class="w"><span data-i="w1">Woche 1</span><span>01</span></div><h3 data-i="m1h">Analyse</h3><p data-i="m1p">Wir finden den Engpass in deinem Funnel und rechnen dir vorher aus, was er dich kostet.</p><ul data-ih="m1l"><li>Audit von Profil, Stories &amp; Angebot</li><li>Zahlen aus deinen letzten 90 Tagen</li><li>Prognose, bevor du einen Euro zahlst</li></ul></div>
+        <div class="ms" data-ms><div class="w"><span data-i="w2">Woche 2 bis 4</span><span>02</span></div><h3 data-i="m2h">Funnel-Build</h3><p data-i="m2p">Story-Sequenzen, VSL und Bewerbungsseite. Fertig gebaut, nicht als Kurs.</p><ul data-ih="m2l"><li>VSL-Skript, Dreh-Briefing &amp; Schnitt</li><li>Bewerbungsseite mit Qualifizierung</li><li>Automationen bis in deinen Kalender</li></ul></div>
+        <div class="ms" data-ms><div class="w"><span data-i="w3">Ab Woche 5</span><span>03</span></div><h3 data-i="m3h">Skalieren</h3><p data-i="m3p">Jede Woche ein Engpass weniger. Du siehst jede Stufe in Zahlen.</p><ul data-ih="m3l"><li>Wöchentlicher Zahlen-Call</li><li>Tests an Hook, VSL &amp; Seite</li><li>Live-Dashboard für jede Funnel-Stufe</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div data-rv>
+      <span class="eyebrow" data-i="dl_e">Was du bekommst</span>
+      <h2 data-ih="dl_h">Alles gebaut. <em>Nichts zum Selbermachen.</em></h2>
+    </div>
+    <div class="dl" data-rv>
+      <div><svg viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg><h4 data-i="d1h">VSL inklusive Schnitt</h4><p data-i="d1p">Skript, Dreh-Briefing und fertiger Schnitt in deinem Look.</p></div>
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M8 14h8M8 17h5"/></svg><h4 data-i="d2h">Bewerbungsseite</h4><p data-i="d2p">Qualifiziert vor, damit nur die Richtigen in deinen Kalender kommen.</p></div>
+      <div><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 6h4"/></svg><h4 data-i="d3h">Story-Sequenzen</h4><p data-i="d3p">Sieben Tage Stories, die Interesse in Bewerbungen drehen.</p></div>
+      <div><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h6a3 3 0 013 3v6"/></svg><h4 data-i="d4h">CRM &amp; Automationen</h4><p data-i="d4p">Erinnerungen, Follow-ups und No-Show-Schutz laufen von allein.</p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V7M16 16v-8M21 16V4"/></svg><h4 data-i="d5h">Live-Dashboard</h4><p data-i="d5p">Jede Funnel-Stufe in Echtzeit, ohne Excel.</p></div>
+      <div><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><h4 data-i="d6h">Wöchentlicher Call</h4><p data-i="d6p">30 Minuten, Zahlen auf den Tisch, ein Hebel pro Woche.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="band"><img src="img/gym.webp" alt="" data-px loading="lazy"><h2 data-ih="band">Coach. <em>Nicht Verkäufer.</em></h2></div>
+
+<section>
+  <div class="wrap">
+    <div data-rv>
+      <span class="eyebrow" data-i="fi_e">Ehrlich gesagt</span>
+      <h2 data-ih="fi_h">Für wen das <em>passt.</em></h2>
+    </div>
+    <div class="fit">
+      <div class="y" data-rv><h3 data-i="fy">Für dich, wenn</h3><ul data-ih="fyl"><li>du bereits 5 bis 20K im Monat machst</li><li>dein Coaching nachweislich Ergebnisse liefert</li><li>du bereit bist, ein Video aufzunehmen</li><li>du Zahlen sehen willst statt Bauchgefühl</li></ul></div>
+      <div class="n" data-rv="2"><h3 data-i="fn">Nicht für dich, wenn</h3><ul data-ih="fnl"><li>du gerade erst startest</li><li>du schnelles Geld ohne Angebot suchst</li><li>du keine Zeit für Kundengespräche hast</li><li>du alles selbst bauen willst</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <div data-rv><span class="eyebrow">FAQ</span><h2 data-ih="q_h">Fragen, die <em>jeder stellt.</em></h2></div>
+    <div class="acc" data-acc data-rv="2">
+      <div><button aria-expanded="true" data-i="q1">Wie schnell sehe ich erste Bewerbungen?</button><div class="ans"><p data-i="a1">Der Funnel steht nach rund vier Wochen. Erste Bewerbungen kommen in der Regel in der Woche nach dem Launch.</p></div></div>
+      <div><button aria-expanded="false" data-i="q2">Muss ich mehr Content machen?</button><div class="ans"><p data-i="a2">Nein. Wir arbeiten mit deiner aktuellen Reichweite und machen mehr aus denselben Profilbesuchen.</p></div></div>
+      <div><button aria-expanded="false" data-i="q3">Was kostet das?</button><div class="ans"><p data-i="a3">Das hängt von deinem Engpass ab. Du bekommst den Preis nach der Analyse, zusammen mit der Prognose.</p></div></div>
+      <div><button aria-expanded="false" data-i="q4">Gehört der Funnel danach mir?</button><div class="ans"><p data-i="a4">Ja. Seite, Video, Automationen und Daten gehören dir, auch wenn wir nicht weiter zusammenarbeiten.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="apply" id="bewerben">
+  <div class="wrap agrid">
+    <div data-rv>
+      <span class="eyebrow" data-i="ap_e">Bewerbung</span>
+      <h2 data-ih="ap_h">Kostenlose Analyse. <em>2 Minuten.</em></h2>
+      <p class="lead" data-i="ap_p">Wir schauen uns deinen Funnel an und melden uns mit einer ehrlichen Prognose. Wenn es nicht passt, sagen wir es dir.</p>
+      <div class="steps3">
+        <div><b>1</b><p data-i="ap1">Kurz bewerben, drei Fragen</p></div>
+        <div><b>2</b><p data-i="ap2">Analyse deines Profils in 48 Stunden</p></div>
+        <div><b>3</b><p data-i="ap3">20 Minuten Call mit Prognose</p></div>
+      </div>
+    </div>
+    <form data-concept data-rv="2">
+      <div><label for="a1" data-i="fl1">Dein Name</label><input id="a1" type="text" autocomplete="off"></div>
+      <div><label for="a2" data-i="fl2">Instagram-Handle</label><input id="a2" type="text" placeholder="@" autocomplete="off"></div>
+      <div><label for="a3" data-i="fl3">Aktueller Monatsumsatz</label><select id="a3"><option data-i="o1">unter 5K</option><option data-i="o2">5 bis 10K</option><option data-i="o3">10 bis 20K</option><option data-i="o4">über 20K</option></select></div>
+      <button class="btn p" type="submit" data-i="fsend">Analyse anfragen</button>
+      <p class="cnote" hidden data-i="cnote">Konzeptseite: Diese Bewerbung wird nicht gesendet und nicht gespeichert.</p>
+    </form>
+  </div>
+</section>
+
+<div class="wrap foot"><span data-ih="foot">Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Fotos KI-generiert · alle Zahlen Beispielwerte</span><span><a href="/impressum" data-i="imp">Impressum</a> · <a href="/datenschutz" data-i="priv">Datenschutz</a></span></div>
+
 <script>
 window.I18N={
-de:{_title:"FORMWERK · Coaching-Funnel (Konzept)",bar:'Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Firma',more:"Mehr Projekte",n1:"Methode",n2:"Ablauf",n3:"FAQ",nav_cta:"Bewerben",eyebrow:"Für Fitness-Coaches mit 5–20k im Monat",h1:'Von 10K auf 30K im Monat. <em>Ohne mehr Content.</em>',sub:"Wir bauen dir den Funnel, der aus Followern Bewerber macht. Du coachst, das System verkauft.",cta1:"Kostenlose Analyse anfragen",cta2:"Video ansehen · 6 Min.",t1:"Bewerbung in 2 Minuten",t2:"Nur 4 neue Coaches pro Monat",t3:"Erst Prognose, dann Start",tag:"Die Methode",vtitle:"So skalieren Fitness-Coaches planbar",s1h:"Analyse",s1p:"Wir finden den Engpass in deinem Funnel und rechnen dir vorher aus, was er kostet.",s2h:"Funnel-Build",s2p:"Story-Sequenzen, VSL und Bewerbungsseite. Fertig gebaut, nicht als Kurs.",s3h:"Skalieren",s3p:"Jede Woche ein Engpass weniger. Du siehst jede Stufe in Zahlen.",band:"Bereit für planbare Bewerbungen statt Zufalls-DMs?",foot:'Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a>',imp:"Impressum",priv:"Datenschutz"},
-en:{_title:"FORMWERK · Coaching funnel (concept)",bar:'Concept project by <b>Jan-Louis Bolze</b> · fictional brand, not a real company',more:"More projects",n1:"Method",n2:"Process",n3:"FAQ",nav_cta:"Apply",eyebrow:"For fitness coaches doing 5–20k a month",h1:'From 10K to 30K a month. <em>Without more content.</em>',sub:"We build the funnel that turns followers into applicants. You coach, the system sells.",cta1:"Get your free analysis",cta2:"Watch the video · 6 min",t1:"Apply in 2 minutes",t2:"Only 4 new coaches a month",t3:"Forecast first, then we start",tag:"The method",vtitle:"How fitness coaches scale predictably",s1h:"Analysis",s1p:"We find the bottleneck in your funnel and show you what it costs before we start.",s2h:"Funnel build",s2p:"Story sequences, VSL and application page. Built for you, not a course.",s3h:"Scale",s3p:"One bottleneck less every week. You see every stage in numbers.",band:"Ready for predictable applications instead of random DMs?",foot:'Concept · design &amp; build: <a href="/">Jan-Louis Bolze</a>',imp:"Imprint",priv:"Privacy"}};
+de:{_title:"FORMWERK · Coaching-Funnel (Konzept)",bar:'Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Firma',more:"Mehr Projekte",n1:"Rechner",n2:"Methode",n3:"FAQ",nav_cta:"Bewerben",eyebrow:"Für Fitness-Coaches mit 5 bis 20K im Monat",h1:'Von 10K auf 30K im Monat. <em>Ohne mehr Content.</em>',sub:"Wir bauen dir den Funnel, der aus Followern Bewerber macht. Du coachst, das System verkauft.",cta1:"Kostenlose Analyse anfragen",cta2:"Funnel durchrechnen",t1:"Bewerbung in 2 Minuten",t2:"Nur 4 neue Coaches pro Monat",t3:"Erst Prognose, dann Start",ch1:"Bewerbungen / Woche",ch2:"Abschlussquote",hint:"Ziehen zum Drehen",
+pa_e:"Das Problem",pa_h:'Du bist nicht das Problem. <em>Dein Funnel ist es.</em>',pa1h:"Reichweite ohne Umsatz",pa1p:"Deine Reels laufen, aber in den DMs landen Fragen statt Kunden.",pa2h:"Jeder Monat startet bei null",pa2p:"Ohne System hängt dein Umsatz an der Laune des Algorithmus.",pa3h:"Du verkaufst statt zu coachen",pa3p:"Stunden in Erstgesprächen mit Leuten, die nie kaufen wollten.",
+ca_e:"Funnel-Rechner",ca_h:'Rechne deinen Funnel <em>in 20 Sekunden.</em>',ca_p:"Schieb die Regler auf deine Zahlen und sieh, wo dein Umsatz hängen bleibt.",r1:"Profilbesuche pro Monat",r2:"Bewerbungsrate",r3:"Abschlussquote im Gespräch",r4:"Preis deines Coachings",f1:"Profilbesuche",f2:"Bewerbungen",f3:"Gespräche",f4:"Neue Kunden",mo:"Umsatz pro Monat",yr:"Aufs Jahr",disc:"Beispielrechnung: 60 % der Bewerber bekommen ein Gespräch. Keine Umsatzgarantie.",
+me_e:"Die Methode",me_h:'Drei Phasen. <em>Wie ein Trainingsplan.</em>',w1:"Woche 1",w2:"Woche 2 bis 4",w3:"Ab Woche 5",m1h:"Analyse",m1p:"Wir finden den Engpass in deinem Funnel und rechnen dir vorher aus, was er dich kostet.",m1l:"<li>Audit von Profil, Stories &amp; Angebot</li><li>Zahlen aus deinen letzten 90 Tagen</li><li>Prognose, bevor du einen Euro zahlst</li>",m2h:"Funnel-Build",m2p:"Story-Sequenzen, VSL und Bewerbungsseite. Fertig gebaut, nicht als Kurs.",m2l:"<li>VSL-Skript, Dreh-Briefing &amp; Schnitt</li><li>Bewerbungsseite mit Qualifizierung</li><li>Automationen bis in deinen Kalender</li>",m3h:"Skalieren",m3p:"Jede Woche ein Engpass weniger. Du siehst jede Stufe in Zahlen.",m3l:"<li>Wöchentlicher Zahlen-Call</li><li>Tests an Hook, VSL &amp; Seite</li><li>Live-Dashboard für jede Funnel-Stufe</li>",
+dl_e:"Was du bekommst",dl_h:'Alles gebaut. <em>Nichts zum Selbermachen.</em>',d1h:"VSL inklusive Schnitt",d1p:"Skript, Dreh-Briefing und fertiger Schnitt in deinem Look.",d2h:"Bewerbungsseite",d2p:"Qualifiziert vor, damit nur die Richtigen in deinen Kalender kommen.",d3h:"Story-Sequenzen",d3p:"Sieben Tage Stories, die Interesse in Bewerbungen drehen.",d4h:"CRM & Automationen",d4p:"Erinnerungen, Follow-ups und No-Show-Schutz laufen von allein.",d5h:"Live-Dashboard",d5p:"Jede Funnel-Stufe in Echtzeit, ohne Excel.",d6h:"Wöchentlicher Call",d6p:"30 Minuten, Zahlen auf den Tisch, ein Hebel pro Woche.",band:'Coach. <em>Nicht Verkäufer.</em>',
+fi_e:"Ehrlich gesagt",fi_h:'Für wen das <em>passt.</em>',fy:"Für dich, wenn",fyl:"<li>du bereits 5 bis 20K im Monat machst</li><li>dein Coaching nachweislich Ergebnisse liefert</li><li>du bereit bist, ein Video aufzunehmen</li><li>du Zahlen sehen willst statt Bauchgefühl</li>",fn:"Nicht für dich, wenn",fnl:"<li>du gerade erst startest</li><li>du schnelles Geld ohne Angebot suchst</li><li>du keine Zeit für Kundengespräche hast</li><li>du alles selbst bauen willst</li>",
+q_h:'Fragen, die <em>jeder stellt.</em>',q1:"Wie schnell sehe ich erste Bewerbungen?",a1:"Der Funnel steht nach rund vier Wochen. Erste Bewerbungen kommen in der Regel in der Woche nach dem Launch.",q2:"Muss ich mehr Content machen?",a2:"Nein. Wir arbeiten mit deiner aktuellen Reichweite und machen mehr aus denselben Profilbesuchen.",q3:"Was kostet das?",a3:"Das hängt von deinem Engpass ab. Du bekommst den Preis nach der Analyse, zusammen mit der Prognose.",q4:"Gehört der Funnel danach mir?",a4:"Ja. Seite, Video, Automationen und Daten gehören dir, auch wenn wir nicht weiter zusammenarbeiten.",
+ap_e:"Bewerbung",ap_h:'Kostenlose Analyse. <em>2 Minuten.</em>',ap_p:"Wir schauen uns deinen Funnel an und melden uns mit einer ehrlichen Prognose. Wenn es nicht passt, sagen wir es dir.",ap1:"Kurz bewerben, drei Fragen",ap2:"Analyse deines Profils in 48 Stunden",ap3:"20 Minuten Call mit Prognose",fl1:"Dein Name",fl2:"Instagram-Handle",fl3:"Aktueller Monatsumsatz",o1:"unter 5K",o2:"5 bis 10K",o3:"10 bis 20K",o4:"über 20K",fsend:"Analyse anfragen",cnote:"Konzeptseite: Diese Bewerbung wird nicht gesendet und nicht gespeichert.",
+foot:'Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Fotos KI-generiert · alle Zahlen Beispielwerte',imp:"Impressum",priv:"Datenschutz"},
+en:{_title:"FORMWERK · Coaching funnel (concept)",bar:'Concept project by <b>Jan-Louis Bolze</b> · fictional brand, not a real company',more:"More projects",n1:"Calculator",n2:"Method",n3:"FAQ",nav_cta:"Apply",eyebrow:"For fitness coaches making 5 to 20K a month",h1:'From 10K to 30K a month. <em>Without more content.</em>',sub:"We build the funnel that turns followers into applicants. You coach, the system sells.",cta1:"Request a free analysis",cta2:"Run your numbers",t1:"Apply in 2 minutes",t2:"Only 4 new coaches per month",t3:"Forecast first, then start",ch1:"Applications / week",ch2:"Close rate",hint:"Drag to spin",
+pa_e:"The problem",pa_h:'You are not the problem. <em>Your funnel is.</em>',pa1h:"Reach without revenue",pa1p:"Your reels perform, but your DMs fill with questions instead of clients.",pa2h:"Every month starts at zero",pa2p:"Without a system, your income depends on the algorithm’s mood.",pa3h:"You sell instead of coach",pa3p:"Hours of sales calls with people who were never going to buy.",
+ca_e:"Funnel calculator",ca_h:'Run your funnel <em>in 20 seconds.</em>',ca_p:"Move the sliders to your numbers and see where your revenue gets stuck.",r1:"Profile visits per month",r2:"Application rate",r3:"Close rate on calls",r4:"Price of your coaching",f1:"Profile visits",f2:"Applications",f3:"Calls",f4:"New clients",mo:"Revenue per month",yr:"Per year",disc:"Example calculation: 60% of applicants get a call. No revenue guarantee.",
+me_e:"The method",me_h:'Three phases. <em>Like a training plan.</em>',w1:"Week 1",w2:"Weeks 2 to 4",w3:"From week 5",m1h:"Analysis",m1p:"We find the bottleneck in your funnel and calculate what it costs you before you start.",m1l:"<li>Audit of profile, stories &amp; offer</li><li>Numbers from your last 90 days</li><li>A forecast before you pay a cent</li>",m2h:"Funnel build",m2p:"Story sequences, VSL and application page. Done for you, not a course.",m2l:"<li>VSL script, shoot brief &amp; edit</li><li>Application page with qualification</li><li>Automations right into your calendar</li>",m3h:"Scale",m3p:"One bottleneck less every week. You see every stage in numbers.",m3l:"<li>Weekly numbers call</li><li>Tests on hook, VSL &amp; page</li><li>Live dashboard for every funnel stage</li>",
+dl_e:"What you get",dl_h:'All built. <em>Nothing to DIY.</em>',d1h:"VSL including edit",d1p:"Script, shoot brief and a finished edit in your look.",d2h:"Application page",d2p:"Pre-qualifies so only the right people land in your calendar.",d3h:"Story sequences",d3p:"Seven days of stories that turn interest into applications.",d4h:"CRM & automations",d4p:"Reminders, follow-ups and no-show protection run on their own.",d5h:"Live dashboard",d5p:"Every funnel stage in real time, no spreadsheets.",d6h:"Weekly call",d6p:"30 minutes, numbers on the table, one lever per week.",band:'Coach. <em>Not salesman.</em>',
+fi_e:"Honestly",fi_h:'Who this <em>fits.</em>',fy:"For you if",fyl:"<li>you already make 5 to 20K a month</li><li>your coaching gets proven results</li><li>you are willing to record one video</li><li>you want numbers instead of gut feeling</li>",fn:"Not for you if",fnl:"<li>you are just getting started</li><li>you want fast money without an offer</li><li>you have no time for client calls</li><li>you want to build everything yourself</li>",
+q_h:'Questions <em>everyone asks.</em>',q1:"How fast will I see the first applications?",a1:"The funnel is live after about four weeks. The first applications usually arrive in the week after launch.",q2:"Do I have to make more content?",a2:"No. We work with your current reach and get more out of the same profile visits.",q3:"What does it cost?",a3:"That depends on your bottleneck. You get the price after the analysis, together with the forecast.",q4:"Do I own the funnel afterwards?",a4:"Yes. Page, video, automations and data are yours, even if we stop working together.",
+ap_e:"Application",ap_h:'Free analysis. <em>2 minutes.</em>',ap_p:"We review your funnel and come back with an honest forecast. If it is not a fit, we will tell you.",ap1:"Apply in three questions",ap2:"Profile analysis within 48 hours",ap3:"20-minute call with your forecast",fl1:"Your name",fl2:"Instagram handle",fl3:"Current monthly revenue",o1:"under 5K",o2:"5 to 10K",o3:"10 to 20K",o4:"over 20K",fsend:"Request analysis",cnote:"Concept page: this application is not sent or stored.",
+foot:'Concept · design &amp; build: <a href="/">Jan-Louis Bolze</a> · AI-generated photos · all numbers are examples',imp:"Imprint",priv:"Privacy"}};
 </script>
 <script src="/work/concept.js"></script>
+<script>
+/* funnel calculator, method steps on scroll, card spotlight, band parallax */
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function loc(){return document.documentElement.lang==='en'?'en-US':'de-DE'}
+  function n(v,d){return v.toLocaleString(loc(),{maximumFractionDigits:d||0,minimumFractionDigits:d||0})}
+  function eur(v){return document.documentElement.lang==='en'?'€'+n(v):n(v)+' €'}
+  function calc(){
+    var v=+$('r1').value,r=+$('r2').value/100,c=+$('r3').value/100,p=+$('r4').value;
+    var ap=v*r,ca=ap*.6,cl=Math.round(ca*c),rev=cl*p;
+    ['r1','r2','r3','r4'].forEach(function(id){var e=$(id);e.style.setProperty('--p',((e.value-e.min)/(e.max-e.min)*100)+'%')});
+    $('o1').textContent=n(v);$('o2').textContent=n(r*100,1)+' %';$('o3').textContent=n(c*100)+' %';$('o4').textContent=eur(p);
+    $('v1').textContent=n(v);$('v2').textContent=n(Math.round(ap));$('v3').textContent=n(Math.round(ca));$('v4').textContent=n(cl);
+    var lg=function(x){return Math.max(4,Math.log10(Math.max(1,x))/Math.log10(60000)*100)};
+    $('b1').style.width=lg(v)+'%';$('b2').style.width=lg(ap)+'%';$('b3').style.width=lg(ca)+'%';$('b4').style.width=lg(cl)+'%';
+    $('rev').textContent=eur(rev);$('yrv').textContent=eur(rev*12);
+  }
+  ['r1','r2','r3','r4'].forEach(function(id){$(id).addEventListener('input',calc)});
+  document.addEventListener('click',function(e){if(e.target.closest('.lsw button'))setTimeout(calc,0)});
+  calc();
+  var ms=[].slice.call(document.querySelectorAll('[data-ms]'));
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ms.forEach(function(m){m.classList.toggle('on',m===e.target)})}})},{rootMargin:'-45% 0px -45% 0px'});ms.forEach(function(m){io.observe(m)})}
+  ms[0].classList.add('on');
+  document.querySelectorAll('.dl div').forEach(function(d){d.addEventListener('pointermove',function(e){var r=d.getBoundingClientRect();d.style.setProperty('--x',(e.clientX-r.left)+'px');d.style.setProperty('--y',(e.clientY-r.top)+'px')})});
+  var px=document.querySelector('[data-px]');
+  if(px&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var tk=false;addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var r=px.parentNode.getBoundingClientRect(),h=innerHeight;if(r.bottom<0||r.top>h)return;px.style.transform='translate3d(0,'+(((r.top+r.height/2-h/2)/h)*-8).toFixed(2)+'%,0)'})},{passive:true})}
+})();
+</script>
+<script type="module">
+/* hero: a 3D bumper plate (lathe profile, steel hub, lime ring with lettering); drag to spin, tilts toward the mouse */
+import * as THREE from '/work/vendor/three/three.module.min.js';
+import {RoomEnvironment} from '/work/vendor/three/RoomEnvironment.js';
+const box=document.getElementById('plate'),cv=document.getElementById('pcv');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:2));
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+  const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,11);
+  const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-4,5,6);scene.add(key);
+  const lime=new THREE.PointLight(0xc8ff2e,60,18,1.6);lime.position.set(4,-2,3);scene.add(lime);
+  const back=new THREE.PointLight(0xc8ff2e,16,14,1.6);back.position.set(-3,3,-3);scene.add(back);
+  const plate=new THREE.Group(),spin=new THREE.Group();spin.add(plate);scene.add(spin);
+  /* rubber body from a lathe profile (x = radius, y = thickness), axis turned toward the camera */
+  const V=a=>a.map(p=>new THREE.Vector2(p[0],p[1]));
+  const rubber=new THREE.MeshStandardMaterial({color:0x121212,roughness:.62,metalness:.05,envMapIntensity:.8});
+  const body=new THREE.Mesh(new THREE.LatheGeometry(V([[.3,-.26],[.62,-.26],[.68,-.19],[1.62,-.19],[1.8,-.25],[1.94,-.23],[2,-.15],[2,.15],[1.94,.23],[1.8,.25],[1.62,.19],[.68,.19],[.62,.26],[.3,.26]]),128),rubber);
+  body.rotation.x=Math.PI/2;plate.add(body);
+  const steel=new THREE.MeshStandardMaterial({color:0xd8d8d8,metalness:1,roughness:.18});
+  const hub=new THREE.Mesh(new THREE.LatheGeometry(V([[.26,-.3],[.42,-.3],[.44,-.28],[.44,.28],[.42,.3],[.26,.3]]),96),steel);hub.rotation.x=Math.PI/2;plate.add(hub);
+  /* lettering ring on both faces, drawn on a canvas */
+  const tc=document.createElement('canvas');tc.width=tc.height=1024;const x=tc.getContext('2d');
+  const txt='FORMWERK  •  20 KG  •  FORMWERK  •  44 LB  •  '.split(''),step=Math.PI*2/txt.length;
+  function paint(font){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,1024,1024);x.translate(512,512);
+    x.strokeStyle='#c8ff2e';x.lineWidth=5;x.beginPath();x.arc(0,0,488,0,Math.PI*2);x.stroke();x.beginPath();x.arc(0,0,300,0,Math.PI*2);x.stroke();
+    x.fillStyle='#c8ff2e';x.font=font;x.textAlign='center';x.textBaseline='middle';
+    txt.forEach((c,i)=>{x.save();x.rotate(i*step);x.translate(0,-395);x.fillText(c,0,0);x.restore()})}
+  paint('700 64px Impact, sans-serif');
+  const tex=new THREE.CanvasTexture(tc);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+  const lab=new THREE.MeshStandardMaterial({map:tex,transparent:true,roughness:.5,metalness:.1,emissive:0xc8ff2e,emissiveMap:tex,emissiveIntensity:.35,depthWrite:false});
+  const f1=new THREE.Mesh(new THREE.RingGeometry(.69,1.62,128),lab);f1.position.z=.192;plate.add(f1);
+  const f2=f1.clone();f2.rotation.y=Math.PI;f2.position.z=-.192;plate.add(f2);
+  const band=new THREE.Mesh(new THREE.CylinderGeometry(2.003,2.003,.07,128,1,true),new THREE.MeshStandardMaterial({color:0xc8ff2e,emissive:0xc8ff2e,emissiveIntensity:.5,roughness:.4}));band.rotation.x=Math.PI/2;plate.add(band);
+  const gc=document.createElement('canvas');gc.width=gc.height=256;const gx=gc.getContext('2d'),gg=gx.createRadialGradient(128,128,0,128,128,128);gg.addColorStop(0,'rgba(200,255,46,.5)');gg.addColorStop(1,'rgba(200,255,46,0)');gx.fillStyle=gg;gx.fillRect(0,0,256,256);
+  const glow=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(gc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.55}));glow.position.z=-2.5;scene.add(glow);
+  function size(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<560?13:11;cam.updateProjectionMatrix()}
+  new ResizeObserver(size).observe(cv);size();
+  let tx=0,ty=0,cx=0,cy=0,drag=false,lx=0,vy=0,yy=0,roll=0,vis=true,t0=performance.now(),lastS=scrollY;
+  cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointerup',()=>drag=false);cv.addEventListener('pointercancel',()=>drag=false);
+  addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1));ty=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));if(drag){vy+=(e.clientX-lx)*.0025;lx=e.clientX}});
+  addEventListener('scroll',()=>{roll+=(scrollY-lastS)*.004;lastS=scrollY},{passive:true});
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(box);
+  function frame(now){
+    const dt=Math.min(50,now-t0);t0=now;cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;vy*=.94;yy+=vy;
+    spin.rotation.y=-.62+cx*.35+yy;spin.rotation.x=.32+cy*.22;
+    plate.rotation.z+=dt*.00022+roll*.2;roll*=.9;
+    spin.position.y=Math.sin(now*.0011)*.12;
+    renderer.render(scene,cam);
+  }
+  spin.rotation.set(.32,-.62,0);
+  if(reduce)renderer.render(scene,cam);else renderer.setAnimationLoop(now=>{if(vis)frame(now);else t0=now});
+  if(document.fonts)document.fonts.load('400 92px "Bebas Neue"').then(()=>{paint('400 92px "Bebas Neue", Impact, sans-serif');tex.needsUpdate=true;if(reduce)renderer.render(scene,cam)});
+}catch(e){box.classList.add('nogl')}
+</script>
 </body>
 </html>
