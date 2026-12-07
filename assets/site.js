@@ -29,7 +29,7 @@ const VENT=[
   links:[],sites:true}
 ];
 /* the Websites popover lists every site; Nexus stays last */
-const SITES=[["Glowframe","https://glowframe.dev/"],["NERO","/work/nero/"],["Aurelian","/work/aurelian/"],["FORMWERK","/work/formwerk/"],["Fluxboard","/work/fluxboard/"],["Elias Hart","/work/elias-hart/"],["Growth OS","https://app.janlouisbolze.com/"],["Nexus","https://nexus.glowframe.dev/?key=5fau-bara-sg7r"]];
+const SITES=[["Glowframe","https://glowframe.dev/"],["Growth OS","https://app.janlouisbolze.com/"],["NERO","/work/nero/"],["Aurelian","/work/aurelian/"],["FORMWERK","/work/formwerk/"],["Fluxboard","/work/fluxboard/"],["Elias Hart","/work/elias-hart/"],["Nexus","https://nexus.glowframe.dev/?key=5fau-bara-sg7r"]];
 /* cumulative UGC earnings over 30 days (USD), read off the payout app: payouts + bonuses per day */
 const PAY=[0,0,0,0,4220].concat(Array(18).fill(4220),Array(7).fill(12361));
 const BON=[0,0,0,0,0].concat(Array(18).fill(860),Array(7).fill(950));
