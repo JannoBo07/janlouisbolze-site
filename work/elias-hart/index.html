@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elias Hart · Creator & Personal Brand (Konzept)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/hero.webp">
+<link rel="stylesheet" href="/work/fonts/fonts.css">
+<link rel="stylesheet" href="/work/concept.css">
+<link rel="stylesheet" href="/work/motion.css">
+<style>
+/* ELIAS HART: a creator site shot like a film. References are A24 title design, documentary stills and the
+   way editors see their work: letterbox, timecode, a timeline. Ink black, bone, one red for "recording".
+   Type: Cormorant Garamond for titles, Inter Tight for text, Geist Mono for every number on screen. */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bk:#0a0a0a;--bk2:#121212;--bone:#ece6da;--ash:#8a857c;--rec:#e5322d;--line:rgba(236,230,218,.12);--lsw-on:#0a0a0a;--cur:#ece6da;--cur-ink:#0a0a0a;--cur-font:"Inter Tight"}
+html{background:var(--bk)}
+body{background:var(--bk);color:var(--bone);font:400 17px/1.6 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1320px,100% - 64px);margin:0 auto}
+.mono{font-family:"Geist Mono",monospace}
+.sf{font-family:"Cormorant Garamond",serif;font-weight:500}
+.it{font-style:italic}
+.k{font:500 12px "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ash);display:inline-flex;align-items:center;gap:10px}
+.k i{width:7px;height:7px;border-radius:50%;background:var(--rec)}
+h2{font:500 clamp(48px,6.2vw,104px)/.95 "Cormorant Garamond",serif;letter-spacing:-.02em}
+h2 em{font-style:italic;color:#fff}
+.lead{font-size:19px;color:#b8b2a7;max-width:34em;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 26px;border-radius:999px;background:var(--bone);color:var(--bk);font:600 15px "Inter Tight";border:0;cursor:pointer;transition:background .25s,transform .25s}
+.btn:hover{background:#fff;transform:translateY(-2px)}
+.btn.o{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1px rgba(236,230,218,.35)}
+.btn.o:hover{box-shadow:inset 0 0 0 1px var(--bone)}
+.btn .dot{width:8px;height:8px;border-radius:50%;background:var(--rec)}
+/* film grain over everything */
+.grain{position:fixed;inset:-50%;z-index:70;pointer-events:none;opacity:.07;mix-blend-mode:overlay;animation:gr .5s steps(4) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+/* preloader: film leader */
+#pre{background:#0d0d0d;display:grid;place-items:center}
+.leader{position:relative;width:min(46vh,70vw);aspect-ratio:1;display:grid;place-items:center}
+.leader::before,.leader::after{content:"";position:absolute;background:rgba(236,230,218,.25)}
+.leader::before{left:50%;top:-20%;bottom:-20%;width:1px}.leader::after{top:50%;left:-40%;right:-40%;height:1px}
+.leader svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.leader circle{fill:none;stroke:rgba(236,230,218,.25);stroke-width:1}
+.leader circle.sw{stroke:rgba(236,230,218,.12);stroke-width:50%;stroke-dasharray:0 1000;transform-origin:center}
+.leader b{position:relative;font:500 min(26vh,40vw)/1 "Cormorant Garamond",serif;color:var(--bone)}
+.pre-f{position:absolute;left:28px;right:28px;bottom:24px;display:flex;justify-content:space-between;font:500 12px "Geist Mono",monospace;letter-spacing:.1em;color:var(--ash)}
+/* nav */
+.cbar{position:absolute;left:0;right:0;top:0;z-index:60;background:rgba(10,10,10,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 30px;transition:transform .6s cubic-bezier(.16,1,.3,1),background .4s;will-change:transform}
+.nav.sc{background:linear-gradient(rgba(10,10,10,.85),rgba(10,10,10,0))}
+.nav.hide{transform:translateY(-120%)!important}
+.logo{font:500 26px/1 "Cormorant Garamond",serif;letter-spacing:.01em}
+.logo i{font-style:italic}
+.links{display:flex;gap:28px;font:500 13px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#c9c3b8}
+.links a:hover{color:#fff}
+.nr{display:flex;align-items:center;gap:12px}
+.nr .lsw{color:var(--bone);border-color:rgba(236,230,218,.25)}
+.nr .btn{height:40px;padding:0 18px;font-size:13.5px}
+/* hero: letterboxed frame that opens up */
+#hero{height:210vh;position:relative}
+.hst{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.hst .ph{position:absolute;inset:0;background:url(img/hero.webp) 50% 45%/cover;transform:scale(1.12);will-change:transform}
+.hst .shade{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 55%,transparent,rgba(0,0,0,.55)),linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 55%,rgba(0,0,0,.8))}
+.hst{--lb:max((100vh - 100vw / 2.39) / 2, 0px)}
+.lb{position:absolute;left:0;right:0;height:calc(var(--lb) + 2px);background:#000;z-index:3;will-change:transform}
+.lb.t{top:0}.lb.b{bottom:0}
+.hud{position:absolute;z-index:4;font:500 12px "Geist Mono",monospace;letter-spacing:.08em;color:rgba(236,230,218,.85);display:flex;gap:16px;align-items:center}
+.hud.htl{left:30px;top:calc(var(--lb) + 18px)}
+.hud.htr{right:30px;top:calc(var(--lb) + 18px)}
+.hud.hbl{left:30px;bottom:calc(var(--lb) + 18px)}
+.hud.hbr{right:30px;bottom:calc(var(--lb) + 18px)}
+.rec{display:inline-flex;align-items:center;gap:8px;color:#fff}
+.rec::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rec);animation:bl 1.1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.corner{position:absolute;z-index:4;width:22px;height:22px;border-color:rgba(236,230,218,.6);border-style:solid;border-width:0}
+.corner.a{left:22px;top:calc(var(--lb) + 10px);border-left-width:1px;border-top-width:1px}
+.corner.b{right:22px;top:calc(var(--lb) + 10px);border-right-width:1px;border-top-width:1px}
+.corner.c{left:22px;bottom:calc(var(--lb) + 10px);border-left-width:1px;border-bottom-width:1px}
+.corner.d{right:22px;bottom:calc(var(--lb) + 10px);border-right-width:1px;border-bottom-width:1px}
+.ttl{position:absolute;left:0;right:0;z-index:5;bottom:calc(var(--lb) + 70px);text-align:center;padding:0 24px}
+.ttl h1{font:500 clamp(64px,10vw,180px)/.85 "Cormorant Garamond",serif;letter-spacing:-.03em;color:#fff}
+.ttl h1 i{font-style:italic}
+.ttl p{font-size:clamp(16px,1.4vw,20px);color:#d6d0c5;max-width:34em;margin:22px auto 0}
+.cap{position:absolute;left:50%;bottom:28px;z-index:5;transform:translateX(-50%);font:500 11px "Geist Mono",monospace;letter-spacing:.14em;color:var(--ash);text-transform:uppercase}
+/* intro statement */
+.state{padding:22vh 0 18vh}
+.state p{font:500 clamp(34px,4.4vw,72px)/1.08 "Cormorant Garamond",serif;letter-spacing:-.015em;max-width:17em}
+.state p .w{opacity:.12}
+.state p em{font-style:italic}
+.state .meta{display:flex;gap:40px;margin-top:70px;flex-wrap:wrap}
+.state .meta div{border-top:1px solid var(--line);padding-top:16px;min-width:180px}
+.state .meta b{display:block;font:500 54px/1 "Cormorant Garamond",serif}
+.state .meta span{font:500 12px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+/* the protocol: monitor + edit timeline */
+#protokoll{position:relative;height:620vh}
+.pst{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:84px 30px 22px;gap:18px}
+.phd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.phd h2{font-size:clamp(40px,4.4vw,72px)}
+.pmain{display:grid;grid-template-columns:1fr 360px;gap:28px;min-height:0}
+.mon{position:relative;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line);min-height:0}
+.mon canvas,.mon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mon .ov{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;font:500 11px "Geist Mono",monospace;letter-spacing:.08em;color:rgba(236,230,218,.8);z-index:2}
+.mon .sub{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;font:500 clamp(15px,1.4vw,19px)/1.35 "Inter Tight";background:rgba(0,0,0,.6);padding:5px 12px;border-radius:3px;max-width:86%;text-align:center}
+.scn{position:relative;min-height:0}
+.scn article{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .7s cubic-bezier(.16,1,.3,1)}
+.scn article.on{opacity:1;transform:none}
+.scn .no{font:500 12px "Geist Mono",monospace;letter-spacing:.12em;color:var(--rec)}
+.scn .yr{font:500 96px/.9 "Cormorant Garamond",serif;margin-top:10px}
+.scn h3{font:500 34px/1.05 "Cormorant Garamond",serif;font-style:italic;margin-top:12px}
+.scn p{color:#b8b2a7;margin-top:12px;font-size:16.5px}
+.tl{background:#101010;border:1px solid var(--line);border-radius:6px;padding:10px 12px 12px;position:relative;user-select:none}
+.tlh{display:flex;justify-content:space-between;font:500 11px "Geist Mono",monospace;color:var(--ash);letter-spacing:.06em;margin-bottom:8px}
+.tlh b{color:var(--bone);font-weight:500}
+.ruler{height:14px;position:relative;margin-left:44px;border-bottom:1px solid var(--line)}
+.ruler span{position:absolute;bottom:0;width:1px;height:5px;background:rgba(236,230,218,.25)}
+.ruler span.m{height:9px;background:rgba(236,230,218,.45)}
+.trk{display:flex;align-items:center;gap:0;margin-top:6px}
+.trk>b{width:44px;flex:none;font:500 10px "Geist Mono",monospace;color:var(--ash)}
+.lane{flex:1;display:flex;gap:2px;height:46px;position:relative}
+.clip{position:relative;flex:var(--w);border-radius:3px;overflow:hidden;background:#222 center/cover;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);opacity:.55;transition:opacity .4s,box-shadow .4s}
+.clip span{position:absolute;left:6px;top:4px;font:500 10px "Geist Mono",monospace;color:#fff;text-shadow:0 1px 2px #000}
+.clip.on{opacity:1;box-shadow:inset 0 0 0 2px var(--bone)}
+.lane.a{height:30px;background:#151a16;border-radius:3px;overflow:hidden}
+.lane.a svg{width:100%;height:100%}
+.lane.a path{fill:#5d8f6a}
+.phd2{position:absolute;top:30px;bottom:6px;width:2px;background:var(--rec);left:56px;z-index:3;will-change:transform}
+.phd2::before{content:"";position:absolute;left:-6px;top:-8px;border:7px solid transparent;border-top-color:var(--rec)}
+/* pillars */
+.pill{padding:18vh 0 14vh}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+.pc{position:relative}
+.pc .im{aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#151515}
+.pc .im img{width:100%;height:100%;object-fit:cover}
+.pc .num{font:500 12px "Geist Mono",monospace;color:var(--ash);letter-spacing:.1em;margin-top:18px;display:block}
+.pc h3{font:500 52px/1 "Cormorant Garamond",serif;margin-top:6px}
+.pc h3 i{font-style:italic}
+.pc p{color:#b8b2a7;margin-top:10px;font-size:16px}
+.pc ul{list-style:none;margin-top:16px;border-top:1px solid var(--line)}
+.pc li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between;gap:12px}
+.pc li span{font:500 12px "Geist Mono",monospace;color:var(--ash)}
+/* video wall */
+#videos{position:relative;height:300vh}
+.vst{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.vst canvas{position:absolute;inset:0;width:100%;height:100%}
+.vh{position:absolute;left:30px;top:92px;z-index:2;max-width:560px;pointer-events:none}
+.vh h2{font-size:clamp(36px,3.6vw,58px)}
+.vinfo{position:absolute;left:30px;right:30px;bottom:30px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;pointer-events:none}
+.vinfo .now{font:500 13px "Geist Mono",monospace;color:var(--ash);letter-spacing:.06em;max-width:520px}
+.vinfo .now b{display:block;font:500 30px/1.1 "Cormorant Garamond",serif;color:var(--bone);letter-spacing:0;margin-top:6px;font-style:italic;min-height:1.1em}
+.vinfo .btn{pointer-events:auto}
+.vlist{display:none}
+/* newsletter */
+.nl{padding:18vh 0 14vh;border-top:1px solid var(--line)}
+.nlg{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
+.nlf{display:flex;gap:8px;margin-top:34px;border-bottom:1px solid rgba(236,230,218,.35);padding-bottom:8px;max-width:520px;flex-wrap:wrap}
+.nlf input{flex:1;min-width:180px;background:none;border:0;color:var(--bone);font:500 20px "Inter Tight";outline:none;padding:10px 0}
+.nlf input::placeholder{color:#5b5750}
+.cnote{flex-basis:100%;font:500 12px "Geist Mono",monospace;color:var(--rec);margin-top:10px;letter-spacing:.04em}
+.nls{display:flex;gap:34px;margin-top:30px;font:500 12px "Geist Mono",monospace;color:var(--ash);letter-spacing:.08em;text-transform:uppercase}
+.nls b{display:block;font:500 40px/1 "Cormorant Garamond",serif;color:var(--bone);letter-spacing:0;margin-bottom:6px}
+.iss{border-top:1px solid var(--line)}
+.iss a{display:grid;grid-template-columns:70px 1fr auto;gap:18px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .4s cubic-bezier(.16,1,.3,1)}
+.iss a:hover{padding-left:12px}
+.iss .n{font:500 13px "Geist Mono",monospace;color:var(--rec)}
+.iss h3{font:500 28px/1.15 "Cormorant Garamond",serif}
+.iss span{font:500 12px "Geist Mono",monospace;color:var(--ash);white-space:nowrap}
+/* community + mentoring */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:16vh}
+.box{border:1px solid var(--line);border-radius:6px;padding:44px;position:relative;overflow:hidden;background:var(--bk2);display:flex;flex-direction:column}
+.box h3{font:500 clamp(40px,4vw,64px)/.95 "Cormorant Garamond",serif;margin-top:18px}
+.box h3 i{font-style:italic}
+.box p{color:#b8b2a7;margin-top:16px;max-width:30em}
+.box ul{list-style:none;margin:26px 0 30px;display:grid;gap:12px;flex:1}
+.box li{display:flex;gap:12px;font-size:16px}
+.box li::before{content:"—";color:var(--ash)}
+.box .tag{position:absolute;right:28px;top:28px;font:500 11px "Geist Mono",monospace;letter-spacing:.08em;border:1px solid var(--line);padding:6px 10px;border-radius:999px;color:var(--ash)}
+.box.m{background:linear-gradient(160deg,#1a1110,#121212 55%);border-color:rgba(229,50,45,.35)}
+.box.m .tag{color:#fff;border-color:rgba(229,50,45,.6)}
+.box form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.box .seats{font:500 12px "Geist Mono",monospace;color:var(--ash)}
+.box .seats b{color:#fff;font-weight:500}
+/* footer */
+.foot{padding:14vh 30px 30px;border-top:1px solid var(--line);text-align:center;position:relative}
+.foot .bye{font:500 clamp(40px,5vw,84px)/1 "Cormorant Garamond",serif;font-style:italic}
+.signa{width:min(520px,80vw);margin:30px auto 0;display:block}
+.signa text{font:italic 500 92px "Cormorant Garamond",serif;fill:var(--bone);stroke:var(--bone);stroke-width:1}
+.signa path{fill:none;stroke:var(--rec);stroke-width:2;stroke-linecap:round}
+.frow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:12vh;font:500 12px "Geist Mono",monospace;color:var(--ash);letter-spacing:.04em;text-align:left}
+.frow a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:980px){
+  .links,.nr .btn{display:none}
+  .nav{padding:16px 18px}
+  .wrap{width:calc(100% - 36px)}
+  .hud.hbl,.hud.hbr,.corner{display:none}
+  .hst{--lb:14vh}
+  .hud.htr{display:none}
+  .ttl p{font-size:15px}
+  .hud.htl{left:18px}.hud.htr{right:18px}
+  .ttl h1{font-size:19vw}
+  .pst{padding:76px 16px 16px;gap:12px}
+  .pmain{grid-template-columns:1fr;grid-template-rows:1fr auto}
+  .scn{height:190px}.scn .yr{font-size:56px}.scn h3{font-size:26px}.scn p{font-size:15px}
+  .tl .ruler,.lane.a,.trk.a{display:none}
+  .pg,.nlg,.two{grid-template-columns:1fr}
+  .vh{left:18px;top:84px;right:18px}.vinfo{left:18px;right:18px;flex-direction:column;align-items:flex-start}
+  .box{padding:28px}
+}
+@media (prefers-reduced-motion:reduce){.grain{animation:none}}
+</style>
+</head>
+<body>
+<div class="grain" id="grain" aria-hidden="true"></div>
+<div id="pre" data-out="fade"><div class="leader" data-pre-fade><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38"/><circle class="sw" id="sw" cx="50" cy="50" r="25"/></svg><b id="lc">3</b></div><div class="pre-f"><span>ELIAS_HART_PROTOKOLL.MOV</span><span data-pre-count>000</span></div></div>
+<div class="cbar"><span class="dot"></span><span data-ih="bar">Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Person, kein echter Creator</span><a href="/work/" data-i="more">Mehr Projekte</a></div>
+<header class="nav" id="nav">
+  <a class="logo" href="#">Elias <i>Hart</i></a>
+  <nav class="links" aria-label="Hauptnavigation"><a href="#protokoll" data-i="n1">Protokoll</a><a href="#videos" data-i="n2">Videos</a><a href="#newsletter" data-i="n3">Newsletter</a><a href="#mentoring" data-i="n4">Mentoring</a></nav>
+  <div class="nr"><div class="lsw" role="group" aria-label="Sprache"><button type="button" data-lang="de"><span>DE</span></button><button type="button" data-lang="en"><span>EN</span></button></div><a class="btn" href="#newsletter" data-i="ncta">Montagsnotiz</a></div>
+</header>
+
+<main>
+<section id="hero">
+  <div class="hst" id="hst">
+    <div class="ph" id="hph" role="img" aria-label="Elias Hart am Fenster über Berlin bei Nacht" data-ia="aria-label:halt"></div>
+    <div class="shade"></div>
+    <div class="lb t" id="lbt"></div><div class="lb b" id="lbb"></div>
+    <i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i>
+    <div class="hud htl"><span class="rec">REC</span><span id="htc">00:00:00:00</span></div>
+    <div class="hud htr"><span>A001_C012</span><span>24 FPS</span></div>
+    <div class="hud hbl"><span>ISO 800</span><span>5600K</span><span>T2.0</span></div>
+    <div class="hud hbr"><span data-i="loc">Berlin · 23:48</span></div>
+    <div class="ttl" id="ttl"><h1 data-split="chars" data-intro>Elias <i>Hart</i></h1><p data-intro data-i="tag">Ich dokumentiere, wie man mit Mitte zwanzig ein Leben baut, das sich nicht wie eine Pflicht anfühlt.</p></div>
+    <div class="cap" data-i="scroll">Scroll · Szene 01</div>
+  </div>
+</section>
+
+<section class="state wrap">
+  <span class="k"><i></i><span data-i="s_k">Logline</span></span>
+  <p id="say" style="margin-top:26px" data-ih="say">Mit 20 hab ich mein Studium abgebrochen. Mit 21 hatte mein erstes Video 47 Aufrufe. Heute schauen jede Woche 340.000 Menschen zu. Das hier ist kein Erfolgsrezept. <em>Es ist ein Protokoll.</em></p>
+  <div class="meta" data-stagger><div><b>340K</b><span>YouTube</span></div><div><b>48K</b><span data-i="mt2">Newsletter</span></div><div><b>9,4K</b><span data-i="mt3">Community</span></div><div><b>212</b><span data-i="mt4">Videos</span></div></div>
+</section>
+
+<section id="protokoll">
+  <div class="pst">
+    <div class="phd"><div><span class="k"><i></i><span data-i="p_k">Das Protokoll</span></span><h2 style="margin-top:12px" data-ih="p_h">Fünf Szenen. <em>Ein Schnitt.</em></h2></div><span class="k" id="pnum">01 / 05</span></div>
+    <div class="pmain">
+      <div class="mon" id="mon"><img src="img/s1.webp" alt="" id="monfb"><canvas id="mcv" aria-hidden="true"></canvas><div class="ov"><span>PROGRAM</span><span id="mtc">00:00:00:00</span></div><div class="sub" id="msub"></div></div>
+      <div class="scn" id="scn">
+        <article><span class="no">SZENE 01 · 03:12</span><div class="yr">2021</div><h3 data-i="c1h">Das Zimmer, in dem alles anfing.</h3><p data-i="c1p">Studium abgebrochen, kein Plan B. Nur ein Laptop und die Frage, ob ich mir selbst glauben kann.</p></article>
+        <article><span class="no">SZENE 02 · 21:40</span><div class="yr">2022</div><h3 data-i="c2h">Das erste Video.</h3><p data-i="c2p">47 Aufrufe, zwölf davon von mir. Ich hab trotzdem das nächste gedreht. Und das nächste.</p></article>
+        <article><span class="no">SZENE 03 · 06:02</span><div class="yr">2023</div><h3 data-i="c3h">Jeden Morgen um sechs.</h3><p data-i="c3p">Nicht, weil es Spaß macht. Sondern weil ich mir ein Versprechen gegeben habe und es halten wollte.</p></article>
+        <article><span class="no">SZENE 04 · 19:15</span><div class="yr">2024</div><h3 data-i="c4h">Aus Chaos wird ein System.</h3><p data-i="c4p">Die ersten 10.000 € im Monat. Nicht durch mehr Arbeit, sondern weil ich aufgeschrieben habe, was funktioniert.</p></article>
+        <article><span class="no">SZENE 05 · 10:00</span><div class="yr">2026</div><h3 data-i="c5h">Heute.</h3><p data-i="c5p">340.000 Menschen schauen zu. Ich mache immer noch dasselbe wie in Szene 01: dokumentieren, ehrlich bleiben, weitermachen.</p></article>
+      </div>
+    </div>
+    <div class="tl" id="tl">
+      <div class="tlh"><span><b>PROTOKOLL_FINAL_v7</b> · 23.976 fps</span><span id="ttc">00:00:00:00 / 00:04:12:00</span></div>
+      <div class="ruler" id="ruler"></div>
+      <div class="trk"><b>V1</b><div class="lane" id="lane">
+        <div class="clip" style="--w:1;background-image:url(img/s1.webp)"><span>S01</span></div>
+        <div class="clip" style="--w:1;background-image:url(img/s2.webp)"><span>S02</span></div>
+        <div class="clip" style="--w:1;background-image:url(img/s3.webp)"><span>S03</span></div>
+        <div class="clip" style="--w:1;background-image:url(img/s4.webp)"><span>S04</span></div>
+        <div class="clip" style="--w:1;background-image:url(img/s5.webp)"><span>S05</span></div></div></div>
+      <div class="trk a"><b>A1</b><div class="lane a"><svg viewBox="0 0 400 30" preserveAspectRatio="none" id="wave" aria-hidden="true"></svg></div></div>
+      <i class="phd2" id="ph"></i>
+    </div>
+  </div>
+</section>
+
+<section class="pill wrap" id="themen">
+  <span class="k"><i></i><span data-i="t_k">Worüber ich spreche</span></span>
+  <h2 style="margin-top:20px" data-split data-ih="t_h">Business. Körper. <em>Kopf.</em></h2>
+  <div class="pg" data-stagger>
+    <div class="pc"><div class="im"><img src="img/s4.webp" alt="" data-gl data-gl-radius="6" loading="lazy"></div><span class="num">01</span><h3>Business</h3><p data-i="pb">Wie ich Geld verdiene, mit echten Zahlen. Angebote, Funnel, Fehler.</p><ul data-ih="pbl"><li>Mein System für 10K <span>27:12</span></li><li>Erstes Angebot in 30 Tagen <span>19:04</span></li><li>Die Zahlen von 2026 <span>22:40</span></li></ul></div>
+    <div class="pc"><div class="im"><img src="img/s3.webp" alt="" data-gl data-gl-radius="6" loading="lazy"></div><span class="num">02</span><h3 data-ih="pk">Körper</h3><p data-i="pkp">Training, Schlaf, Essen. Kein Lifestyle-Theater, sondern was mich jeden Tag leistungsfähig hält.</p><ul data-ih="pkl"><li>30 Tage um 6 Uhr laufen <span>16:31</span></li><li>Mein Trainingsplan neben Arbeit <span>14:12</span></li><li>Schlaf vor allem anderen <span>11:58</span></li></ul></div>
+    <div class="pc"><div class="im"><img src="img/about.webp" alt="" data-gl data-gl-radius="6" loading="lazy" style="object-position:50% 30%"></div><span class="num">03</span><h3 data-ih="pm"><i>Kopf</i></h3><p data-i="pmp">Disziplin ohne Motivation, Alleinsein in der Großstadt, Entscheidungen mit 24.</p><ul data-ih="pml"><li>Warum du keine Motivation brauchst <span>9:47</span></li><li>Allein in Berlin mit 22 <span>14:02</span></li><li>Was ich mit 20 gern gewusst hätte <span>11:20</span></li></ul></div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="vst">
+    <canvas id="wcv" aria-label="Videobibliothek als 3D-Wand"></canvas>
+    <div class="vh"><span class="k"><i></i><span data-i="v_k">Bibliothek</span></span><h2 style="margin-top:14px" data-ih="v_h">212 Videos. <em>Keins davon perfekt.</em></h2></div>
+    <div class="vinfo"><div class="now"><span data-i="v_now">Gerade im Blick</span><b id="vnow">&nbsp;</b></div><a class="btn o" href="#videos" data-cursor="YouTube"><span class="dot"></span><span data-i="v_all">Kanal ansehen</span></a></div>
+  </div>
+</section>
+
+<section class="nl" id="newsletter">
+  <div class="wrap nlg">
+    <div><span class="k"><i></i><span data-i="n_k">Newsletter</span></span><h2 style="margin-top:20px" data-split data-ih="n_h">Die <em>Montagsnotiz.</em></h2>
+      <p class="lead" data-reveal data-i="n_p">Jeden Montag um 6 Uhr: was diese Woche funktioniert hat, was nicht und eine Zahl, die ich dir zeige. Fünf Minuten, kein Spam.</p>
+      <form class="nlf" data-concept data-reveal><input type="email" placeholder="deine@mail.de" data-ia="placeholder:ph" aria-label="E-Mail" autocomplete="off"><button class="btn" type="submit"><span class="dot"></span><span data-i="sub">Abonnieren</span></button><p class="cnote" hidden data-i="cnote">Konzeptseite: Hier wird nichts gespeichert oder verschickt.</p></form>
+      <div class="nls" data-reveal><div><b>48.000</b><span data-i="ns1">Leser</span></div><div><b>61 %</b><span data-i="ns2">Öffnungsrate</span></div><div><b>118</b><span data-i="ns3">Ausgaben</span></div></div></div>
+    <div class="iss" data-stagger>
+      <a href="#newsletter"><span class="n">#118</span><h3 data-i="i1">Ich habe drei Projekte gekillt. Hier ist, warum.</h3><span>6 MIN</span></a>
+      <a href="#newsletter"><span class="n">#117</span><h3 data-i="i2">Mein Montagmorgen in sieben Zeilen</h3><span>4 MIN</span></a>
+      <a href="#newsletter"><span class="n">#116</span><h3 data-i="i3">Die eine Zahl, auf die ich jede Woche schaue</h3><span>5 MIN</span></a>
+      <a href="#newsletter"><span class="n">#115</span><h3 data-i="i4">Was 212 Videos mich über Geduld gelehrt haben</h3><span>7 MIN</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap two" id="mentoring">
+  <div class="box" data-reveal><span class="tag" data-i="b1t">KOSTENLOS</span><span class="k"><i></i><span data-i="b1k">Community</span></span><h3 data-ih="b1h">Die <i>Basis.</i></h3><p data-i="b1p">9.400 Leute, die dasselbe vorhaben wie du. Wöchentliche Live-Calls, Vorlagen und Accountability-Gruppen.</p><ul data-ih="b1l"><li>Jeden Donnerstag Live-Call mit mir</li><li>Alle Vorlagen aus den Videos</li><li>Gruppen à fünf Leute, die dich dranhalten</li></ul><form data-concept><button class="btn" type="submit" data-i="b1c">Kostenlos beitreten</button><p class="cnote" hidden data-i="cnote">Konzeptseite: Hier wird nichts gespeichert oder verschickt.</p></form></div>
+  <div class="box m" data-reveal><span class="tag" data-i="b2t">MAX. 10 PLÄTZE</span><span class="k"><i></i><span data-i="b2k">Mentoring</span></span><h3 data-ih="b2h">Zwölf Wochen <i>mit mir.</i></h3><p data-i="b2p">Für Leute, die ihr erstes Online-Business ernsthaft aufbauen wollen. Wir bauen dein Angebot, deinen Content-Plan und deinen Alltag drumherum.</p><ul data-ih="b2l"><li>Wöchentlicher 1:1-Call, 45 Minuten</li><li>Dein Angebot und dein erster Funnel</li><li>Direkter Draht per Sprachnachricht</li></ul><form data-concept><button class="btn" type="submit"><span class="dot"></span><span data-i="b2c">Bewerben</span></button><span class="seats" data-ih="b2s">Nächste Runde: Februar · <b>3 Plätze frei</b></span><p class="cnote" hidden data-i="cnote">Konzeptseite: Hier wird nichts gespeichert oder verschickt.</p></form></div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="bye" data-i="bye">Bis Montag.</p>
+  <svg class="signa" viewBox="0 0 520 140" aria-label="Elias Hart" role="img"><text id="sig" x="260" y="100" text-anchor="middle">Elias Hart</text><path id="sigl" d="M150 118c70-8 150-10 230-4"/></svg>
+  <div class="frow"><span data-ih="foot">Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Person, Zahlen und Videos fiktiv · Fotos KI-generiert</span><span><a href="/impressum" data-i="imp">Impressum</a> · <a href="/datenschutz" data-i="priv">Datenschutz</a></span></div>
+</footer>
+
+<script>
+window.I18N={
+de:{_title:"Elias Hart · Creator & Personal Brand (Konzept)",bar:'Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Person, kein echter Creator',more:"Mehr Projekte",n1:"Protokoll",n2:"Videos",n3:"Newsletter",n4:"Mentoring",ncta:"Montagsnotiz",halt:"Elias Hart am Fenster über Berlin bei Nacht",loc:"Berlin · 23:48",tag:"Ich dokumentiere, wie man mit Mitte zwanzig ein Leben baut, das sich nicht wie eine Pflicht anfühlt.",scroll:"Scroll · Szene 01",
+s_k:"Logline",say:"Mit 20 hab ich mein Studium abgebrochen. Mit 21 hatte mein erstes Video 47 Aufrufe. Heute schauen jede Woche 340.000 Menschen zu. Das hier ist kein Erfolgsrezept. <em>Es ist ein Protokoll.</em>",mt2:"Newsletter",mt3:"Community",mt4:"Videos",
+p_k:"Das Protokoll",p_h:"Fünf Szenen. <em>Ein Schnitt.</em>",c1h:"Das Zimmer, in dem alles anfing.",c1p:"Studium abgebrochen, kein Plan B. Nur ein Laptop und die Frage, ob ich mir selbst glauben kann.",c2h:"Das erste Video.",c2p:"47 Aufrufe, zwölf davon von mir. Ich hab trotzdem das nächste gedreht. Und das nächste.",c3h:"Jeden Morgen um sechs.",c3p:"Nicht, weil es Spaß macht. Sondern weil ich mir ein Versprechen gegeben habe und es halten wollte.",c4h:"Aus Chaos wird ein System.",c4p:"Die ersten 10.000 € im Monat. Nicht durch mehr Arbeit, sondern weil ich aufgeschrieben habe, was funktioniert.",c5h:"Heute.",c5p:"340.000 Menschen schauen zu. Ich mache immer noch dasselbe wie in Szene 01: dokumentieren, ehrlich bleiben, weitermachen.",
+t_k:"Worüber ich spreche",t_h:"Business. Körper. <em>Kopf.</em>",pb:"Wie ich Geld verdiene, mit echten Zahlen. Angebote, Funnel, Fehler.",pbl:"<li>Mein System für 10K <span>27:12</span></li><li>Erstes Angebot in 30 Tagen <span>19:04</span></li><li>Die Zahlen von 2026 <span>22:40</span></li>",pk:"Körper",pkp:"Training, Schlaf, Essen. Kein Lifestyle-Theater, sondern was mich jeden Tag leistungsfähig hält.",pkl:"<li>30 Tage um 6 Uhr laufen <span>16:31</span></li><li>Mein Trainingsplan neben Arbeit <span>14:12</span></li><li>Schlaf vor allem anderen <span>11:58</span></li>",pm:"<i>Kopf</i>",pmp:"Disziplin ohne Motivation, Alleinsein in der Großstadt, Entscheidungen mit 24.",pml:"<li>Warum du keine Motivation brauchst <span>9:47</span></li><li>Allein in Berlin mit 22 <span>14:02</span></li><li>Was ich mit 20 gern gewusst hätte <span>11:20</span></li>",
+v_k:"Bibliothek",v_h:"212 Videos. <em>Keins davon perfekt.</em>",v_now:"Gerade im Blick",v_all:"Kanal ansehen",
+n_k:"Newsletter",n_h:"Die <em>Montagsnotiz.</em>",n_p:"Jeden Montag um 6 Uhr: was diese Woche funktioniert hat, was nicht und eine Zahl, die ich dir zeige. Fünf Minuten, kein Spam.",ph:"deine@mail.de",sub:"Abonnieren",cnote:"Konzeptseite: Hier wird nichts gespeichert oder verschickt.",ns1:"Leser",ns2:"Öffnungsrate",ns3:"Ausgaben",i1:"Ich habe drei Projekte gekillt. Hier ist, warum.",i2:"Mein Montagmorgen in sieben Zeilen",i3:"Die eine Zahl, auf die ich jede Woche schaue",i4:"Was 212 Videos mich über Geduld gelehrt haben",
+b1t:"KOSTENLOS",b1k:"Community",b1h:"Die <i>Basis.</i>",b1p:"9.400 Leute, die dasselbe vorhaben wie du. Wöchentliche Live-Calls, Vorlagen und Accountability-Gruppen.",b1l:"<li>Jeden Donnerstag Live-Call mit mir</li><li>Alle Vorlagen aus den Videos</li><li>Gruppen à fünf Leute, die dich dranhalten</li>",b1c:"Kostenlos beitreten",b2t:"MAX. 10 PLÄTZE",b2k:"Mentoring",b2h:"Zwölf Wochen <i>mit mir.</i>",b2p:"Für Leute, die ihr erstes Online-Business ernsthaft aufbauen wollen. Wir bauen dein Angebot, deinen Content-Plan und deinen Alltag drumherum.",b2l:"<li>Wöchentlicher 1:1-Call, 45 Minuten</li><li>Dein Angebot und dein erster Funnel</li><li>Direkter Draht per Sprachnachricht</li>",b2c:"Bewerben",b2s:"Nächste Runde: Februar · <b>3 Plätze frei</b>",
+bye:"Bis Montag.",foot:'Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Person, Zahlen und Videos fiktiv · Fotos KI-generiert',imp:"Impressum",priv:"Datenschutz",
+_subs:["Ich wusste nicht, was ich tue. Ich wusste nur, dass ich nicht zurück will.","Okay. Aufnahme läuft. Hi, ich bin Elias…","Minus vier Grad. Erste Woche. Keine Ausrede.","Jeder Kunde kommt über denselben Weg. Ich muss ihn nur aufschreiben.","Neue Woche, neues Video. Wir drehen."],
+_vids:["Ich habe mein Studium abgebrochen. Das ist passiert.","Mein erstes Video hatte 47 Aufrufe","30 Tage um 6 Uhr laufen. Ehrlich.","Mein System für die ersten 10K im Monat","Wie ich heute drehe: mein ganzes Setup","Allein in Berlin mit 22","Warum du keine Motivation brauchst","Was ich mit 20 gern gewusst hätte"],_new:"NEU"},
+en:{_title:"Elias Hart · Creator & personal brand (concept)",bar:'Concept project by <b>Jan-Louis Bolze</b> · fictional person, not a real creator',more:"More projects",n1:"Protocol",n2:"Videos",n3:"Newsletter",n4:"Mentoring",ncta:"Monday Note",halt:"Elias Hart at a window above Berlin at night",loc:"Berlin · 11:48 pm",tag:"I document how to build a life in your mid-twenties that doesn’t feel like an obligation.",scroll:"Scroll · Scene 01",
+s_k:"Logline",say:"At 20 I dropped out of university. At 21 my first video got 47 views. Today 340,000 people watch every week. This isn’t a recipe for success. <em>It’s a protocol.</em>",mt2:"Newsletter",mt3:"Community",mt4:"Videos",
+p_k:"The Protocol",p_h:"Five scenes. <em>One cut.</em>",c1h:"The room where it all started.",c1p:"Dropped out, no plan B. Just a laptop and the question whether I could believe in myself.",c2h:"The first video.",c2p:"47 views, twelve of them mine. I filmed the next one anyway. And the next.",c3h:"Every morning at six.",c3p:"Not because it’s fun. Because I made myself a promise and wanted to keep it.",c4h:"Chaos becomes a system.",c4p:"The first €10,000 a month. Not by working more, but by writing down what works.",c5h:"Today.",c5p:"340,000 people watch. I still do the same thing as in scene 01: document, stay honest, keep going.",
+t_k:"What I talk about",t_h:"Business. Body. <em>Mind.</em>",pb:"How I make money, with real numbers. Offers, funnels, mistakes.",pbl:"<li>My system for 10K <span>27:12</span></li><li>First offer in 30 days <span>19:04</span></li><li>The numbers of 2026 <span>22:40</span></li>",pk:"Body",pkp:"Training, sleep, food. No lifestyle theatre, just what keeps me sharp every day.",pkl:"<li>30 days running at 6 am <span>16:31</span></li><li>My training plan next to work <span>14:12</span></li><li>Sleep before everything <span>11:58</span></li>",pm:"<i>Mind</i>",pmp:"Discipline without motivation, being alone in a big city, decisions at 24.",pml:"<li>Why you don’t need motivation <span>9:47</span></li><li>Alone in Berlin at 22 <span>14:02</span></li><li>What I wish I’d known at 20 <span>11:20</span></li>",
+v_k:"Library",v_h:"212 videos. <em>None of them perfect.</em>",v_now:"In focus",v_all:"Watch the channel",
+n_k:"Newsletter",n_h:"The <em>Monday Note.</em>",n_p:"Every Monday at 6 am: what worked this week, what didn’t and one number I show you. Five minutes, no spam.",ph:"you@mail.com",sub:"Subscribe",cnote:"Concept page: nothing is stored or sent here.",ns1:"readers",ns2:"open rate",ns3:"issues",i1:"I killed three projects. Here’s why.",i2:"My Monday morning in seven lines",i3:"The one number I check every week",i4:"What 212 videos taught me about patience",
+b1t:"FREE",b1k:"Community",b1h:"The <i>Base.</i>",b1p:"9,400 people with the same plan as you. Weekly live calls, templates and accountability groups.",b1l:"<li>Live call with me every Thursday</li><li>Every template from the videos</li><li>Groups of five that keep you going</li>",b1c:"Join for free",b2t:"MAX. 10 SPOTS",b2k:"Mentoring",b2h:"Twelve weeks <i>with me.</i>",b2p:"For people who want to build their first online business seriously. We build your offer, your content plan and your days around it.",b2l:"<li>Weekly 1:1 call, 45 minutes</li><li>Your offer and your first funnel</li><li>Direct line via voice message</li>",b2c:"Apply",b2s:"Next round: February · <b>3 spots left</b>",
+bye:"See you Monday.",foot:'Concept · design &amp; build: <a href="/">Jan-Louis Bolze</a> · person, numbers and videos fictional · AI-generated photos',imp:"Imprint",priv:"Privacy",
+_subs:["I didn’t know what I was doing. I only knew I didn’t want to go back.","Okay. Recording. Hi, I’m Elias…","Minus four degrees. First week. No excuses.","Every client comes the same way. I just have to write it down.","New week, new video. Let’s shoot."],
+_vids:["I dropped out of uni. Here’s what happened.","My first video got 47 views","30 days running at 6 am. Honestly.","My system for the first 10K a month","How I film today: my whole setup","Alone in Berlin at 22","Why you don’t need motivation","What I wish I’d known at 20"],_new:"NEW"}};
+</script>
+<script src="/work/vendor/gsap/gsap.min.js"></script>
+<script src="/work/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="/work/vendor/gsap/SplitText.min.js"></script>
+<script src="/work/vendor/lenis/lenis.min.js"></script>
+<script src="/work/concept.js"></script>
+<script src="/work/motion.js"></script>
+<script>
+(function(){
+  var g=window.gsap,M=window.M||{},reduce=!g||M.reduce,$=function(s){return document.querySelector(s)};
+  var cl=function(v){return v<0?0:v>1?1:v},ss=function(v){v=cl(v);return v*v*(3-2*v)};
+  function L(){return window.I18N[document.documentElement.lang==='en'?'en':'de']}
+  /* film grain: one noise tile, moved in steps */
+  (function(){var c=document.createElement('canvas');c.width=c.height=220;var x=c.getContext('2d'),d=x.createImageData(220,220);for(var i=0;i<d.data.length;i+=4){var v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);$('#grain').style.backgroundImage='url('+c.toDataURL()+')'})();
+  /* film leader countdown in the preloader */
+  var lc=$('#lc'),sw=$('#sw');if(lc&&!reduce){var lt0=performance.now();(function lead(){if(!document.getElementById('pre'))return;var t=(performance.now()-lt0)/1000,k=t%1;lc.textContent=String(3-Math.floor(t)%3);sw.style.strokeDasharray=(k*157)+' 1000';requestAnimationFrame(lead)})()}
+  /* timecodes */
+  function tc(s){var f=Math.floor(s*24)%24;s=Math.floor(s);return [Math.floor(s/3600),Math.floor(s/60)%60,s%60,f].map(function(v){return String(v).padStart(2,'0')}).join(':')}
+  var htc=$('#htc'),t0=performance.now();(function run(){htc.textContent=tc((performance.now()-t0)/1000+42);requestAnimationFrame(run)})();
+  /* nav: below the concept bar at the top, hides on the way down */
+  var nav=$('#nav'),cbar=$('.cbar'),ly=0;function navPos(){var h=cbar.offsetHeight,y=scrollY;nav.style.transform='translate3d(0,'+Math.max(0,h-y)+'px,0)';nav.classList.toggle('sc',y>40);nav.classList.toggle('hide',y>ly&&y>innerHeight*.9);ly=y}
+  addEventListener('scroll',navPos,{passive:true});addEventListener('resize',navPos);navPos();
+  /* hero: letterbox opens, camera pushes in, title leaves */
+  var hph=$('#hph'),lbt=$('#lbt'),lbb=$('#lbb'),ttl=$('#ttl');
+  function hero(p){var e=ss(p/.8);lbt.style.transform='translate3d(0,'+(-e*100)+'%,0)';lbb.style.transform='translate3d(0,'+(e*100)+'%,0)';
+    hph.style.transform='scale('+(1.12-e*.1)+') translate3d(0,'+(e*-2)+'%,0)';ttl.style.opacity=1-cl(p/.45);ttl.style.transform='translate3d(0,'+(-p*60)+'px,0)'}
+  /* logline words light up */
+  var words=[];function wrap(){var el=$('#say');words=[];(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t))f.appendChild(document.createTextNode(t));else{var s=document.createElement('span');s.className='w';s.textContent=t;f.appendChild(s);words.push(s)}});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})})(el)}
+  wrap();var lastS=0;function say(p){lastS=p;words.forEach(function(w,i){w.style.opacity=.12+.88*cl(p*words.length*1.15-i)})}
+  /* the protocol: monitor, scene text, playhead, ruler and waveform */
+  var arts=[].slice.call(document.querySelectorAll('#scn article')),clips=[].slice.call(document.querySelectorAll('#lane .clip')),N=arts.length,ph=$('#ph'),lane=$('#lane'),ttc=$('#ttc'),mtc=$('#mtc'),msub=$('#msub'),pnum=$('#pnum'),cur=-1,mon=null,lastP=0;
+  (function(){var r=$('#ruler'),h='';for(var i=0;i<=60;i++)h+='<span class="'+(i%5?'':'m')+'" style="left:'+(i/60*100)+'%"></span>';r.innerHTML=h;
+    var w=$('#wave'),d='';for(var x=0;x<=400;x+=2){var a=(Math.sin(x*.21)*.5+.5)*(Math.sin(x*.037+1)*.5+.5)*12+Math.random()*3+1;d+='M'+x+' '+(15-a)+'h1.4v'+(a*2)+'h-1.4z'}w.innerHTML='<path d="'+d+'"/>'})();
+  function pos(p){var seg=p*(N-1),i=Math.min(N-2,Math.floor(seg)),f=seg-i;return i+ss((f-.62)/.38)}
+  function proto(p){lastP=p;var v=pos(p),k=Math.round(v);if(mon)mon.set(v);
+    if(k!==cur){cur=k;arts.forEach(function(a,j){a.classList.toggle('on',j===k)});clips.forEach(function(c,j){c.classList.toggle('on',j===k)});pnum.textContent=String(k+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');msub.textContent=L()._subs[k]}
+    var lr=lane.getBoundingClientRect(),tr=$('#tl').getBoundingClientRect();ph.style.left=(lr.left-tr.left+lr.width*p)+'px';
+    var s=p*252;ttc.textContent=tc(s)+' / 00:04:12:00';mtc.textContent=tc(s)}
+  /* video wall caption */
+  var vnow=$('#vnow');
+  if(reduce){hero(0);say(1);proto(0)}else{
+    hero(0);say(0);proto(0);
+    ScrollTrigger.create({trigger:'#hero',start:'top top',end:'bottom bottom',scrub:true,onUpdate:function(s){hero(s.progress)}});
+    ScrollTrigger.create({trigger:'#say',start:'top 85%',end:'bottom 40%',scrub:true,onUpdate:function(s){say(s.progress)}});
+    ScrollTrigger.create({trigger:'#protokoll',start:'top top',end:'bottom bottom',scrub:true,onUpdate:function(s){proto(s.progress)}});
+    /* signature writes itself */
+    var sp=$('#sig'),sl=$('#sigl'),ll=sl.getTotalLength();g.set(sp,{fillOpacity:0,strokeDasharray:900,strokeDashoffset:900});g.set(sl,{strokeDasharray:ll,strokeDashoffset:ll});
+    var stl=g.timeline({scrollTrigger:{trigger:'.foot',start:'top 70%',once:true}});
+    stl.to(sp,{strokeDashoffset:0,duration:2.4,ease:'power2.inOut'}).to(sp,{fillOpacity:1,duration:1},'-=.8').to(sl,{strokeDashoffset:0,duration:.9,ease:'power3.out'},'-=.6');
+  }
+  document.addEventListener('langchange',function(){wrap();say(reduce?1:lastS);cur=-1;proto(lastP);if(window.__wall)window.__wall.redraw(vids());vnow.innerHTML='&nbsp;'});
+  function vids(){var l=L(),im=['img/s1.webp','img/s2.webp','img/s3.webp','img/s4.webp','img/s5.webp','img/hero.webp','img/about.webp','img/s1.webp'],d=['21:44','12:08','16:31','27:12','18:50','14:02','9:47','11:20'],fx=[.5,.6,.5,.5,.5,.45,.5,.2];
+    return l._vids.map(function(t,i){return{t:t,img:im[i],d:d[i],fx:fx[i],n:i===0?l._new:''}})}
+  window.__vids=vids;window.__vnow=function(it){vnow.textContent=it?it.t:' '};
+  window.__mon=function(m){mon=m;if(m){m.jump(pos(lastP));document.getElementById('monfb').style.opacity=0}};
+})();
+</script>
+<script type="module">
+import {monitor,wall} from './fx.js';
+import {glImages} from '/work/glfx.js';
+const M=window.M||{reduce:true};
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+try{const m=await monitor(document.getElementById('mcv'),['img/s1.webp','img/s2.webp','img/s3.webp','img/s4.webp','img/s5.webp']);window.__mon(m)}catch(e){console.error(e)}
+try{await document.fonts.load('700 46px "Inter Tight"');await document.fonts.load('600 26px "Geist Mono"');
+  const w=await wall(document.getElementById('wcv'),window.__vids(),{onHover:it=>window.__vnow(it)});window.__wall=w;
+  if(window.ScrollTrigger&&!M.reduce)ScrollTrigger.create({trigger:'#videos',start:'top top',end:'bottom bottom',scrub:true,onUpdate:s=>w.setProgress(s.progress)});
+  else w.setProgress(.3);
+  if(!fine){let k=0;setInterval(()=>{const v=window.__vids();window.__vnow(v[k++%v.length])},2600)}
+}catch(e){console.error(e)}
+try{glImages()}catch(e){console.error(e)}
+</script>
+</body>
+</html>

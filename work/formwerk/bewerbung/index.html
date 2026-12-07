@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bewerbung · FORMWERK (Konzept)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/work/fonts/fonts.css">
+<link rel="stylesheet" href="/work/concept.css">
+<style>
+/* FORMWERK application: one question per screen like Typeform, keyboard friendly, qualifies,
+   then books a call or kindly says no. Nothing is sent anywhere: this is a concept. */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0c0c0c;--bg2:#151515;--chalk:#ece9e2;--mute:#8d8a84;--line:rgba(236,233,226,.12);--sig:#ff4a1c;--ok:#3ccf8e;--lsw-on:#0c0c0c}
+html,body{background:var(--bg);color:var(--chalk);font:400 17px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100%}
+a{color:inherit}
+button{font-family:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 28px}
+.logo{font:900 24px/1 "Big Shoulders Display",sans-serif;text-decoration:none}
+.logo span{color:var(--sig)}
+.top .lsw{color:var(--chalk);border-color:rgba(236,233,226,.25)}
+.prog{height:3px;background:#1e1e1e;margin:0 28px;border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--sig);transition:width .6s cubic-bezier(.16,1,.3,1)}
+.meta{display:flex;justify-content:space-between;padding:10px 28px 0;font:600 12px "Geist Mono",monospace;color:var(--mute);letter-spacing:.06em}
+main{min-height:calc(100vh - 140px);min-height:calc(100svh - 140px);display:grid;place-items:center;padding:30px 24px 60px}
+.step{width:min(720px,100%)}
+.step.in{animation:in .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes in{from{opacity:0;transform:translateY(26px)}}
+.qn{font:600 13px "Geist Mono",monospace;color:var(--sig);display:flex;align-items:center;gap:10px}
+.qn::after{content:"→";}
+h1{font:900 clamp(38px,5vw,64px)/.95 "Big Shoulders Display",sans-serif;text-transform:uppercase;margin:14px 0 10px}
+.hint{color:var(--mute);font-size:16px}
+.opts{display:grid;gap:10px;margin-top:30px}
+.opt{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);color:var(--chalk);padding:16px 18px;border-radius:8px;font:600 18px "Inter Tight";cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.opt:hover{border-color:rgba(236,233,226,.35)}
+.opt kbd{flex:none;width:28px;height:28px;border-radius:5px;border:1px solid rgba(236,233,226,.25);display:grid;place-items:center;font:700 13px "Geist Mono",monospace;color:#bdb9b1}
+.opt[aria-pressed="true"]{border-color:var(--sig);background:#1d130f}
+.opt[aria-pressed="true"] kbd{background:var(--sig);border-color:var(--sig);color:#0c0c0c}
+.opt.flash{animation:fl .35s 2}
+@keyframes fl{50%{background:#2a1a12}}
+.fields{display:grid;gap:14px;margin-top:28px}
+.fields label{display:grid;gap:8px;font:600 13px "Inter Tight";letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.fields input{background:transparent;border:0;border-bottom:2px solid #333;color:var(--chalk);font:600 24px "Inter Tight";padding:8px 0;outline:none;transition:border-color .2s;border-radius:0}
+.fields input:focus{border-color:var(--sig)}
+.fields input::placeholder{color:#4d4b47}
+.err{color:#ff7a5c;font-size:14px;min-height:20px;margin-top:8px}
+.note{margin-top:16px;font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:flex-start;background:#141414;border:1px dashed rgba(236,233,226,.15);border-radius:8px;padding:12px 14px}
+.note::before{content:"i";flex:none;width:18px;height:18px;border-radius:50%;border:1px solid var(--mute);display:grid;place-items:center;font:700 11px "Inter Tight"}
+.act{display:flex;align-items:center;gap:16px;margin-top:30px;flex-wrap:wrap}
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 28px;border-radius:4px;background:var(--sig);color:#0c0c0c;font:700 17px "Inter Tight";border:0;cursor:pointer;transition:background .2s,opacity .2s}
+.btn:hover{background:#ff6a3d}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.act small{color:var(--mute);font-size:13px}
+.act small b{color:var(--chalk);font-weight:600}
+.back{position:fixed;left:28px;bottom:24px;background:none;border:1px solid var(--line);color:#bdb9b1;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:18px}
+.back[hidden]{display:none}
+/* calendar */
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:28px}
+.day{background:var(--bg2);border:1px solid var(--line);color:var(--chalk);border-radius:8px;padding:12px 6px;text-align:center;cursor:pointer;font:600 13px "Inter Tight"}
+.day b{display:block;font:900 30px/1 "Big Shoulders Display";margin-top:4px}
+.day[aria-pressed="true"]{border-color:var(--sig);background:#1d130f}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.slot{background:transparent;border:1px solid var(--line);color:var(--chalk);border-radius:6px;padding:12px 0;font:600 15px "Geist Mono",monospace;cursor:pointer}
+.slot[aria-pressed="true"]{background:var(--sig);border-color:var(--sig);color:#0c0c0c}
+.slot[disabled]{opacity:.25;text-decoration:line-through;cursor:not-allowed}
+.tz{margin-top:10px;font-size:13px;color:var(--mute)}
+/* done */
+.ok{width:64px;height:64px;border-radius:50%;background:rgba(60,207,142,.14);display:grid;place-items:center;margin-bottom:10px}
+.ok svg{width:30px;height:30px;stroke:var(--ok);stroke-width:3;fill:none;stroke-dasharray:30;stroke-dashoffset:30;animation:dr .7s .2s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.bk{display:flex;gap:18px;align-items:center;margin-top:24px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:18px}
+.bk .d{flex:none;width:64px;text-align:center;border-right:1px solid var(--line);padding-right:16px}
+.bk .d small{display:block;font:700 11px "Inter Tight";letter-spacing:.1em;text-transform:uppercase;color:var(--sig)}
+.bk .d b{font:900 38px/1 "Big Shoulders Display"}
+.bk p{font-size:15px;color:#bdb9b1}
+.bk p b{display:block;color:var(--chalk);font-size:17px}
+.pv{position:relative;margin-top:28px;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.pv img{width:100%;height:100%;object-fit:cover;opacity:.75}
+.pv span{position:absolute;left:18px;bottom:16px;font:700 15px "Inter Tight"}
+.pv i{position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:var(--sig);display:grid;place-items:center}
+.pv i::after{content:"";border-left:18px solid #0c0c0c;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.chk{list-style:none;display:grid;gap:10px;margin-top:22px}
+.chk li{display:flex;gap:12px;font-size:16px}
+.chk li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:rgba(60,207,142,.14);color:var(--ok);display:grid;place-items:center;font:800 12px "Inter Tight"}
+.foot{text-align:center;padding:0 24px 30px;font-size:12px;color:#6c6a65}
+@media (max-width:600px){.top{padding:16px 18px}.prog{margin:0 18px}.meta{padding:10px 18px 0}.days{grid-template-columns:repeat(5,1fr);gap:5px}.day b{font-size:24px}.slots{grid-template-columns:repeat(3,1fr)}.back{left:18px;bottom:18px}.opt{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="cbar"><span class="dot"></span><span data-ih="bar">Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Firma</span><a href="/work/" data-i="more">Mehr Projekte</a></div>
+<header class="top"><a class="logo" href="../">FORM<span>WERK</span></a><div class="lsw" role="group" aria-label="Sprache"><button type="button" data-lang="de"><span>DE</span></button><button type="button" data-lang="en"><span>EN</span></button></div></header>
+<div class="prog"><i id="bar"></i></div>
+<div class="meta"><span id="sn"></span><span data-i="time">ca. 2 Minuten</span></div>
+<main><div class="step" id="step" aria-live="polite"></div></main>
+<button class="back" id="back" type="button" aria-label="Zurück" hidden>←</button>
+<p class="foot" data-i="foot">Konzept: FORMWERK ist fiktiv. Eingaben verlassen deinen Browser nicht und werden nicht gespeichert.</p>
+
+<script>
+window.I18N={
+de:{_title:"Bewerbung · FORMWERK (Konzept)",bar:'Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Firma',more:"Mehr Projekte",time:"ca. 2 Minuten",foot:"Konzept: FORMWERK ist fiktiv. Eingaben verlassen deinen Browser nicht und werden nicht gespeichert.",
+_q:[{h:"Was beschreibt dich am besten?",o:["Online-Fitnesscoach","Personal Trainer (vor Ort und online)","Ernährungscoach","Etwas anderes"]},
+{h:"Wie viel Umsatz machst du aktuell pro Monat?",hint:"Ehrlich ist hier am hilfreichsten.",o:["Unter 3.000 €","3.000 bis 5.000 €","5.000 bis 10.000 €","10.000 bis 20.000 €","Über 20.000 €"]},
+{h:"Wo willst du in 6 Monaten stehen?",o:["10.000 € im Monat","20.000 € im Monat","30.000 € im Monat","50.000 € und mehr"]},
+{h:"Was hält dich gerade am meisten zurück?",o:["Zu wenig Leads","Leads kaufen nicht","Umsatz schwankt stark","Keine Zeit, alles selbst zu bauen"]},
+{h:"Wie viele Story-Views hast du im Schnitt?",hint:"Steht in deinen Insights. Grobe Schätzung reicht.",o:["Unter 300","300 bis 1.000","1.000 bis 3.000","Über 3.000"]},
+{h:"Wenn wir einen klaren Plan mit Zahlen haben: Bist du bereit, in dein Business zu investieren?",o:["Ja, wenn die Zahlen passen","Ja, sofort","Nein, aktuell nicht"]}],
+_c:{h:"Fast geschafft. Wohin dürfen wir deine Analyse schicken?",n:"Vorname",e:"E-Mail",i:"Instagram-Handle",np:"Max",ep:"max@beispiel.de",ip:"@deinhandle",note:"Konzept: Diese Daten werden nicht gesendet, nicht gespeichert und verlassen deinen Browser nicht.",err:"Bitte Vorname und eine gültige E-Mail angeben."},
+_next:"Weiter",_send:"Bewerbung absenden",_enter:"oder <b>Enter</b> drücken",_keys:"Taste <b>A</b> bis <b>E</b>",_step:"Frage {i} von {n}",_check:"Wir prüfen deine Antworten…",
+_cal:{h:"Passt! Such dir einen Termin für dein Erstgespräch aus.",hint:"45 Minuten per Zoom mit Daniel. Wir schauen uns deinen Funnel vorher an.",tz:"Zeiten in deiner Zeitzone (MEZ)",btn:"Termin bestätigen",pick:"Wähle Tag und Uhrzeit"},
+_done:{h:"Dein Call ist gebucht.",p:"Du bekommst gleich eine Bestätigung. Bitte nimm dir vorher diese 4 Minuten:",v:"Schau das vor deinem Call (4 Min.)",l:["Halte deine Zahlen der letzten 90 Tage bereit","Sei an einem ruhigen Ort mit Kamera","Überleg dir, was dein Ziel in 6 Monaten ist"],z:"Zoom · 45 Minuten · mit Daniel",back:"Zurück zum Training",note:"Konzept: Es wurde nichts gebucht und nichts gesendet."},
+_no:{h:"Danke für deine Ehrlichkeit.",p:"Gerade passt das Programm noch nicht zu dir. Wir arbeiten nur mit Coaches, bei denen wir sicher sind, dass sich die Investition schnell rechnet. Schau dir bis dahin das kostenlose Training an und bewirb dich wieder, wenn du über 5K im Monat bist.",b:"Zum kostenlosen Training"},
+_wd:["So","Mo","Di","Mi","Do","Fr","Sa"],_mo:["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],_at:"um",_uhr:" Uhr"},
+en:{_title:"Application · FORMWERK (concept)",bar:'Concept project by <b>Jan-Louis Bolze</b> · fictional brand, not a real company',more:"More projects",time:"about 2 minutes",foot:"Concept: FORMWERK is fictional. Your input never leaves your browser and is not stored.",
+_q:[{h:"What describes you best?",o:["Online fitness coach","Personal trainer (in person and online)","Nutrition coach","Something else"]},
+{h:"How much revenue do you make per month right now?",hint:"Honest answers help the most.",o:["Under €3,000","€3,000 to €5,000","€5,000 to €10,000","€10,000 to €20,000","Over €20,000"]},
+{h:"Where do you want to be in 6 months?",o:["€10,000 a month","€20,000 a month","€30,000 a month","€50,000 and more"]},
+{h:"What’s holding you back the most right now?",o:["Not enough leads","Leads don’t buy","Revenue swings a lot","No time to build it all myself"]},
+{h:"How many story views do you get on average?",hint:"It’s in your insights. A rough guess is fine.",o:["Under 300","300 to 1,000","1,000 to 3,000","Over 3,000"]},
+{h:"Once we have a clear plan with numbers: are you ready to invest in your business?",o:["Yes, if the numbers make sense","Yes, right away","No, not right now"]}],
+_c:{h:"Almost done. Where should we send your analysis?",n:"First name",e:"Email",i:"Instagram handle",np:"Max",ep:"max@example.com",ip:"@yourhandle",note:"Concept: this data is not sent, not stored and never leaves your browser.",err:"Please enter a first name and a valid email."},
+_next:"Next",_send:"Submit application",_enter:"or press <b>Enter</b>",_keys:"Press <b>A</b> to <b>E</b>",_step:"Question {i} of {n}",_check:"Checking your answers…",
+_cal:{h:"You’re a fit! Pick a time for your strategy call.",hint:"45 minutes on Zoom with Daniel. We review your funnel beforehand.",tz:"Times in your time zone (CET)",btn:"Confirm booking",pick:"Pick a day and a time"},
+_done:{h:"Your call is booked.",p:"You’ll get a confirmation shortly. Please take these 4 minutes first:",v:"Watch this before your call (4 min)",l:["Have your numbers from the last 90 days ready","Be somewhere quiet with your camera on","Think about your goal for the next 6 months"],z:"Zoom · 45 minutes · with Daniel",back:"Back to the training",note:"Concept: nothing was booked and nothing was sent."},
+_no:{h:"Thanks for being honest.",p:"Right now the programme isn’t the right fit yet. We only work with coaches where we’re sure the investment pays off fast. Watch the free training in the meantime and apply again once you’re above 5K a month.",b:"Go to the free training"},
+_wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],_mo:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],_at:"at",_uhr:""}};
+</script>
+<script src="/work/concept.js"></script>
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},step=$('#step'),bar=$('#bar'),sn=$('#sn'),back=$('#back');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function L(){return window.I18N[document.documentElement.lang==='en'?'en':'de']}
+  var A=[],i=0,contact={n:'',e:'',i:''},cal={d:-1,s:-1},screen='q';
+  var NQ=6,TOTAL=NQ+1;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function anim(){step.classList.remove('in');void step.offsetWidth;if(!reduce)step.classList.add('in')}
+  function progress(k){bar.style.width=(k/TOTAL*100)+'%';sn.textContent=k<TOTAL?L()._step.replace('{i}',k+1).replace('{n}',TOTAL):''}
+  function render(){var l=L();back.hidden=!(screen==='q'&&i>0)&&screen!=='c';
+    if(screen==='q'){var q=l._q[i];progress(i);
+      step.innerHTML='<div class="qn">'+(i+1)+'</div><h1>'+esc(q.h)+'</h1>'+(q.hint?'<p class="hint">'+esc(q.hint)+'</p>':'')+'<div class="opts">'+q.o.map(function(o,k){return '<button type="button" class="opt" data-k="'+k+'" aria-pressed="'+(A[i]===k)+'"><kbd>'+'ABCDE'[k]+'</kbd>'+esc(o)+'</button>'}).join('')+'</div><div class="act"><small>'+l._keys.replace('E','ABCDE'[q.o.length-1])+'</small></div>';
+      step.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){choose(+b.dataset.k)})})}
+    else if(screen==='c'){var c=l._c;progress(NQ);
+      step.innerHTML='<div class="qn">'+(NQ+1)+'</div><h1>'+esc(c.h)+'</h1><div class="fields"><label>'+esc(c.n)+'<input id="fn" autocomplete="off" placeholder="'+esc(c.np)+'" value="'+esc(contact.n)+'"></label><label>'+esc(c.e)+'<input id="fe" type="email" autocomplete="off" placeholder="'+esc(c.ep)+'" value="'+esc(contact.e)+'"></label><label>'+esc(c.i)+'<input id="fi" autocomplete="off" placeholder="'+esc(c.ip)+'" value="'+esc(contact.i)+'"></label></div><p class="err" id="err"></p><p class="note">'+esc(c.note)+'</p><div class="act"><button class="btn" id="send" type="button">'+esc(l._send)+' →</button><small>'+l._enter+'</small></div>';
+      ['fn','fe','fi'].forEach(function(id,k){var el=$('#'+id);el.addEventListener('input',function(){contact['nei'[k]]=el.value;$('#err').textContent=''})});
+      $('#send').addEventListener('click',submit);setTimeout(function(){var f=$('#fn');if(f)f.focus()},50)}
+    else if(screen==='check'){progress(TOTAL);step.innerHTML='<h1 style="font-size:34px">'+esc(l._check)+'</h1>'}
+    else if(screen==='cal'){var k=l._cal,days=next5();progress(TOTAL);
+      step.innerHTML='<div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><h1>'+esc(k.h)+'</h1><p class="hint">'+esc(k.hint)+'</p><div class="days">'+days.map(function(d,j){return '<button type="button" class="day" data-d="'+j+'" aria-pressed="'+(cal.d===j)+'">'+l._wd[d.getDay()]+'<b>'+d.getDate()+'</b>'+l._mo[d.getMonth()]+'</button>'}).join('')+'</div><div class="slots" id="slots"></div><p class="tz">'+esc(k.tz)+'</p><div class="act"><button class="btn" id="book" type="button" disabled>'+esc(k.btn)+' →</button><small id="pick">'+esc(k.pick)+'</small></div>';
+      step.querySelectorAll('.day').forEach(function(b){b.addEventListener('click',function(){cal.d=+b.dataset.d;cal.s=-1;step.querySelectorAll('.day').forEach(function(x){x.setAttribute('aria-pressed',x===b)});slots()})});
+      slots();$('#book').addEventListener('click',function(){if(cal.d<0||cal.s<0)return;screen='done';render();anim()})}
+    else if(screen==='done'){var dn=l._done,d=next5()[cal.d],tm=SL[cal.s];progress(TOTAL);bar.style.width='100%';
+      step.innerHTML='<div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><h1>'+esc(dn.h)+'</h1><div class="bk"><div class="d"><small>'+l._wd[d.getDay()]+'</small><b>'+d.getDate()+'</b></div><p><b>'+l._wd[d.getDay()]+', '+d.getDate()+'. '+l._mo[d.getMonth()]+' '+l._at+' '+tm+l._uhr+'</b>'+esc(dn.z)+'</p></div><p class="hint" style="margin-top:22px">'+esc(dn.p)+'</p><div class="pv"><img src="../img/vsl.webp" alt=""><i></i><span>'+esc(dn.v)+'</span></div><ul class="chk">'+dn.l.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="note">'+esc(dn.note)+'</p><div class="act"><a class="btn" href="../">'+esc(dn.back)+'</a></div>'}
+    else if(screen==='no'){var no=l._no;progress(TOTAL);
+      step.innerHTML='<h1>'+esc(no.h)+'</h1><p class="hint" style="font-size:18px;color:#c9c6bf;max-width:34em">'+esc(no.p)+'</p><div class="act"><a class="btn" href="../">'+esc(no.b)+' →</a></div>'}
+  }
+  var SL=['09:00','10:30','12:00','13:30','15:00','16:30','18:00','19:30'];
+  function next5(){var out=[],d=new Date();d.setHours(12,0,0,0);while(out.length<5){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)out.push(new Date(d))}return out}
+  function slots(){var box=$('#slots');if(!box)return;if(cal.d<0){box.innerHTML='';return}
+    box.innerHTML=SL.map(function(t,j){var taken=((cal.d*7+j*3)%5)===0;return '<button type="button" class="slot" data-s="'+j+'" '+(taken?'disabled':'')+' aria-pressed="'+(cal.s===j)+'">'+t+'</button>'}).join('');
+    box.querySelectorAll('.slot:not([disabled])').forEach(function(b){b.addEventListener('click',function(){cal.s=+b.dataset.s;box.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('#book').disabled=false;$('#pick').textContent=''})})}
+  function choose(k){A[i]=k;var b=step.querySelector('.opt[data-k="'+k+'"]');step.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',x===b)});if(b&&!reduce)b.classList.add('flash');
+    setTimeout(function(){if(i<NQ-1){i++;render();anim()}else{screen='c';render();anim()}},reduce?0:420)}
+  function submit(){var ok=contact.n.trim().length>0&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact.e.trim());if(!ok){$('#err').textContent=L()._c.err;return}
+    screen='check';render();anim();var fit=A[1]>=2&&A[5]!==2;setTimeout(function(){screen=fit?'cal':'no';render();anim()},reduce?0:1300)}
+  back.addEventListener('click',function(){if(screen==='c'){screen='q';i=NQ-1}else if(i>0)i--;render();anim()});
+  document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT'){if(e.key==='Enter'&&screen==='c'){e.preventDefault();submit()}return}
+    if(screen==='q'){var k='abcde'.indexOf(e.key.toLowerCase());if(k>=0&&k<L()._q[i].o.length)choose(k);if(e.key==='Enter'&&A[i]!=null)choose(A[i])}});
+  document.addEventListener('langchange',render);
+  render();anim();
+})();
+</script>
+</body>
+</html>

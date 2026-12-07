@@ -38,7 +38,7 @@ const VENT=[
   links:[],sites:true}
 ];
 /* the Websites popover lists every site; Lätücht joins once it is live */
-const SITES=[["Glowframe","https://glowframe.dev/",{en:"Live",de:"Live"}],["NERO","/work/nero/",{en:"Concept",de:"Konzept"}],["Aurelian","/work/aurelian/",{en:"Concept",de:"Konzept"}],["FORMWERK","/work/formwerk/",{en:"Concept",de:"Konzept"}],["Fluxboard","/work/fluxboard/",{en:"Concept",de:"Konzept"}],["Mika Rhodes","/work/mika-rhodes/",{en:"Concept",de:"Konzept"}]];
+const SITES=[["Glowframe","https://glowframe.dev/",{en:"Live",de:"Live"}],["NERO","/work/nero/",{en:"Concept",de:"Konzept"}],["Aurelian","/work/aurelian/",{en:"Concept",de:"Konzept"}],["FORMWERK","/work/formwerk/",{en:"Concept",de:"Konzept"}],["Fluxboard","/work/fluxboard/",{en:"Concept",de:"Konzept"}],["Elias Hart","/work/elias-hart/",{en:"Concept",de:"Konzept"}]];
 /* cumulative UGC earnings over 30 days (USD), read off the payout app: payouts + bonuses per day */
 const PAY=[0,0,0,0,4220].concat(Array(18).fill(4220),Array(7).fill(12361));
 const BON=[0,0,0,0,0].concat(Array(18).fill(860),Array(7).fill(950));

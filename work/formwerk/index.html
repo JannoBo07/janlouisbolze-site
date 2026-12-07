@@ -3,93 +3,170 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FORMWERK · Funnel für Fitness-Coaches (Konzept)</title>
+<title>FORMWERK · Kostenloses Training für Fitness-Coaches (Konzept)</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0c0c0c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/vsl.webp">
 <link rel="stylesheet" href="/work/fonts/fonts.css">
 <link rel="stylesheet" href="/work/concept.css">
 <link rel="stylesheet" href="/work/motion.css">
 <style>
-/* FORMWERK v2: references are sports-performance brands (Nike Training, Whoop) and the big offer
-   funnels (Acquisition.com): black & white photography, condensed type at billboard size,
-   one signal colour, numbers that move. Colour: #0c0c0c graphite, #ece9e2 chalk, #ff4a1c signal.
-   Type: Big Shoulders Display + Inter Tight. */
+/* FORMWERK v3: a VSL funnel page built like the best-converting coaching funnels: ICP callout, one promise,
+   one video, one button, proof wall, named mechanism, value stack, risk reversal, application.
+   No navigation, every section ends in the same call to action. Graphite, chalk, signal orange. */
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0c0c0c;--bg2:#141414;--chalk:#ece9e2;--mute:#8d8a84;--line:rgba(236,233,226,.1);--sig:#ff4a1c;--lsw-on:#0c0c0c;--cur:#ece9e2;--cur-ink:#0c0c0c;--cur-font:"Inter Tight"}
+:root{--bg:#0c0c0c;--bg2:#141414;--bg3:#1b1b1b;--chalk:#ece9e2;--mute:#8d8a84;--line:rgba(236,233,226,.1);--sig:#ff4a1c;--ok:#3ccf8e;--lsw-on:#0c0c0c;--cur:#ece9e2;--cur-ink:#0c0c0c;--cur-font:"Inter Tight"}
 html{background:var(--bg)}
-body{background:var(--bg);color:var(--chalk);font:400 16px/1.55 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--chalk);font:400 17px/1.6 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
+button{font-family:inherit}
 img{display:block;max-width:100%}
-.wrap{width:min(1400px,100% - 64px);margin:0 auto}
+.wrap{width:min(1240px,100% - 64px);margin:0 auto}
+.narrow{width:min(980px,100% - 48px);margin:0 auto}
 .bs{font-family:"Big Shoulders Display",Impact,sans-serif;text-transform:uppercase}
 .k{font:700 12px/1 "Inter Tight",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--sig);display:inline-flex;align-items:center;gap:10px}
 .k::before{content:"";width:10px;height:10px;background:var(--sig)}
-h2{font:900 clamp(56px,7.4vw,132px)/.86 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.005em}
+h2{font:900 clamp(48px,6.4vw,104px)/.88 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.005em}
 h2 em{font-style:normal;color:var(--sig)}
 h2 .out{color:transparent;-webkit-text-stroke:1.5px var(--chalk)}
-.lead{font-size:19px;color:#c3c0b9;max-width:31em}
-.btn{display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 28px;border-radius:2px;background:var(--sig);color:#0c0c0c;font:800 15px "Inter Tight",sans-serif;letter-spacing:.04em;text-transform:uppercase;border:0;cursor:pointer;transition:background .25s}
-.btn:hover{background:#ff6a3d}
-.btn.o{background:transparent;color:var(--chalk);border:1px solid rgba(236,233,226,.3)}
-.btn.o:hover{border-color:var(--chalk)}
-.btn svg{width:18px;height:18px}
+.lead{font-size:19px;color:#bdb9b1;max-width:36em;margin-top:22px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+mark{background:none;color:var(--chalk);position:relative;white-space:nowrap;z-index:0}
+mark::after{content:"";position:absolute;left:-.06em;right:-.06em;bottom:.06em;height:.34em;background:var(--sig);z-index:-1;transform:scaleX(var(--mk,1));transform-origin:left;transition:transform 1.1s cubic-bezier(.16,1,.3,1) .5s}
+/* the one button */
+.cta{display:inline-flex;flex-direction:column;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:74px;padding:0 40px;border-radius:4px;background:var(--sig);color:#0c0c0c;font:700 19px "Inter Tight",sans-serif;letter-spacing:.01em;border:0;cursor:pointer;box-shadow:0 0 0 0 rgba(255,74,28,.45),0 24px 50px -18px rgba(255,74,28,.7);transition:background .25s,transform .25s;animation:pulse 2.6s infinite}
+.btn:hover{background:#ff6a3d;transform:translateY(-2px)}
+.btn svg{width:22px;height:22px;flex:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,74,28,.45),0 24px 50px -18px rgba(255,74,28,.7)}70%{box-shadow:0 0 0 18px rgba(255,74,28,0),0 24px 50px -18px rgba(255,74,28,.7)}100%{box-shadow:0 0 0 0 rgba(255,74,28,0),0 24px 50px -18px rgba(255,74,28,.7)}}
+.cta small{font:500 14px "Inter Tight";color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.cta small span{display:inline-flex;align-items:center;gap:7px}
+.cta small span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
 /* preloader */
-#pre{background:var(--bg);display:grid;place-items:center}
+#pre{background:#0c0c0c;display:grid;place-items:center}
 .pre-w{font:900 clamp(70px,13vw,220px)/.8 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
 .pre-w span{color:var(--sig)}
 .pre-n{position:absolute;right:32px;bottom:24px;font:900 64px/1 "Big Shoulders Display",sans-serif;color:var(--sig)}
-.pre-l{position:absolute;left:32px;bottom:34px;font:700 12px "Inter Tight";letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.pre-b{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--sig)}
-/* nav */
-.cbar{position:relative;z-index:60}
-.nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 32px;transition:transform .5s cubic-bezier(.16,1,.3,1),background .4s}
-.nav.sc{background:rgba(12,12,12,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.nav.hide{transform:translateY(-110%)}
-.logo{font:900 30px/1 "Big Shoulders Display",sans-serif;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
-.logo i{width:14px;height:14px;background:var(--sig)}
-.links{display:flex;gap:30px;font:600 13px "Inter Tight";letter-spacing:.1em;text-transform:uppercase;color:#bdbab3}
-.links a:hover{color:var(--chalk)}
-.nr{display:flex;gap:14px;align-items:center}
-.nr .lsw{color:var(--chalk)}
-.nr .btn{height:44px;padding:0 20px;font-size:13px}
+.pre-b{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--sig)}
+/* top: callout + slim header, no navigation */
+.call{background:var(--sig);color:#0c0c0c;text-align:center;font:700 14px/1.35 "Inter Tight";letter-spacing:.02em;padding:11px 20px}
+.call b{font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 32px}
+.logo{font:900 26px/1 "Big Shoulders Display",sans-serif;letter-spacing:.02em}
+.logo span{color:var(--sig)}
+.top .lsw{color:var(--chalk);border-color:rgba(236,233,226,.25)}
 /* hero */
-.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;align-items:flex-end}
-.hbg{position:absolute;inset:0}
-.hbg img{width:100%;height:100%;object-fit:cover;object-position:30% 40%;filter:grayscale(1) contrast(1.15) brightness(.55)}
-.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,12,12,.92) 22%,rgba(12,12,12,.35) 60%,rgba(12,12,12,.6)),linear-gradient(0deg,#0c0c0c 0%,transparent 40%)}
-.plate{position:absolute;right:-10vw;top:50%;width:min(56vw,900px);aspect-ratio:1;transform:translateY(-50%);z-index:1}
-.plate canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
-.hin{position:relative;z-index:2;width:min(1400px,100% - 64px);margin:0 auto;padding:140px 0 54px}
-.h1a{font:900 clamp(110px,19vw,330px)/.78 "Big Shoulders Display",Impact,sans-serif;letter-spacing:-.02em;margin-top:22px;display:flex;align-items:center;gap:.08em}
-.h1a .ar{color:var(--sig);font-weight:800;font-size:.62em;transform:translateY(-.04em)}
-.h1b{font:900 clamp(40px,5.6vw,98px)/.9 "Big Shoulders Display",sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px var(--chalk);margin-top:10px}
-.hrow{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:36px}
-.hrow p{font-size:19px;color:#c9c6bf;max-width:30em}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.trust{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font:600 13px "Inter Tight";letter-spacing:.06em;text-transform:uppercase;color:#a7a49d}
-.trust span{display:flex;gap:10px;align-items:center}
-.trust span::before{content:"";width:6px;height:6px;background:var(--sig)}
-/* marquee */
-.mq{background:var(--sig);color:#0c0c0c;overflow:hidden;transform:rotate(-1.4deg);margin:40px -20px;border-top:2px solid #0c0c0c;border-bottom:2px solid #0c0c0c}
-.mq>div{display:flex;width:max-content;will-change:transform}
-.mq span{display:flex;align-items:center;gap:40px;padding:18px 40px 18px 0;font:900 46px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;white-space:nowrap}
-.mq span::after{content:"";width:16px;height:16px;background:#0c0c0c;transform:rotate(45deg)}
-/* statement */
-.state{padding:160px 0 120px}
-.strike{font:900 clamp(56px,8vw,148px)/.88 "Big Shoulders Display",sans-serif;text-transform:uppercase;color:#4b4945}
+.hero{text-align:center;padding:22px 0 40px;position:relative}
+.hero::before{content:"";position:absolute;left:50%;top:-80px;width:1100px;height:700px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(255,74,28,.16),transparent 70%);pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(236,233,226,.18);border-radius:999px;padding:8px 16px 8px 10px;font:600 13px "Inter Tight";letter-spacing:.04em;color:#cfcbc3;background:rgba(255,255,255,.03)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#ff2d2d;box-shadow:0 0 0 0 rgba(255,45,45,.6);animation:live 1.6s infinite}
+@keyframes live{70%{box-shadow:0 0 0 8px rgba(255,45,45,0)}100%{box-shadow:0 0 0 0 rgba(255,45,45,0)}}
+.hero h1{font:900 clamp(42px,4.2vw,62px)/.92 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.002em;max-width:20em;margin:20px auto 16px;position:relative}
+.hero .sub{font-size:clamp(16px,1.3vw,18px);color:#c4c0b8;max-width:44em;margin:0 auto}
+.hero .sub b{color:var(--chalk)}
+/* the video */
+.vsl{position:relative;width:min(900px,100% - 40px,(100svh - 400px)*16/9);margin:28px auto 0;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;cursor:pointer;box-shadow:0 0 0 1px rgba(236,233,226,.12),0 60px 120px -40px rgba(0,0,0,.9),0 0 80px -20px rgba(255,74,28,.25)}
+.vsl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 40%;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.vsl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 55%,rgba(0,0,0,.75));pointer-events:none}
+.snd{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:14px;background:rgba(12,12,12,.72);border:1px solid rgba(236,233,226,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:22px 30px;border-radius:12px;text-align:center;transition:opacity .4s,transform .4s}
+.snd svg{width:46px;height:46px;color:var(--sig)}
+.snd b{font:800 18px "Inter Tight"}
+.snd span{font-size:13px;color:#b0aca4}
+.vsl.on .snd{opacity:0;transform:translate(-50%,-50%) scale(.94);pointer-events:none}
+.cap{position:absolute;left:50%;bottom:58px;z-index:3;transform:translateX(-50%);width:max-content;max-width:86%;text-align:center;font:700 clamp(15px,1.8vw,24px)/1.3 "Inter Tight";padding:6px 14px;background:rgba(0,0,0,.72);border-radius:4px;opacity:0;transition:opacity .3s}
+.cap.on{opacity:1}
+.cap em{font-style:normal;color:#ffd24a}
+.vbar{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 16px 14px;display:flex;align-items:center;gap:14px;font:600 12px "Geist Mono",monospace;color:#cfcbc3}
+.vbar .tr{flex:1;height:4px;background:rgba(255,255,255,.2);border-radius:4px;position:relative}
+.vbar .tr i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--sig);border-radius:4px}
+.vbar .tr s{position:absolute;top:-3px;width:2px;height:10px;background:rgba(255,255,255,.5)}
+.vnote{position:absolute;right:14px;top:14px;z-index:3;font:600 11px "Geist Mono",monospace;letter-spacing:.06em;color:#cfcbc3;background:rgba(0,0,0,.55);padding:5px 9px;border-radius:4px;opacity:0;transition:opacity .4s}
+.vsl.on .vnote{opacity:1}
+.chap{width:min(900px,100% - 40px);margin:14px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chap button{background:var(--bg2);border:1px solid var(--line);color:#a9a59d;text-align:left;padding:12px 14px;border-radius:6px;cursor:pointer;font:600 13px/1.3 "Inter Tight";transition:border-color .3s,color .3s,background .3s}
+.chap button b{display:block;font:600 11px "Geist Mono",monospace;color:var(--mute);margin-bottom:4px}
+.chap button.on{border-color:rgba(255,74,28,.6);color:var(--chalk);background:#1a1310}
+.hcta{margin-top:40px}
+.trust{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px;font-size:14px;color:#b7b3ab}
+.av{display:flex}
+.av span{width:34px;height:34px;border-radius:50%;margin-left:-9px;border:2px solid var(--bg);display:grid;place-items:center;font:800 12px "Inter Tight";color:#0c0c0c}
+.av span:first-child{margin-left:0}
+/* wins ticker */
+.tick{margin-top:70px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;overflow:hidden;white-space:nowrap}
+.tick>div{display:inline-flex;gap:46px;padding-right:46px}
+.tick span{display:inline-flex;align-items:center;gap:12px;font:600 15px "Inter Tight";color:#cfcbc3}
+.tick span b{font:900 22px/1 "Big Shoulders Display";color:var(--chalk);letter-spacing:.01em}
+.tick span i{font-style:normal;color:var(--ok);font-weight:700}
+/* proof wall */
+.proof{padding:130px 0 60px}
+.wall{columns:3;column-gap:18px;margin-top:60px}
+.wc{break-inside:avoid;margin-bottom:18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative;overflow:hidden}
+.wc .hd{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.wc .hd .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:800 14px "Inter Tight";flex:none}
+.wc .hd b{color:var(--chalk);font-weight:700}
+.pay .amt{font:900 46px/1 "Big Shoulders Display";margin-top:14px;color:var(--ok)}
+.pay p{font-size:13px;color:var(--mute);margin-top:6px}
+.chat{display:grid;gap:8px;margin-top:14px}
+.chat .m{max-width:88%;padding:10px 13px;border-radius:16px 16px 16px 4px;background:#262626;font-size:15px;line-height:1.4}
+.chat .m.me{justify-self:end;border-radius:16px 16px 4px 16px;background:var(--sig);color:#0c0c0c;font-weight:600}
+.chat small{font-size:11px;color:var(--mute)}
+.qt{font:600 19px/1.4 "Inter Tight";margin-top:12px}
+.qt::before{content:"„";color:var(--sig);font:900 40px/0 "Big Shoulders Display";vertical-align:-.3em;margin-right:2px}
+.who{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:13px;color:var(--mute)}
+.who b{display:block;color:var(--chalk);font-size:14px}
+.who .r{margin-left:auto;font:800 13px "Inter Tight";color:var(--ok);text-align:right}
+.ini{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 14px "Inter Tight";color:#0c0c0c;flex:none}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:16px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars i{width:100%;background:#2a2a2a;border-radius:4px 4px 0 0;display:block}
+.bars div:last-child i{background:var(--sig)}
+.bars span{font:600 11px "Geist Mono",monospace;color:var(--mute)}
+.big2{font:900 54px/1 "Big Shoulders Display";margin-top:12px}
+.big2 s{color:#5a5853;text-decoration-thickness:3px;margin-right:12px;font-size:.6em}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+.cal span{height:26px;border-radius:5px;background:#232323}
+.cal span.b{background:rgba(255,74,28,.85)}
+.wnote{font-size:12px;color:#6c6a65;margin-top:10px}
+/* problem */
+.prob{padding:110px 0 40px}
+.pl{list-style:none;display:grid;gap:14px;margin-top:44px}
+.pl li{display:flex;gap:18px;align-items:flex-start;padding:22px 24px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;font-size:19px;line-height:1.45}
+.pl li::before{content:"✕";flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,74,28,.14);color:var(--sig);display:grid;place-items:center;font:800 14px "Inter Tight";margin-top:1px}
+.strike{margin-top:110px;font:900 clamp(56px,8vw,148px)/.88 "Big Shoulders Display",sans-serif;text-transform:uppercase;color:#4b4945}
 .strike div{position:relative;width:max-content;max-width:100%}
 .strike div::after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.09em;background:var(--sig);transform:scaleX(var(--s,0));transform-origin:left}
-.state h2{margin-top:70px}
-/* stack story */
+.reframe{margin-top:60px}
+/* mechanism */
+.mech{padding:140px 0 120px}
+.pipe{position:relative;margin-top:70px}
+.pipe svg{position:absolute;left:0;right:0;top:62px;width:100%;height:40px;overflow:visible;pointer-events:none}
+.pipe svg path{fill:none;stroke:#2a2a2a;stroke-width:2}
+.pipe svg path.fl{stroke:var(--sig);stroke-dasharray:6 10;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.stg{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.sg{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px 20px;position:relative}
+.sg .no{display:flex;justify-content:space-between;align-items:center}
+.sg .no b{width:44px;height:44px;border-radius:50%;background:var(--bg);border:2px solid var(--sig);display:grid;place-items:center;font:900 22px "Big Shoulders Display";color:var(--sig)}
+.sg .no span{font:600 11px "Geist Mono",monospace;color:var(--mute)}
+.sg h3{font:900 30px/.95 "Big Shoulders Display";text-transform:uppercase;margin-top:22px}
+.sg p{font-size:14.5px;color:#a9a59d;margin-top:8px}
+.sg .n{margin-top:18px;padding-top:14px;border-top:1px dashed rgba(236,233,226,.14);font:900 34px/1 "Big Shoulders Display";font-variant-numeric:tabular-nums}
+.sg .n small{display:block;font:600 11px "Inter Tight";letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.sg.last{background:linear-gradient(180deg,#24140f,var(--bg2));border-color:rgba(255,74,28,.45)}
+.sg.last .n{color:var(--sig)}
+.pnote{font-size:12px;color:#6c6a65;margin-top:18px}
+/* case: 3D stacks */
 #stack{position:relative;height:440vh}
 .sstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(80% 80% at 50% 100%,#1a1a1a,#0c0c0c 70%)}
 .sstage canvas{position:absolute;inset:0;width:100%;height:100%}
-.shud{position:absolute;left:32px;top:110px;z-index:2}
-.shud .k{margin-bottom:18px}
+.shud{position:absolute;left:32px;top:90px;z-index:2}
+.shud .k{margin-bottom:14px}
+.shud .nm{font:700 15px "Inter Tight";color:#c9c6bf;margin-bottom:16px}
 .shud b{display:block;font:900 clamp(80px,11vw,190px)/.8 "Big Shoulders Display",sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .shud span{display:block;margin-top:12px;font:600 13px "Inter Tight";letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.sch{position:absolute;right:32px;bottom:64px;z-index:2;width:min(440px,40vw)}
+.sch{position:absolute;right:32px;bottom:64px;z-index:2;width:min(440px,40vw);height:200px}
 .sch div{position:absolute;right:0;bottom:0;width:100%;opacity:0}
 .sch small{font:700 12px "Inter Tight";letter-spacing:.16em;text-transform:uppercase;color:var(--sig)}
 .sch h3{font:900 54px/.9 "Big Shoulders Display",sans-serif;text-transform:uppercase;margin:12px 0 12px}
@@ -98,10 +175,9 @@ h2 .out{color:transparent;-webkit-text-stroke:1.5px var(--chalk)}
 .months i{height:3px;background:var(--line);position:relative;overflow:hidden;display:block}
 .months i s{position:absolute;inset:0;background:var(--sig);transform:scaleX(0);transform-origin:left}
 .months span{display:block;margin-top:8px;font:600 11px "Inter Tight";letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.sdisc{position:absolute;left:32px;bottom:58px;z-index:2;font-size:12px;color:#6c6a65}
 /* calculator */
-.calc{padding:150px 0 130px}
-.cg{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;margin-top:70px}
+.calc{padding:150px 0 110px}
+.cg{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;margin-top:60px}
 .sl{padding:24px 0;border-top:1px solid var(--line)}
 .sl:last-of-type{border-bottom:1px solid var(--line)}
 .sl label{display:flex;justify-content:space-between;align-items:baseline;font:600 14px "Inter Tight";color:#c9c6bf;margin-bottom:16px;letter-spacing:.02em}
@@ -109,10 +185,11 @@ h2 .out{color:transparent;-webkit-text-stroke:1.5px var(--chalk)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:linear-gradient(90deg,var(--sig) var(--p,50%),#2b2b2b var(--p,50%));outline:none;cursor:pointer;border-radius:0}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;background:var(--chalk);border:5px solid var(--sig);border-radius:0;transform:rotate(45deg)}
 input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--chalk);border:4px solid var(--sig);border-radius:0}
-.fun{background:var(--bg2);border:1px solid var(--line);padding:34px}
+input[type=range]:focus-visible{outline:2px solid var(--sig);outline-offset:8px}
+.fun{background:var(--bg2);border:1px solid var(--line);padding:34px;border-radius:12px}
 .fs{display:grid;grid-template-columns:130px 1fr auto;gap:18px;align-items:center;padding:12px 0}
 .fs span{font:600 12.5px "Inter Tight";letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.fs .bar{height:44px;background:#1d1d1d;position:relative;overflow:hidden}
+.fs .bar{height:44px;background:#1d1d1d;position:relative;overflow:hidden;border-radius:4px}
 .fs .bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#5b1a0b,var(--sig));transition:width .7s cubic-bezier(.16,1,.3,1)}
 .fs b{font:900 34px/1 "Big Shoulders Display",sans-serif;min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
 .res{margin-top:26px;padding-top:26px;border-top:1px dashed rgba(236,233,226,.18);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
@@ -120,134 +197,188 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--chal
 .res .big{font:900 clamp(72px,8vw,128px)/.85 "Big Shoulders Display",sans-serif;color:var(--sig);margin-top:10px;font-variant-numeric:tabular-nums}
 .res .yr{text-align:right}.res .yr b{font:900 44px/1 "Big Shoulders Display",sans-serif}
 .disc{font-size:12px;color:#6c6a65;margin-top:16px}
-/* method */
-.meth{padding:120px 0}
-.mg{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:70px}
-.mph{position:sticky;top:90px;height:calc(100vh - 140px);overflow:hidden}
-.mph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);opacity:0;transition:opacity .9s,transform 1.4s cubic-bezier(.16,1,.3,1);transform:scale(1.08)}
-.mph img.on{opacity:1;transform:none}
-.mph .rec{position:absolute;left:20px;top:20px;z-index:2;display:flex;align-items:center;gap:8px;font:700 12px "Inter Tight";letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.6);padding:8px 12px}
-.mph .rec i{width:8px;height:8px;border-radius:50%;background:var(--sig);animation:blink 1.4s infinite}
-@keyframes blink{50%{opacity:.2}}
-.ms{min-height:70vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);opacity:.35;transition:opacity .5s}
-.ms.on{opacity:1}
-.ms small{font:700 12px "Inter Tight";letter-spacing:.16em;text-transform:uppercase;color:var(--sig)}
-.ms h3{font:900 clamp(60px,6vw,104px)/.85 "Big Shoulders Display",sans-serif;text-transform:uppercase;margin:16px 0 16px}
-.ms p{color:#c3c0b9;font-size:18px;max-width:30em}
-.ms ul{list-style:none;margin-top:22px;display:grid;gap:10px}
-.ms li{display:flex;gap:12px;color:#d6d3cc}
-.ms li::before{content:"";flex:none;width:12px;height:2px;margin-top:11px;background:var(--sig)}
-/* deliverables */
-.dl{padding:120px 0}
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:70px}
-.bento div{background:var(--bg);padding:38px 34px;position:relative;overflow:hidden;min-height:250px}
-.bento div::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(255,74,28,.13),transparent 45%);opacity:0;transition:opacity .3s}
-.bento div:hover::before{opacity:1}
-.bento b{font:900 64px/1 "Big Shoulders Display",sans-serif;color:transparent;-webkit-text-stroke:1px #4b4945}
-.bento h4{font:800 21px "Inter Tight";margin:20px 0 8px;letter-spacing:-.01em}
-.bento p{color:#a7a49d;font-size:15px}
+/* value stack + guarantee */
+.offer{padding:130px 0 110px;background:linear-gradient(180deg,var(--bg),#100c0a 40%,var(--bg))}
+.stack2{margin-top:56px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg2)}
+.row{display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line)}
+.row .ck{width:30px;height:30px;border-radius:50%;background:rgba(60,207,142,.14);color:var(--ok);display:grid;place-items:center;font:800 14px "Inter Tight"}
+.row h3{font:700 19px "Inter Tight"}
+.row p{font-size:14.5px;color:#a19d95;margin-top:2px}
+.row .v{font:900 26px "Big Shoulders Display";color:#a19d95;white-space:nowrap}
+.row.bonus{background:#17120f}
+.row.bonus h3 span{font:800 11px "Inter Tight";letter-spacing:.1em;color:#0c0c0c;background:#ffd24a;padding:3px 8px;border-radius:3px;margin-right:8px;vertical-align:2px}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px;flex-wrap:wrap}
+.tot div small{display:block;font:700 12px "Inter Tight";letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.tot .tv{font:900 64px/1 "Big Shoulders Display";color:#5a5853;text-decoration:line-through;text-decoration-color:var(--sig);text-decoration-thickness:4px}
+.tot p{max-width:28em;color:#c9c6bf}
+.guar{display:grid;grid-template-columns:360px 1fr;gap:56px;align-items:center;margin-top:90px;border:1px solid rgba(255,74,28,.35);border-radius:16px;padding:40px;background:radial-gradient(60% 90% at 0% 50%,rgba(255,74,28,.12),transparent 70%)}
+.seal{position:relative;width:100%;aspect-ratio:1}
+.seal canvas{position:absolute;inset:-10%;width:120%;height:120%}
+.guar h3{font:900 clamp(40px,4.4vw,72px)/.9 "Big Shoulders Display";text-transform:uppercase}
+.guar h3 em{font-style:normal;color:var(--sig)}
+.guar p{font-size:19px;color:#c9c6bf;margin-top:18px;max-width:30em}
+.guar p b{color:var(--chalk)}
 /* fit */
-.fit{padding:40px 0 120px}
-.fg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:60px}
-.fg>div{border:1px solid var(--line);padding:40px;background:var(--bg2)}
-.fg>div.y{border-color:rgba(255,74,28,.5);background:linear-gradient(180deg,rgba(255,74,28,.08),transparent 55%),var(--bg2)}
-.fg h3{font:900 44px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;margin-bottom:22px}
-.fg ul{list-style:none;display:grid;gap:14px}
-.fg li{display:flex;gap:14px;color:#d6d3cc;font-size:17px}
-.fg li::before{flex:none;width:24px;height:24px;display:grid;place-items:center;font-weight:800;font-size:13px}
-.fg .y li::before{content:"✓";background:var(--sig);color:#0c0c0c}
-.fg .n li::before{content:"✕";background:#2a2a2a;color:#8d8a84}
+.fit{padding:120px 0}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
+.fg>div{border:1px solid var(--line);border-radius:14px;padding:34px;background:var(--bg2)}
+.fg h3{font:900 34px "Big Shoulders Display";text-transform:uppercase}
+.fg ul{list-style:none;display:grid;gap:14px;margin-top:22px;font-size:17px}
+.fg li{display:flex;gap:14px}
+.fg li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 13px "Inter Tight";background:rgba(60,207,142,.14);color:var(--ok)}
+.fg .no li::before{content:"✕";background:rgba(255,74,28,.14);color:var(--sig)}
+/* founder */
+.fd{padding:40px 0 120px}
+.fdg{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.fdg .ph{border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#1a1a1a}
+.fdg .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.fdg p{font-size:19px;color:#c9c6bf;margin-top:18px}
+.fdg p b{color:var(--chalk)}
+.sig{font:italic 600 34px "Fraunces",serif;color:var(--chalk);margin-top:26px}
+.sig small{display:block;font:500 13px "Inter Tight";font-style:normal;color:var(--mute);margin-top:4px}
 /* faq */
-.fq{padding:40px 0 140px;display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
-.acc{border-top:1px solid var(--line)}
+.faq{padding:60px 0 120px}
+.acc{border-top:1px solid var(--line);margin-top:50px}
 .acc>div{border-bottom:1px solid var(--line)}
-.acc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;color:var(--chalk);padding:26px 0;text-align:left;cursor:pointer;font:800 20px "Inter Tight";letter-spacing:-.01em}
+.acc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;color:var(--chalk);padding:26px 0;text-align:left;cursor:pointer;font:700 20px "Inter Tight";letter-spacing:-.01em}
 .acc button::after{content:"+";font:900 30px/1 "Big Shoulders Display";color:var(--sig);transition:transform .35s}
 .acc button[aria-expanded="true"]::after{transform:rotate(45deg)}
 .acc .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1)}
 .acc button[aria-expanded="true"]+.ans{grid-template-rows:1fr}
-.acc .ans p{overflow:hidden;color:#a7a49d;max-width:40em}
+.acc .ans p{overflow:hidden;color:#a7a49d;max-width:44em}
 .acc button[aria-expanded="true"]+.ans p{padding-bottom:26px}
-/* apply */
-.apply{position:relative;padding:150px 0;background:var(--sig);color:#0c0c0c;overflow:hidden}
-.apply h2{color:#0c0c0c}
-.apply .k{color:#0c0c0c}.apply .k::before{background:#0c0c0c}
-.ag{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:end}
-.apply .lead{color:#2a1208}
-.apply form{background:#0c0c0c;color:var(--chalk);padding:36px;display:grid;gap:16px}
-.apply label{display:block;font:700 12px "Inter Tight";letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
-.apply input,.apply select{width:100%;height:56px;background:#161616;border:1px solid #2a2a2a;color:var(--chalk);font:500 16px "Inter Tight";padding:0 16px;outline:none;border-radius:0;transition:border-color .25s}
-.apply input:focus,.apply select:focus{border-color:var(--sig)}
-.apply .btn{justify-content:center}
-.cnote{font-size:13px;color:var(--sig)}
-.steps3{display:flex;gap:28px;margin-top:34px;font:800 14px "Inter Tight";letter-spacing:.06em;text-transform:uppercase}
-.steps3 span{display:flex;gap:10px;align-items:center}
-.steps3 b{display:grid;place-items:center;width:30px;height:30px;background:#0c0c0c;color:var(--sig);font:900 18px "Big Shoulders Display"}
-.foot{padding:60px 0 26px;overflow:hidden}
-.fwm{font:900 23vw/.76 "Big Shoulders Display",sans-serif;text-transform:uppercase;text-align:center;letter-spacing:-.02em;overflow:hidden;margin:0 -2vw}
-.fwm span{display:inline-block}
-.fmeta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:30px;font:600 12px "Inter Tight";letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.fmeta a{text-decoration:underline;text-underline-offset:3px}
+/* final call to action */
+.fin{position:relative;padding:150px 0 130px;text-align:center;overflow:hidden;border-top:1px solid var(--line)}
+.fin::before{content:"";position:absolute;inset:0;background:url(img/athlete.webp) center/cover;filter:grayscale(1);opacity:.16}
+.fin::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 60%,transparent,var(--bg) 80%)}
+.fin>*{position:relative;z-index:1}
+.cap2{width:min(460px,100%);margin:34px auto 44px;text-align:left}
+.cap2 div{display:flex;justify-content:space-between;font:700 14px "Inter Tight";margin-bottom:10px}
+.cap2 div span{color:var(--sig)}
+.cap2 i{display:block;height:10px;border-radius:10px;background:#262626;overflow:hidden}
+.cap2 i s{display:block;height:100%;width:75%;background:repeating-linear-gradient(-45deg,var(--sig) 0 10px,#ff6a3d 10px 20px);border-radius:10px;animation:mv 1s linear infinite;background-size:28px 28px}
+@keyframes mv{to{background-position:28px 0}}
+.foot{padding:30px 32px 110px;font-size:12px;color:#6c6a65;line-height:1.6;max-width:1100px;margin:0 auto;text-align:center}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+/* sticky bar */
+.sb{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(12,12,12,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 20px;display:flex;justify-content:center;align-items:center;gap:22px;transform:translateY(110%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.sb.on{transform:none}
+.sb span{font:600 14px "Inter Tight";color:#c9c6bf}
+.sb span b{color:var(--sig)}
+.sb a{background:var(--sig);color:#0c0c0c;font:700 15px "Inter Tight";padding:13px 22px;border-radius:4px;white-space:nowrap}
 @media (max-width:980px){
-  .wrap,.hin{width:calc(100% - 40px)}
-  .links{display:none}.nav{padding:14px 20px}
-  .plate{right:-42vw;top:20%;width:100vw;opacity:.3;transform:none}
-  .h1a{font-size:23vw}.h1b{font-size:11vw}
-  .hrow{grid-template-columns:1fr;gap:20px}
-  .shud{left:20px;top:90px}.sch{left:20px;right:20px;width:auto;bottom:70px}.months{left:20px;right:20px}.months span{font-size:0}.sdisc{display:none}
-  .cg,.mg,.fg,.fq,.ag{grid-template-columns:1fr;gap:40px}
-  .mph{position:relative;top:0;height:60vh}
-  .ms{min-height:0;padding:44px 0;opacity:1}
-  .bento{grid-template-columns:1fr}
+  .wrap{width:calc(100% - 40px)}
+  .top{padding:18px 20px}
+  .wall{columns:2}
+  .stg{grid-template-columns:1fr 1fr}.pipe svg{display:none}.sg.last{grid-column:span 2}
+  .shud{left:20px;top:80px}.sch{left:20px;right:20px;width:auto;bottom:70px}.months{left:20px;right:20px}.months span{font-size:0}
+  .cg,.fg,.fdg,.guar{grid-template-columns:1fr;gap:36px}
+  .seal{width:min(320px,80%);margin:0 auto}
+  .chap{grid-template-columns:1fr 1fr}
 }
-@media (max-width:560px){.nr .btn{display:none}.cta{flex-direction:column}.cta .btn{width:100%;justify-content:center}.fs{grid-template-columns:90px 1fr auto;gap:10px}.fs b{font-size:26px}.fun,.apply form{padding:22px}.steps3{flex-direction:column;gap:14px}.mq span{font-size:32px}}
+@media (max-width:600px){
+  .call{font-size:12.5px}
+  .hero h1{font-size:44px}
+  .vsl{width:calc(100% - 24px);border-radius:8px}.chap{width:calc(100% - 24px)}
+  .snd{padding:12px 16px;gap:8px}.snd svg{width:28px;height:28px}.snd b{font-size:14px}.snd span{display:none}
+  .vsl:not(.on) .cap{display:none}
+  .cap{bottom:44px;font-size:14px}
+  .btn{min-height:64px;padding:0 22px;font-size:16px;width:100%}.cta{width:100%;padding:0 20px}
+  .wall{columns:1}
+  .stg{grid-template-columns:1fr}.sg.last{grid-column:auto}
+  .row{grid-template-columns:36px 1fr;padding:18px}.row .v{grid-column:2;font-size:20px}
+  .fs{grid-template-columns:90px 1fr auto;gap:10px}.fs b{font-size:26px}.fun{padding:22px}
+  .guar{padding:26px}.fg>div{padding:24px}
+  .sb span{display:none}.sb a{flex:1;text-align:center}
+  .trust{flex-direction:column;gap:8px}
+}
 </style>
 </head>
 <body>
-<div id="pre" data-out="up"><div class="pre-w" data-pre-fade>FORM<span>WERK</span></div><span class="pre-l" data-pre-fade data-i="pre">Funnel für Fitness-Coaches</span><span class="pre-n" data-pre-count>000</span><i class="pre-b" data-pre-bar></i></div>
+<div id="pre" data-out="up"><div class="pre-w" data-pre-fade>Form<span>werk</span></div><span class="pre-n" data-pre-count>000</span><i class="pre-b" data-pre-bar></i></div>
 <div class="cbar"><span class="dot"></span><span data-ih="bar">Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Firma</span><a href="/work/" data-i="more">Mehr Projekte</a></div>
-<header class="nav" id="nav">
-  <a class="logo" href="#"><i></i>FORMWERK</a>
-  <nav class="links"><a href="#stack" data-i="n1">Ergebnis</a><a href="#rechner" data-i="n2">Rechner</a><a href="#methode" data-i="n3">Methode</a><a href="#faq">FAQ</a></nav>
-  <div class="nr"><div class="lsw" role="group" aria-label="Sprache"><button type="button" data-lang="de"><span>DE</span></button><button type="button" data-lang="en"><span>EN</span></button></div><a class="btn" href="#bewerben" data-magnetic=".25"><span data-magnetic-inner data-i="cta">Bewerben</span></a></div>
-</header>
+<div class="call" data-ih="callout"><b>Achtung Fitness-Coaches:</b> Nur für Coaches, die bereits 5.000 bis 20.000 € im Monat machen</div>
+<header class="top"><span class="logo">FORM<span>WERK</span></span><div class="lsw" role="group" aria-label="Sprache"><button type="button" data-lang="de"><span>DE</span></button><button type="button" data-lang="en"><span>EN</span></button></div></header>
 
 <main>
-<header class="hero">
-  <div class="hbg"><img src="img/athlete.webp" alt="" data-parallax=".2"></div>
-  <div class="plate"><canvas id="pcv" aria-hidden="true" data-cursor="Drehen"></canvas></div>
-  <div class="hin">
-    <span class="k" data-intro data-i="eyebrow">Für Fitness-Coaches mit 5 bis 20K im Monat</span>
-    <div class="h1a" data-intro><span>10K</span><span class="ar">→</span><span>30K</span></div>
-    <div class="h1b" data-intro data-i="h1b">Ohne mehr Content.</div>
-    <div class="hrow">
-      <p data-intro data-i="sub">Wir bauen den Funnel, der aus Followern Bewerber macht. Du coachst. Das System verkauft.</p>
-      <div class="cta" data-intro><a class="btn" href="#bewerben" data-magnetic><span data-magnetic-inner data-i="cta1">Kostenlose Analyse</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn o" href="#rechner" data-i="cta2">Funnel durchrechnen</a></div>
+<section class="hero">
+  <span class="pill" data-intro><i></i><span data-i="pill">Kostenloses Video-Training · 11 Minuten</span></span>
+  <h1 data-intro data-ih="h1">In 90 Tagen von 10K auf 30K&nbsp;€ im Monat, <mark>ohne mehr Content</mark> zu posten</h1>
+  <p class="sub" data-intro data-ih="sub">Das Funnel-System, mit dem Fitness-Coaches <b>jede Woche 8 bis 15 qualifizierte Bewerbungen</b> bekommen. Schau dir das Video ganz an, bevor du dich bewirbst.</p>
+  <div class="vsl" id="vsl" role="button" tabindex="0" aria-label="Video abspielen" data-cursor="Play" data-intro>
+    <img src="img/vsl.webp" alt="Daniel, Gründer von FORMWERK, spricht in die Kamera" data-ia="alt:valt">
+    <div class="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><b data-i="snd">Dein Video läuft bereits</b><span data-i="snd2">Klicke hier, um den Ton einzuschalten</span></div>
+    <div class="cap" id="cap"></div>
+    <span class="vnote" data-i="vnote">Konzept · hier läuft dein VSL</span>
+    <div class="vbar"><span id="vt">00:00</span><div class="tr"><i id="vp"></i><s style="left:20.3%"></s><s style="left:52.6%"></s><s style="left:82%"></s></div><span>11:02</span></div>
+  </div>
+  <div class="chap" id="chap">
+    <button type="button" data-t="0"><b>00:00</b><span data-i="ch1">Warum mehr Content nicht hilft</span></button>
+    <button type="button" data-t="134"><b>02:14</b><span data-i="ch2">Die 4-Stufen-Pipeline</span></button>
+    <button type="button" data-t="348"><b>05:48</b><span data-i="ch3">Drei Fallbeispiele mit Zahlen</span></button>
+    <button type="button" data-t="542"><b>09:02</b><span data-i="ch4">Wie wir das für dich bauen</span></button>
+  </div>
+  <div class="hcta" data-reveal>
+    <div class="cta"><a class="btn" href="bewerbung/" data-magnetic=".15"><span data-magnetic-inner data-i="cta">Kostenloses Erstgespräch sichern</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <small><span data-i="c1">Bewerbung in 2 Minuten</span><span data-i="c2">Nur 4 neue Coaches im Januar</span></small></div>
+    <div class="trust"><div class="av"><span style="background:#ff4a1c">J</span><span style="background:#ece9e2">L</span><span style="background:#ffd24a">M</span><span style="background:#3ccf8e">F</span><span style="background:#9a958c">T</span></div><span data-ih="trust">Über <b>110 Fitness-Coaches</b> betreut</span></div>
+  </div>
+  <div class="tick" data-marquee="60"><div>
+    <span><b>J. Richter</b> 8,4K → 21,7K € <i data-i="tk1">in 74 Tagen</i></span><span><b>L. Neumann</b> 6,1K → 17,9K € <i data-i="tk2">in 61 Tagen</i></span><span><b>M. Sander</b> 11K → 32,4K € <i data-i="tk3">in 88 Tagen</i></span><span><b>F. Kraus</b> 4,9K → 14,2K € <i data-i="tk4">in 52 Tagen</i></span><span><b>T. Wolf</b> 12,3K → 29,8K € <i data-i="tk5">in 90 Tagen</i></span></div></div>
+</section>
+
+<section class="proof wrap" id="proof">
+  <div class="center"><span class="k" data-i="pr_k">Ergebnisse</span><h2 style="margin-top:20px" data-split data-ih="pr_h">Was passiert, wenn<br><em>das System läuft.</em></h2></div>
+  <div class="wall" data-stagger>
+    <div class="wc pay"><div class="hd"><span class="ic" style="background:rgba(60,207,142,.15);color:#3ccf8e">€</span><div><b data-i="w1t">Zahlung eingegangen</b> · <span data-i="w1s">vor 2 Min.</span></div></div><div class="amt">+3.000,00 €</div><p data-i="w1p">Coaching 12 Wochen · Einmalzahlung</p></div>
+    <div class="wc"><div class="hd"><span class="ini" style="background:#ffd24a">F</span><div><b>Felix K.</b><br><span data-i="w2s">Online-Fitnesscoach</span></div></div><div class="chat"><div class="m me" data-i="w2a">4 Calls morgen. Alle über die Bewerbung. Bro, was passiert hier 😅</div><div class="m" data-i="w2b">Das ist die Story-Sequenz von Montag. Läuft genau wie geplant.</div><small data-i="w2c">Di, 21:14</small></div></div>
+    <div class="wc"><div class="hd"><span class="ic" style="background:rgba(255,74,28,.15);color:#ff4a1c">↗</span><b data-i="w3t">Umsatz pro Monat</b></div><div class="bars"><div><i style="height:30%"></i><span>Aug</span></div><div><i style="height:36%"></i><span>Sep</span></div><div><i style="height:62%"></i><span>Okt</span></div><div><i style="height:96%"></i><span>Nov</span></div></div><div class="big2"><s>8.900 €</s>27.940 €</div></div>
+    <div class="wc"><p class="qt" data-i="w4">Drei Jahre lang nie über 9K. Im zweiten Monat mit dem Funnel waren es 19.800 €, und ich hab weniger gepostet als vorher.</p><div class="who"><span class="ini" style="background:#ff4a1c">J</span><div><b>Jonas R.</b><span data-i="w4s">Online-Fitnesscoach</span></div><span class="r">8,4K → 21,7K</span></div></div>
+    <div class="wc"><div class="hd"><span class="ic" style="background:rgba(255,74,28,.15);color:#ff4a1c">▦</span><div><b data-i="w5t">Diese Woche: 11 Calls gebucht</b></div></div><div class="cal"><span class="b"></span><span></span><span class="b"></span><span class="b"></span><span></span><span class="b"></span><span class="b"></span><span></span><span class="b"></span><span class="b"></span><span></span><span class="b"></span><span class="b"></span><span class="b"></span><span></span></div></div>
+    <div class="wc"><div class="hd"><span class="ini" style="background:#3ccf8e">L</span><div><b>Lea N.</b><br><span data-i="w6s">Ernährungscoach</span></div></div><div class="chat"><div class="m me" data-i="w6a">Erste Bewerbung 40 Minuten nach dem Launch 🙏</div><small data-i="w6c">Fr, 18:02</small></div></div>
+    <div class="wc pay"><div class="hd"><span class="ic" style="background:rgba(60,207,142,.15);color:#3ccf8e">€</span><div><b data-i="w1t">Zahlung eingegangen</b> · <span data-i="w7s">heute</span></div></div><div class="amt">+1.800,00 €</div><p data-i="w7p">Ratenzahlung 1 von 3</p></div>
+    <div class="wc"><p class="qt" data-i="w8">Das Beste: Ich schreibe niemandem mehr hinterher. Die Leute kommen vorqualifiziert in den Call und wissen schon, was es kostet.</p><div class="who"><span class="ini" style="background:#ece9e2">M</span><div><b>Marco S.</b><span data-i="w8s">Personal Trainer, online</span></div><span class="r">11K → 32,4K</span></div></div>
+    <div class="wc"><div class="hd"><span class="ic" style="background:rgba(255,210,74,.15);color:#ffd24a">%</span><b data-i="w9t">Abschlussquote im Call</b></div><div class="big2"><s>18 %</s>41 %</div><p class="wnote" data-i="w9p">Weil nur noch qualifizierte Bewerber im Kalender landen.</p></div>
+  </div>
+  <p class="wnote center" data-i="wdisc">Fiktive Beispiele dieses Konzepts: Namen, Nachrichten und Zahlen sind erfunden.</p>
+</section>
+
+<section class="prob">
+  <div class="narrow">
+    <span class="k" data-i="p_k">Ehrlich gesagt</span>
+    <h2 style="margin-top:20px" data-split data-ih="p_h">Kommt dir das<br><em>bekannt vor?</em></h2>
+    <ul class="pl" data-stagger data-ih="pl"><li>Du postest jeden Tag, aber in deinen DMs ist es still.</li><li>Die Leads, die kommen, fragen zuerst nach dem Preis und sind dann weg.</li><li>Ein Monat 14K, der nächste 6K. Planen kannst du so nichts.</li><li>Du hast schon Kurse gekauft und sitzt trotzdem allein mit Canva und Automationen da.</li></ul>
+    <div class="strike" id="strike"><div data-i="s1">Mehr Reels.</div><div data-i="s2">Mehr Stories.</div><div data-i="s3">Mehr DMs.</div></div>
+    <h2 class="reframe" data-split data-ih="p_h2">Dein Engpass ist nicht dein Content.<br><em>Es ist das, was danach passiert.</em></h2>
+  </div>
+</section>
+
+<section class="mech wrap" id="pipeline">
+  <span class="k" data-i="m_k">Die Methode</span>
+  <h2 style="margin-top:20px" data-split data-ih="m_h">Die FORMWERK-<br><em>Pipeline.</em></h2>
+  <p class="lead" data-reveal data-i="m_p">Vier Stufen zwischen deinem Content und deinem Kalender. Wir bauen jede davon fertig und messen, wo Leute abspringen.</p>
+  <div class="pipe" id="pipe">
+    <svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M60 20H940"/><path class="fl" d="M60 20H940"/></svg>
+    <div class="stg">
+      <div class="sg"><div class="no"><b>1</b><span data-i="sg1s">Reichweite</span></div><h3 data-i="sg1h">Content</h3><p data-i="sg1p">Dein Content bleibt, wie er ist. Wir sorgen nur dafür, dass Profilbesuche nicht verpuffen.</p><div class="n"><span data-count="12000">12.000</span><small data-i="sg1n">Profilbesuche</small></div></div>
+      <div class="sg"><div class="no"><b>2</b><span data-i="sg2s">Vertrauen</span></div><h3 data-i="sg2h">Story-Sequenz</h3><p data-i="sg2p">Sieben Tage Stories mit Ziel: Einwände klären, Ergebnisse zeigen, Neugier auf das Video wecken.</p><div class="n"><span data-count="1900">1.900</span><small data-i="sg2n">aktive Story-Viewer</small></div></div>
+      <div class="sg"><div class="no"><b>3</b><span data-i="sg3s">Verkauf</span></div><h3 data-i="sg3h">VSL</h3><p data-i="sg3p">Ein Video, das dein Angebot erklärt, bevor du sprichst. Wir schreiben das Skript und schneiden es.</p><div class="n"><span data-count="640">640</span><small data-i="sg3n">Video-Views</small></div></div>
+      <div class="sg"><div class="no"><b>4</b><span data-i="sg4s">Filter</span></div><h3 data-i="sg4h">Bewerbung</h3><p data-i="sg4p">Sechs Fragen trennen Interessenten von Käufern. Nur die Richtigen landen in deinem Kalender.</p><div class="n"><span data-count="96">96</span><small data-i="sg4n">Bewerbungen</small></div></div>
+      <div class="sg last"><div class="no"><b>✓</b><span data-i="sg5s">Ergebnis</span></div><h3 data-i="sg5h">Neue Kunden</h3><p data-i="sg5p">Du führst nur noch Calls mit Leuten, die schon wissen, was sie wollen und was es kostet.</p><div class="n"><span data-count="14">14</span><small data-i="sg5n">Kunden pro Monat</small></div></div>
     </div>
-    <div class="trust" data-intro><span data-i="t1">Bewerbung in 2 Minuten</span><span data-i="t2">Prognose vor dem Start</span><span data-i="t3">Max. 4 neue Coaches pro Monat</span></div>
   </div>
-</header>
-
-<div class="mq" data-marquee="70" aria-hidden="true"><div><span>Reps</span><span>Sets</span><span>Sales</span><span data-i="mq1">System statt Zufall</span><span data-i="mq2">Bewerber statt DMs</span></div></div>
-
-<section class="state">
-  <div class="wrap">
-    <span class="k" data-i="pa_k">Das Problem</span>
-    <div class="strike" id="strike" style="margin-top:30px"><div data-i="s1">Mehr Reels.</div><div data-i="s2">Mehr Stories.</div><div data-i="s3">Mehr DMs.</div></div>
-    <h2 data-split data-ih="pa_h">Dein Engpass ist nicht dein Content.<br><em>Es ist dein Funnel.</em></h2>
-  </div>
+  <p class="pnote" data-i="pnote">Beispielzahlen für einen Coach mit 12.000 Profilbesuchen im Monat.</p>
 </section>
 
 <section id="stack">
   <div class="sstage">
     <canvas id="scv" aria-label="Umsatz-Stapel als 3D-Grafik"></canvas>
-    <div class="shud"><span class="k" data-i="st_k">Beispielverlauf</span><b id="rev">10.000 €</b><span data-i="st_u">Umsatz pro Monat</span></div>
+    <div class="shud"><span class="k" data-i="st_k">Fallbeispiel</span><div class="nm" data-i="st_n">Max, 27 · Online-Fitnesscoach</div><b id="rev">10.000 €</b><span data-i="st_u">Umsatz pro Monat</span></div>
     <div class="sch" id="sch">
-      <div><small data-i="m1k">Monat 1</small><h3 data-i="m1h">Analyse</h3><p data-i="m1p">Wir finden den Engpass in deinem Funnel und rechnen dir vorher aus, was er dich kostet.</p></div>
-      <div><small data-i="m2k">Monat 2</small><h3 data-i="m2h">Funnel live</h3><p data-i="m2p">VSL, Bewerbungsseite und Story-Sequenzen. Fertig gebaut, nicht als Kurs.</p></div>
-      <div><small data-i="m3k">Monat 3 bis 6</small><h3 data-i="m3h">Skalieren</h3><p data-i="m3p">Jede Woche ein Engpass weniger. Jede Stufe in Zahlen sichtbar.</p></div>
+      <div><small data-i="m1k">Monat 1</small><h3 data-i="m1h">Analyse</h3><p data-i="m1p">Engpass gefunden: 70 % der Profilbesucher sahen nie ein Angebot. Prognose vor dem Start: 24 bis 31K.</p></div>
+      <div><small data-i="m2k">Monat 2</small><h3 data-i="m2h">Funnel live</h3><p data-i="m2p">VSL gedreht, Bewerbungsseite und Story-Sequenz live. 23 Bewerbungen im ersten Monat.</p></div>
+      <div><small data-i="m3k">Monat 3 bis 6</small><h3 data-i="m3h">Skalieren</h3><p data-i="m3p">Jede Woche ein Test. Abschlussquote von 19 auf 38 %, Umsatz von 10K auf 30,2K.</p></div>
     </div>
-    <p class="sdisc" data-i="st_d">Illustrativer Beispielverlauf, keine Umsatzgarantie.</p>
     <div class="months" id="months"><div><i><s></s></i><span data-i="mo1">Monat 1</span></div><div><i><s></s></i><span data-i="mo2">Monat 2</span></div><div><i><s></s></i><span data-i="mo3">Monat 3</span></div><div><i><s></s></i><span data-i="mo4">Monat 4</span></div><div><i><s></s></i><span data-i="mo5">Monat 5</span></div><div><i><s></s></i><span data-i="mo6">Monat 6</span></div></div>
   </div>
 </section>
@@ -255,7 +386,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--chal
 <section class="calc" id="rechner">
   <div class="wrap">
     <span class="k" data-i="ca_k">Funnel-Rechner</span>
-    <h2 data-split data-ih="ca_h" style="margin-top:22px">Rechne deinen Funnel.<br><span class="out">In 20 Sekunden.</span></h2>
+    <h2 data-split data-ih="ca_h" style="margin-top:20px">Was dein Funnel<br><em>bringen kann.</em></h2>
     <div class="cg">
       <div data-reveal>
         <div class="sl"><label for="r1"><span data-i="r1">Profilbesuche pro Monat</span><output id="o1"></output></label><input id="r1" type="range" min="2000" max="60000" step="1000" value="8000"></div>
@@ -263,7 +394,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--chal
         <div class="sl"><label for="r3"><span data-i="r3">Abschlussquote im Gespräch</span><output id="o3"></output></label><input id="r3" type="range" min="10" max="50" step="1" value="25"></div>
         <div class="sl"><label for="r4"><span data-i="r4">Preis deines Coachings</span><output id="o4"></output></label><input id="r4" type="range" min="500" max="5000" step="100" value="1500"></div>
       </div>
-      <div class="fun" data-reveal data-delay=".1">
+      <div class="fun" data-reveal>
         <div class="fs"><span data-i="f1">Profilbesuche</span><div class="bar"><i id="b1"></i></div><b id="v1"></b></div>
         <div class="fs"><span data-i="f2">Bewerbungen</span><div class="bar"><i id="b2"></i></div><b id="v2"></b></div>
         <div class="fs"><span data-i="f3">Gespräche</span><div class="bar"><i id="b3"></i></div><b id="v3"></b></div>
@@ -275,100 +406,104 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--chal
   </div>
 </section>
 
-<section class="meth" id="methode">
-  <div class="wrap">
-    <span class="k" data-i="me_k">Die Methode</span>
-    <h2 data-split data-ih="me_h" style="margin-top:22px">Drei Phasen.<br><span class="out">Wie ein Trainingsplan.</span></h2>
-    <div class="mg">
-      <div class="mph" id="mph"><img class="on" src="img/coach.webp" alt="Coach filmt Content im Gym" loading="lazy"><img src="img/laptop.webp" alt="Coach wertet Zahlen am Laptop aus" loading="lazy"><img src="img/chalk.webp" alt="Hände mit Kreide an der Hantelstange" loading="lazy"><span class="rec"><i></i>REC · VSL Take 3</span></div>
-      <div>
-        <div class="ms" data-ms="0"><small data-i="w1">Woche 1</small><h3 data-i="ph1">Analyse</h3><p data-i="ph1p">Audit von Profil, Stories und Angebot. Zahlen aus deinen letzten 90 Tagen. Eine Prognose, bevor du einen Euro zahlst.</p><ul data-ih="ph1l"><li>Engpass-Analyse in 48 Stunden</li><li>Umsatzprognose mit drei Szenarien</li><li>Klare Empfehlung: passt oder passt nicht</li></ul></div>
-        <div class="ms" data-ms="1"><small data-i="w2">Woche 2 bis 4</small><h3 data-i="ph2">Build</h3><p data-i="ph2p">Wir schreiben, drehen mit dir und bauen. Am Ende steht ein Funnel, der ohne dich verkauft.</p><ul data-ih="ph2l"><li>VSL-Skript, Dreh-Briefing &amp; Schnitt</li><li>Bewerbungsseite mit Qualifizierung</li><li>Automationen bis in deinen Kalender</li></ul></div>
-        <div class="ms" data-ms="2"><small data-i="w3">Ab Woche 5</small><h3 data-i="ph3">Skalieren</h3><p data-i="ph3p">Jede Woche ein Call, ein Hebel, ein Test. Du siehst jede Stufe live im Dashboard.</p><ul data-ih="ph3l"><li>Wöchentlicher Zahlen-Call</li><li>Tests an Hook, VSL &amp; Seite</li><li>Live-Dashboard für jede Funnel-Stufe</li></ul></div>
-      </div>
+<section class="offer" id="angebot">
+  <div class="narrow">
+    <div class="center"><span class="k" data-i="o_k">Das Angebot</span><h2 style="margin-top:20px" data-split data-ih="o_h">Alles gebaut.<br><em>Nichts zum Selbermachen.</em></h2></div>
+    <div class="stack2">
+      <div class="row"><span class="ck">✓</span><div><h3 data-i="v1h">VSL: Skript, Dreh-Briefing und Schnitt</h3><p data-i="v1p">Ein Video in deinem Look, das dein Angebot erklärt und Einwände vorher klärt.</p></div><span class="v" data-i="v1v">Wert 3.500 €</span></div>
+      <div class="row"><span class="ck">✓</span><div><h3 data-i="v2h">Bewerbungsseite mit Qualifizierung</h3><p data-i="v2p">Sechs Fragen, automatische Auswertung, nur passende Leads im Kalender.</p></div><span class="v" data-i="v2v">Wert 2.500 €</span></div>
+      <div class="row"><span class="ck">✓</span><div><h3 data-i="v3h">7-Tage-Story-Sequenzen</h3><p data-i="v3p">Skripte und Vorlagen, die aus Story-Viewern Bewerber machen.</p></div><span class="v" data-i="v3v">Wert 1.500 €</span></div>
+      <div class="row"><span class="ck">✓</span><div><h3 data-i="v4h">CRM, Automationen und No-Show-Schutz</h3><p data-i="v4p">Erinnerungen, Follow-ups und Vorab-Videos laufen von allein.</p></div><span class="v" data-i="v4v">Wert 2.000 €</span></div>
+      <div class="row"><span class="ck">✓</span><div><h3 data-i="v5h">Setter- und Closing-Skripte</h3><p data-i="v5p">Der Gesprächsleitfaden, mit dem unsere Coaches 30 bis 40 % abschließen.</p></div><span class="v" data-i="v5v">Wert 1.500 €</span></div>
+      <div class="row"><span class="ck">✓</span><div><h3 data-i="v6h">12 Wochen Optimierung</h3><p data-i="v6p">Jede Woche ein Zahlen-Call, ein Engpass, ein Test.</p></div><span class="v" data-i="v6v">Wert 4.000 €</span></div>
+      <div class="row bonus"><span class="ck">✓</span><div><h3 data-ih="v7h"><span>BONUS</span>Live-Dashboard für jede Funnel-Stufe</h3><p data-i="v7p">Du siehst jeden Tag, wo Leute abspringen. Ohne Tabellen.</p></div><span class="v" data-i="v7v">Wert 1.000 €</span></div>
+      <div class="tot"><div><small data-i="tot1">Gesamtwert</small><div class="tv">16.000 €</div></div><p data-i="tot2">Deine Investition besprechen wir im Erstgespräch, wenn wir deine Zahlen kennen. Ratenzahlung ist möglich.</p></div>
     </div>
-  </div>
-</section>
-
-<section class="dl">
-  <div class="wrap">
-    <span class="k" data-i="dl_k">Was du bekommst</span>
-    <h2 data-split data-ih="dl_h" style="margin-top:22px">Alles gebaut.<br><span class="out">Nichts zum Selbermachen.</span></h2>
-    <div class="bento" id="bento" data-stagger>
-      <div><b>01</b><h4 data-i="d1h">VSL inklusive Schnitt</h4><p data-i="d1p">Skript, Dreh-Briefing und fertiger Schnitt in deinem Look.</p></div>
-      <div><b>02</b><h4 data-i="d2h">Bewerbungsseite</h4><p data-i="d2p">Qualifiziert vor, damit nur die Richtigen in deinen Kalender kommen.</p></div>
-      <div><b>03</b><h4 data-i="d3h">Story-Sequenzen</h4><p data-i="d3p">Sieben Tage Stories, die Interesse in Bewerbungen drehen.</p></div>
-      <div><b>04</b><h4 data-i="d4h">CRM &amp; Automationen</h4><p data-i="d4p">Erinnerungen, Follow-ups und No-Show-Schutz laufen von allein.</p></div>
-      <div><b>05</b><h4 data-i="d5h">Live-Dashboard</h4><p data-i="d5p">Jede Funnel-Stufe in Echtzeit, ohne Tabellen.</p></div>
-      <div><b>06</b><h4 data-i="d6h">Wöchentlicher Call</h4><p data-i="d6p">30 Minuten, Zahlen auf den Tisch, ein Hebel pro Woche.</p></div>
+    <div class="guar" id="guar">
+      <div class="seal"><canvas id="pcv" aria-hidden="true"></canvas></div>
+      <div><span class="k" data-i="g_k">Risiko liegt bei uns</span><h3 style="margin-top:18px" data-ih="g_h">Die 90-Tage-<br><em>Garantie.</em></h3><p data-ih="g_p">Wenn du nach 90 Tagen nicht <b>mindestens 10 qualifizierte Bewerbungen im Monat</b> bekommst, arbeiten wir kostenlos weiter, bis es so ist. Ohne Kleingedrucktes.</p></div>
     </div>
+    <div class="center" style="margin-top:70px" data-reveal><div class="cta"><a class="btn" href="bewerbung/"><span data-i="cta">Kostenloses Erstgespräch sichern</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small><span data-i="c1">Bewerbung in 2 Minuten</span><span data-i="c2">Nur 4 neue Coaches im Januar</span></small></div></div>
   </div>
 </section>
 
 <section class="fit">
   <div class="wrap">
-    <span class="k" data-i="fi_k">Ehrlich gesagt</span>
-    <h2 data-split data-ih="fi_h" style="margin-top:22px">Für wen<br><em>das passt.</em></h2>
-    <div class="fg">
-      <div class="y" data-reveal><h3 data-i="fy">Für dich, wenn</h3><ul data-ih="fyl"><li>du bereits 5 bis 20K im Monat machst</li><li>dein Coaching nachweislich Ergebnisse liefert</li><li>du bereit bist, ein Video aufzunehmen</li><li>du Zahlen sehen willst statt Bauchgefühl</li></ul></div>
-      <div class="n" data-reveal data-delay=".1"><h3 data-i="fn">Nicht für dich, wenn</h3><ul data-ih="fnl"><li>du gerade erst startest</li><li>du schnelles Geld ohne Angebot suchst</li><li>du keine Zeit für Kundengespräche hast</li><li>du alles selbst bauen willst</li></ul></div>
+    <div class="center"><span class="k" data-i="fi_k">Ehrlich gesagt</span><h2 style="margin-top:20px" data-split data-ih="fi_h">Für wen<br><em>das passt.</em></h2></div>
+    <div class="fg"><div data-reveal><h3 data-i="fy">Für dich, wenn</h3><ul data-ih="fyl"><li>du bereits 5 bis 20K im Monat machst</li><li>dein Coaching nachweislich Ergebnisse liefert</li><li>du bereit bist, einmal ein Video aufzunehmen</li><li>du Entscheidungen nach Zahlen triffst, nicht nach Gefühl</li></ul></div>
+      <div class="no" data-reveal><h3 data-i="fn">Nicht für dich, wenn</h3><ul data-ih="fnl"><li>du gerade erst startest und noch keine Kunden hattest</li><li>du schnelles Geld ohne echtes Angebot suchst</li><li>du keine Zeit für Kundengespräche hast</li><li>du lieber alles selbst bauen willst</li></ul></div></div>
+  </div>
+</section>
+
+<section class="fd">
+  <div class="wrap fdg">
+    <div class="ph" data-img><img src="img/founder.webp" alt="Daniel, Gründer von FORMWERK" data-ia="alt:dalt" loading="lazy"></div>
+    <div><span class="k" data-i="d_k">Warum es FORMWERK gibt</span><h2 style="margin-top:20px" data-split data-ih="d_h">Ich war<br><em>selbst Coach.</em></h2>
+      <p data-reveal data-ih="d_p1">Vier Jahre lang hab ich jeden Tag gepostet, in DMs verkauft und bei 9K im Monat festgehangen. Mein Coaching war gut. <b>Mein System war keins.</b></p>
+      <p data-reveal data-ih="d_p2">Als ich den Funnel gebaut hatte, hat sich mein Umsatz in fünf Monaten verdreifacht, bei weniger Content. Heute bauen wir genau dieses System für andere Coaches, fertig statt als Kurs.</p>
+      <div class="sig" data-reveal>Daniel Brück<small data-i="d_s">Gründer, FORMWERK</small></div></div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="narrow">
+    <div class="center"><span class="k">FAQ</span><h2 style="margin-top:20px" data-split data-ih="q_h">Fragen, die<br><em>jeder stellt.</em></h2></div>
+    <div class="acc" data-acc>
+      <div><button aria-expanded="true" data-i="q1">Was kostet das?</button><div class="ans"><p data-i="a1">Das hängt von deinem Engpass ab. Im Erstgespräch rechnen wir mit deinen echten Zahlen und du bekommst ein festes Angebot. Ratenzahlung ist möglich.</p></div></div>
+      <div><button aria-expanded="false" data-i="q2">Wie viel Zeit muss ich investieren?</button><div class="ans"><p data-i="a2">Rund drei Stunden für den VSL-Dreh und 30 Minuten pro Woche für den Zahlen-Call. Den Rest bauen wir.</p></div></div>
+      <div><button aria-expanded="false" data-i="q3">Ich habe nur 5.000 Follower. Funktioniert das?</button><div class="ans"><p data-i="a3">Ja, wenn deine Audience aktiv ist. Wichtiger als Follower sind Story-Views. Ab rund 300 Story-Views pro Tag rechnet sich der Funnel.</p></div></div>
+      <div><button aria-expanded="false" data-i="q4">Was, wenn es bei mir nicht funktioniert?</button><div class="ans"><p data-i="a4">Dann greift die 90-Tage-Garantie: Wir arbeiten kostenlos weiter, bis du mindestens 10 qualifizierte Bewerbungen im Monat bekommst.</p></div></div>
+      <div><button aria-expanded="false" data-i="q5">Muss ich Werbung schalten?</button><div class="ans"><p data-i="a5">Nein. Wir starten mit deiner organischen Reichweite. Ads sind ein optionaler zweiter Schritt, wenn der Funnel nachweislich konvertiert.</p></div></div>
+      <div><button aria-expanded="false" data-i="q6">Gehört der Funnel danach mir?</button><div class="ans"><p data-i="a6">Ja. Seite, Video, Automationen und Daten gehören dir, auch wenn wir nicht weiter zusammenarbeiten.</p></div></div>
     </div>
   </div>
 </section>
 
-<section class="wrap fq" id="faq">
-  <div><span class="k">FAQ</span><h2 data-split data-ih="q_h" style="margin-top:22px">Fragen, die<br><em>jeder stellt.</em></h2></div>
-  <div class="acc" data-acc>
-    <div><button aria-expanded="true" data-i="q1">Wie schnell kommen die ersten Bewerbungen?</button><div class="ans"><p data-i="a1">Der Funnel steht nach rund vier Wochen. Erste Bewerbungen kommen in der Regel in der Woche nach dem Launch.</p></div></div>
-    <div><button aria-expanded="false" data-i="q2">Muss ich mehr Content machen?</button><div class="ans"><p data-i="a2">Nein. Wir arbeiten mit deiner aktuellen Reichweite und machen mehr aus denselben Profilbesuchen.</p></div></div>
-    <div><button aria-expanded="false" data-i="q3">Was kostet das?</button><div class="ans"><p data-i="a3">Das hängt von deinem Engpass ab. Du bekommst den Preis nach der Analyse, zusammen mit der Prognose.</p></div></div>
-    <div><button aria-expanded="false" data-i="q4">Gehört der Funnel danach mir?</button><div class="ans"><p data-i="a4">Ja. Seite, Video, Automationen und Daten gehören dir, auch wenn wir nicht weiter zusammenarbeiten.</p></div></div>
-  </div>
-</section>
-
-<section class="apply" id="bewerben">
-  <div class="wrap ag">
-    <div><span class="k" data-i="ap_k">Bewerbung</span><h2 data-split data-ih="ap_h" style="margin-top:22px">Kostenlose Analyse.<br>2 Minuten.</h2><p class="lead" data-reveal data-i="ap_p" style="margin-top:22px">Wir schauen uns deinen Funnel an und melden uns mit einer ehrlichen Prognose. Wenn es nicht passt, sagen wir es dir.</p>
-      <div class="steps3"><span><b>1</b><span data-i="ap1">Drei Fragen</span></span><span><b>2</b><span data-i="ap2">Analyse in 48 h</span></span><span><b>3</b><span data-i="ap3">20-Min-Call</span></span></div></div>
-    <form data-concept data-reveal>
-      <div><label for="a1" data-i="fl1">Dein Name</label><input id="a1" type="text" autocomplete="off"></div>
-      <div><label for="a2" data-i="fl2">Instagram-Handle</label><input id="a2" type="text" placeholder="@" autocomplete="off"></div>
-      <div><label for="a3" data-i="fl3">Aktueller Monatsumsatz</label><select id="a3"><option data-i="o1">unter 5K</option><option data-i="o2">5 bis 10K</option><option data-i="o3">10 bis 20K</option><option data-i="o4">über 20K</option></select></div>
-      <button class="btn" type="submit" data-magnetic=".15"><span data-magnetic-inner data-i="fsend">Analyse anfragen</span></button>
-      <p class="cnote" hidden data-i="cnote">Konzeptseite: Diese Bewerbung wird nicht gesendet und nicht gespeichert.</p>
-    </form>
-  </div>
+<section class="fin">
+  <span class="k" data-i="fin_k">Letzter Schritt</span>
+  <h2 style="margin:20px auto 0;max-width:12em" data-split data-ih="fin_h">Bewirb dich für ein<br><em>kostenloses Erstgespräch.</em></h2>
+  <p class="lead" data-reveal data-i="fin_p">Wir schauen uns deinen Funnel vorher an. Im Call bekommst du eine ehrliche Prognose, auch wenn wir nicht zusammenarbeiten.</p>
+  <div class="cap2" data-reveal><div><b data-i="cp1">Plätze im Januar</b><span data-i="cp2">3 von 4 vergeben</span></div><i><s></s></i></div>
+  <div class="cta" data-reveal><a class="btn" href="bewerbung/" data-magnetic=".15"><span data-magnetic-inner data-i="cta">Kostenloses Erstgespräch sichern</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small><span data-i="c1">Bewerbung in 2 Minuten</span><span data-i="c3">Kostenlos und unverbindlich</span></small></div>
 </section>
 </main>
-<footer class="foot">
-  <div class="fwm" aria-hidden="true"><span id="fwm">FORMWERK</span></div>
-  <div class="wrap fmeta"><span data-ih="foot">Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Fotos KI-generiert · alle Zahlen Beispielwerte</span><span><a href="/impressum" data-i="imp">Impressum</a> · <a href="/datenschutz" data-i="priv">Datenschutz</a></span></div>
-</footer>
+<footer class="foot"><p data-ih="foot">Konzeptprojekt · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · FORMWERK ist eine fiktive Marke. Alle Personen, Nachrichten, Zahlen und Ergebnisse auf dieser Seite sind erfundene Beispiele und keine Erfolgsversprechen. Fotos KI-generiert.</p><p style="margin-top:8px"><a href="/impressum" data-i="imp">Impressum</a> · <a href="/datenschutz" data-i="priv">Datenschutz</a></p></footer>
+<div class="sb" id="sb"><span data-ih="sb">Januar: <b>nur noch 1 Platz frei</b></span><a href="bewerbung/" data-i="sbc">Erstgespräch sichern</a></div>
 
 <script>
 window.I18N={
-de:{_title:"FORMWERK · Funnel für Fitness-Coaches (Konzept)",pre:"Funnel für Fitness-Coaches",bar:'Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Firma',more:"Mehr Projekte",n1:"Ergebnis",n2:"Rechner",n3:"Methode",cta:"Bewerben",
-eyebrow:"Für Fitness-Coaches mit 5 bis 20K im Monat",h1b:"Ohne mehr Content.",sub:"Wir bauen den Funnel, der aus Followern Bewerber macht. Du coachst. Das System verkauft.",cta1:"Kostenlose Analyse",cta2:"Funnel durchrechnen",t1:"Bewerbung in 2 Minuten",t2:"Prognose vor dem Start",t3:"Max. 4 neue Coaches pro Monat",mq1:"System statt Zufall",mq2:"Bewerber statt DMs",
-pa_k:"Das Problem",s1:"Mehr Reels.",s2:"Mehr Stories.",s3:"Mehr DMs.",pa_h:'Dein Engpass ist nicht dein Content.<br><em>Es ist dein Funnel.</em>',
-st_k:"Beispielverlauf",st_u:"Umsatz pro Monat",m1k:"Monat 1",m1h:"Analyse",m1p:"Wir finden den Engpass in deinem Funnel und rechnen dir vorher aus, was er dich kostet.",m2k:"Monat 2",m2h:"Funnel live",m2p:"VSL, Bewerbungsseite und Story-Sequenzen. Fertig gebaut, nicht als Kurs.",m3k:"Monat 3 bis 6",m3h:"Skalieren",m3p:"Jede Woche ein Engpass weniger. Jede Stufe in Zahlen sichtbar.",st_d:"Illustrativer Beispielverlauf, keine Umsatzgarantie.",mo1:"Monat 1",mo2:"Monat 2",mo3:"Monat 3",mo4:"Monat 4",mo5:"Monat 5",mo6:"Monat 6",
-ca_k:"Funnel-Rechner",ca_h:'Rechne deinen Funnel.<br><span class="out">In 20 Sekunden.</span>',r1:"Profilbesuche pro Monat",r2:"Bewerbungsrate",r3:"Abschlussquote im Gespräch",r4:"Preis deines Coachings",f1:"Profilbesuche",f2:"Bewerbungen",f3:"Gespräche",f4:"Neue Kunden",mo:"Umsatz pro Monat",yr:"Aufs Jahr",disc:"Beispielrechnung: 60 % der Bewerber bekommen ein Gespräch. Keine Umsatzgarantie.",
-me_k:"Die Methode",me_h:'Drei Phasen.<br><span class="out">Wie ein Trainingsplan.</span>',w1:"Woche 1",ph1:"Analyse",ph1p:"Audit von Profil, Stories und Angebot. Zahlen aus deinen letzten 90 Tagen. Eine Prognose, bevor du einen Euro zahlst.",ph1l:"<li>Engpass-Analyse in 48 Stunden</li><li>Umsatzprognose mit drei Szenarien</li><li>Klare Empfehlung: passt oder passt nicht</li>",w2:"Woche 2 bis 4",ph2:"Build",ph2p:"Wir schreiben, drehen mit dir und bauen. Am Ende steht ein Funnel, der ohne dich verkauft.",ph2l:"<li>VSL-Skript, Dreh-Briefing &amp; Schnitt</li><li>Bewerbungsseite mit Qualifizierung</li><li>Automationen bis in deinen Kalender</li>",w3:"Ab Woche 5",ph3:"Skalieren",ph3p:"Jede Woche ein Call, ein Hebel, ein Test. Du siehst jede Stufe live im Dashboard.",ph3l:"<li>Wöchentlicher Zahlen-Call</li><li>Tests an Hook, VSL &amp; Seite</li><li>Live-Dashboard für jede Funnel-Stufe</li>",
-dl_k:"Was du bekommst",dl_h:'Alles gebaut.<br><span class="out">Nichts zum Selbermachen.</span>',d1h:"VSL inklusive Schnitt",d1p:"Skript, Dreh-Briefing und fertiger Schnitt in deinem Look.",d2h:"Bewerbungsseite",d2p:"Qualifiziert vor, damit nur die Richtigen in deinen Kalender kommen.",d3h:"Story-Sequenzen",d3p:"Sieben Tage Stories, die Interesse in Bewerbungen drehen.",d4h:"CRM & Automationen",d4p:"Erinnerungen, Follow-ups und No-Show-Schutz laufen von allein.",d5h:"Live-Dashboard",d5p:"Jede Funnel-Stufe in Echtzeit, ohne Tabellen.",d6h:"Wöchentlicher Call",d6p:"30 Minuten, Zahlen auf den Tisch, ein Hebel pro Woche.",
-fi_k:"Ehrlich gesagt",fi_h:'Für wen<br><em>das passt.</em>',fy:"Für dich, wenn",fyl:"<li>du bereits 5 bis 20K im Monat machst</li><li>dein Coaching nachweislich Ergebnisse liefert</li><li>du bereit bist, ein Video aufzunehmen</li><li>du Zahlen sehen willst statt Bauchgefühl</li>",fn:"Nicht für dich, wenn",fnl:"<li>du gerade erst startest</li><li>du schnelles Geld ohne Angebot suchst</li><li>du keine Zeit für Kundengespräche hast</li><li>du alles selbst bauen willst</li>",
-q_h:'Fragen, die<br><em>jeder stellt.</em>',q1:"Wie schnell kommen die ersten Bewerbungen?",a1:"Der Funnel steht nach rund vier Wochen. Erste Bewerbungen kommen in der Regel in der Woche nach dem Launch.",q2:"Muss ich mehr Content machen?",a2:"Nein. Wir arbeiten mit deiner aktuellen Reichweite und machen mehr aus denselben Profilbesuchen.",q3:"Was kostet das?",a3:"Das hängt von deinem Engpass ab. Du bekommst den Preis nach der Analyse, zusammen mit der Prognose.",q4:"Gehört der Funnel danach mir?",a4:"Ja. Seite, Video, Automationen und Daten gehören dir, auch wenn wir nicht weiter zusammenarbeiten.",
-ap_k:"Bewerbung",ap_h:"Kostenlose Analyse.<br>2 Minuten.",ap_p:"Wir schauen uns deinen Funnel an und melden uns mit einer ehrlichen Prognose. Wenn es nicht passt, sagen wir es dir.",ap1:"Drei Fragen",ap2:"Analyse in 48 h",ap3:"20-Min-Call",fl1:"Dein Name",fl2:"Instagram-Handle",fl3:"Aktueller Monatsumsatz",o1:"unter 5K",o2:"5 bis 10K",o3:"10 bis 20K",o4:"über 20K",fsend:"Analyse anfragen",cnote:"Konzeptseite: Diese Bewerbung wird nicht gesendet und nicht gespeichert.",
-foot:'Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Fotos KI-generiert · alle Zahlen Beispielwerte',imp:"Impressum",priv:"Datenschutz"},
-en:{_title:"FORMWERK · Funnels for fitness coaches (concept)",pre:"Funnels for fitness coaches",bar:'Concept project by <b>Jan-Louis Bolze</b> · fictional brand, not a real company',more:"More projects",n1:"Result",n2:"Calculator",n3:"Method",cta:"Apply",
-eyebrow:"For fitness coaches making 5 to 20K a month",h1b:"Without more content.",sub:"We build the funnel that turns followers into applicants. You coach. The system sells.",cta1:"Free analysis",cta2:"Run your numbers",t1:"Apply in 2 minutes",t2:"Forecast before you start",t3:"Max. 4 new coaches per month",mq1:"System over luck",mq2:"Applicants over DMs",
-pa_k:"The problem",s1:"More reels.",s2:"More stories.",s3:"More DMs.",pa_h:'Your bottleneck isn’t your content.<br><em>It’s your funnel.</em>',
-st_k:"Example trajectory",st_u:"Revenue per month",m1k:"Month 1",m1h:"Analysis",m1p:"We find the bottleneck in your funnel and calculate what it costs you before you start.",m2k:"Month 2",m2h:"Funnel live",m2p:"VSL, application page and story sequences. Done for you, not a course.",m3k:"Months 3 to 6",m3h:"Scale",m3p:"One bottleneck less every week. Every stage visible in numbers.",st_d:"Illustrative example, no revenue guarantee.",mo1:"Month 1",mo2:"Month 2",mo3:"Month 3",mo4:"Month 4",mo5:"Month 5",mo6:"Month 6",
-ca_k:"Funnel calculator",ca_h:'Run your funnel.<br><span class="out">In 20 seconds.</span>',r1:"Profile visits per month",r2:"Application rate",r3:"Close rate on calls",r4:"Price of your coaching",f1:"Profile visits",f2:"Applications",f3:"Calls",f4:"New clients",mo:"Revenue per month",yr:"Per year",disc:"Example calculation: 60% of applicants get a call. No revenue guarantee.",
-me_k:"The method",me_h:'Three phases.<br><span class="out">Like a training plan.</span>',w1:"Week 1",ph1:"Analysis",ph1p:"Audit of profile, stories and offer. Numbers from your last 90 days. A forecast before you pay a cent.",ph1l:"<li>Bottleneck analysis in 48 hours</li><li>Revenue forecast with three scenarios</li><li>A clear call: fit or no fit</li>",w2:"Weeks 2 to 4",ph2:"Build",ph2p:"We write, shoot with you and build. The result is a funnel that sells without you.",ph2l:"<li>VSL script, shoot brief &amp; edit</li><li>Application page with qualification</li><li>Automations right into your calendar</li>",w3:"From week 5",ph3:"Scale",ph3p:"One call, one lever, one test every week. You see every stage live in the dashboard.",ph3l:"<li>Weekly numbers call</li><li>Tests on hook, VSL &amp; page</li><li>Live dashboard for every funnel stage</li>",
-dl_k:"What you get",dl_h:'All built.<br><span class="out">Nothing to DIY.</span>',d1h:"VSL including edit",d1p:"Script, shoot brief and a finished edit in your look.",d2h:"Application page",d2p:"Pre-qualifies so only the right people land in your calendar.",d3h:"Story sequences",d3p:"Seven days of stories that turn interest into applications.",d4h:"CRM & automations",d4p:"Reminders, follow-ups and no-show protection run on their own.",d5h:"Live dashboard",d5p:"Every funnel stage in real time, no spreadsheets.",d6h:"Weekly call",d6p:"30 minutes, numbers on the table, one lever per week.",
-fi_k:"Honestly",fi_h:'Who this<br><em>fits.</em>',fy:"For you if",fyl:"<li>you already make 5 to 20K a month</li><li>your coaching gets proven results</li><li>you are willing to record one video</li><li>you want numbers instead of gut feeling</li>",fn:"Not for you if",fnl:"<li>you are just getting started</li><li>you want fast money without an offer</li><li>you have no time for client calls</li><li>you want to build everything yourself</li>",
-q_h:'Questions<br><em>everyone asks.</em>',q1:"How fast do the first applications arrive?",a1:"The funnel is live after about four weeks. First applications usually arrive in the week after launch.",q2:"Do I have to make more content?",a2:"No. We work with your current reach and get more out of the same profile visits.",q3:"What does it cost?",a3:"That depends on your bottleneck. You get the price after the analysis, together with the forecast.",q4:"Do I own the funnel afterwards?",a4:"Yes. Page, video, automations and data are yours, even if we stop working together.",
-ap_k:"Application",ap_h:"Free analysis.<br>2 minutes.",ap_p:"We review your funnel and come back with an honest forecast. If it is not a fit, we will tell you.",ap1:"Three questions",ap2:"Analysis in 48 h",ap3:"20-min call",fl1:"Your name",fl2:"Instagram handle",fl3:"Current monthly revenue",o1:"under 5K",o2:"5 to 10K",o3:"10 to 20K",o4:"over 20K",fsend:"Request analysis",cnote:"Concept page: this application is not sent or stored.",
-foot:'Concept · design &amp; build: <a href="/">Jan-Louis Bolze</a> · AI-generated photos · all numbers are examples',imp:"Imprint",priv:"Privacy"}};
+de:{_title:"FORMWERK · Kostenloses Training für Fitness-Coaches (Konzept)",bar:'Konzeptprojekt von <b>Jan-Louis Bolze</b> · fiktive Marke, keine echte Firma',more:"Mehr Projekte",callout:"<b>Achtung Fitness-Coaches:</b> Nur für Coaches, die bereits 5.000 bis 20.000 € im Monat machen",pill:"Kostenloses Video-Training · 11 Minuten",
+h1:"In 90 Tagen von 10K auf 30K&nbsp;€ im Monat, <mark>ohne mehr Content</mark> zu posten",sub:"Das Funnel-System, mit dem Fitness-Coaches <b>jede Woche 8 bis 15 qualifizierte Bewerbungen</b> bekommen. Schau dir das Video ganz an, bevor du dich bewirbst.",valt:"Daniel, Gründer von FORMWERK, spricht in die Kamera",snd:"Dein Video läuft bereits",snd2:"Klicke hier, um den Ton einzuschalten",vnote:"Konzept · hier läuft dein VSL",ch1:"Warum mehr Content nicht hilft",ch2:"Die 4-Stufen-Pipeline",ch3:"Drei Fallbeispiele mit Zahlen",ch4:"Wie wir das für dich bauen",
+cta:"Kostenloses Erstgespräch sichern",c1:"Bewerbung in 2 Minuten",c2:"Nur 4 neue Coaches im Januar",c3:"Kostenlos und unverbindlich",trust:"Über <b>110 Fitness-Coaches</b> betreut",tk1:"in 74 Tagen",tk2:"in 61 Tagen",tk3:"in 88 Tagen",tk4:"in 52 Tagen",tk5:"in 90 Tagen",
+pr_k:"Ergebnisse",pr_h:'Was passiert, wenn<br><em>das System läuft.</em>',w1t:"Zahlung eingegangen",w1s:"vor 2 Min.",w1p:"Coaching 12 Wochen · Einmalzahlung",w2s:"Online-Fitnesscoach",w2a:"4 Calls morgen. Alle über die Bewerbung. Bro, was passiert hier 😅",w2b:"Das ist die Story-Sequenz von Montag. Läuft genau wie geplant.",w2c:"Di, 21:14",w3t:"Umsatz pro Monat",w4:"Drei Jahre lang nie über 9K. Im zweiten Monat mit dem Funnel waren es 19.800 €, und ich hab weniger gepostet als vorher.",w4s:"Online-Fitnesscoach",w5t:"Diese Woche: 11 Calls gebucht",w6s:"Ernährungscoach",w6a:"Erste Bewerbung 40 Minuten nach dem Launch 🙏",w6c:"Fr, 18:02",w7s:"heute",w7p:"Ratenzahlung 1 von 3",w8:"Das Beste: Ich schreibe niemandem mehr hinterher. Die Leute kommen vorqualifiziert in den Call und wissen schon, was es kostet.",w8s:"Personal Trainer, online",w9t:"Abschlussquote im Call",w9p:"Weil nur noch qualifizierte Bewerber im Kalender landen.",wdisc:"Fiktive Beispiele dieses Konzepts: Namen, Nachrichten und Zahlen sind erfunden.",
+p_k:"Ehrlich gesagt",p_h:'Kommt dir das<br><em>bekannt vor?</em>',pl:"<li>Du postest jeden Tag, aber in deinen DMs ist es still.</li><li>Die Leads, die kommen, fragen zuerst nach dem Preis und sind dann weg.</li><li>Ein Monat 14K, der nächste 6K. Planen kannst du so nichts.</li><li>Du hast schon Kurse gekauft und sitzt trotzdem allein mit Canva und Automationen da.</li>",s1:"Mehr Reels.",s2:"Mehr Stories.",s3:"Mehr DMs.",p_h2:'Dein Engpass ist nicht dein Content.<br><em>Es ist das, was danach passiert.</em>',
+m_k:"Die Methode",m_h:'Die FORMWERK-<br><em>Pipeline.</em>',m_p:"Vier Stufen zwischen deinem Content und deinem Kalender. Wir bauen jede davon fertig und messen, wo Leute abspringen.",sg1s:"Reichweite",sg1h:"Content",sg1p:"Dein Content bleibt, wie er ist. Wir sorgen nur dafür, dass Profilbesuche nicht verpuffen.",sg1n:"Profilbesuche",sg2s:"Vertrauen",sg2h:"Story-Sequenz",sg2p:"Sieben Tage Stories mit Ziel: Einwände klären, Ergebnisse zeigen, Neugier auf das Video wecken.",sg2n:"aktive Story-Viewer",sg3s:"Verkauf",sg3h:"VSL",sg3p:"Ein Video, das dein Angebot erklärt, bevor du sprichst. Wir schreiben das Skript und schneiden es.",sg3n:"Video-Views",sg4s:"Filter",sg4h:"Bewerbung",sg4p:"Sechs Fragen trennen Interessenten von Käufern. Nur die Richtigen landen in deinem Kalender.",sg4n:"Bewerbungen",sg5s:"Ergebnis",sg5h:"Neue Kunden",sg5p:"Du führst nur noch Calls mit Leuten, die schon wissen, was sie wollen und was es kostet.",sg5n:"Kunden pro Monat",pnote:"Beispielzahlen für einen Coach mit 12.000 Profilbesuchen im Monat.",
+st_k:"Fallbeispiel",st_n:"Max, 27 · Online-Fitnesscoach",st_u:"Umsatz pro Monat",m1k:"Monat 1",m1h:"Analyse",m1p:"Engpass gefunden: 70 % der Profilbesucher sahen nie ein Angebot. Prognose vor dem Start: 24 bis 31K.",m2k:"Monat 2",m2h:"Funnel live",m2p:"VSL gedreht, Bewerbungsseite und Story-Sequenz live. 23 Bewerbungen im ersten Monat.",m3k:"Monat 3 bis 6",m3h:"Skalieren",m3p:"Jede Woche ein Test. Abschlussquote von 19 auf 38 %, Umsatz von 10K auf 30,2K.",mo1:"Monat 1",mo2:"Monat 2",mo3:"Monat 3",mo4:"Monat 4",mo5:"Monat 5",mo6:"Monat 6",
+ca_k:"Funnel-Rechner",ca_h:'Was dein Funnel<br><em>bringen kann.</em>',r1:"Profilbesuche pro Monat",r2:"Bewerbungsrate",r3:"Abschlussquote im Gespräch",r4:"Preis deines Coachings",f1:"Profilbesuche",f2:"Bewerbungen",f3:"Gespräche",f4:"Neue Kunden",mo:"Umsatz pro Monat",yr:"Aufs Jahr",disc:"Beispielrechnung: 60 % der Bewerber bekommen ein Gespräch. Keine Umsatzgarantie.",
+o_k:"Das Angebot",o_h:'Alles gebaut.<br><em>Nichts zum Selbermachen.</em>',v1h:"VSL: Skript, Dreh-Briefing und Schnitt",v1p:"Ein Video in deinem Look, das dein Angebot erklärt und Einwände vorher klärt.",v1v:"Wert 3.500 €",v2h:"Bewerbungsseite mit Qualifizierung",v2p:"Sechs Fragen, automatische Auswertung, nur passende Leads im Kalender.",v2v:"Wert 2.500 €",v3h:"7-Tage-Story-Sequenzen",v3p:"Skripte und Vorlagen, die aus Story-Viewern Bewerber machen.",v3v:"Wert 1.500 €",v4h:"CRM, Automationen und No-Show-Schutz",v4p:"Erinnerungen, Follow-ups und Vorab-Videos laufen von allein.",v4v:"Wert 2.000 €",v5h:"Setter- und Closing-Skripte",v5p:"Der Gesprächsleitfaden, mit dem unsere Coaches 30 bis 40 % abschließen.",v5v:"Wert 1.500 €",v6h:"12 Wochen Optimierung",v6p:"Jede Woche ein Zahlen-Call, ein Engpass, ein Test.",v6v:"Wert 4.000 €",v7h:"<span>BONUS</span>Live-Dashboard für jede Funnel-Stufe",v7p:"Du siehst jeden Tag, wo Leute abspringen. Ohne Tabellen.",v7v:"Wert 1.000 €",tot1:"Gesamtwert",tot2:"Deine Investition besprechen wir im Erstgespräch, wenn wir deine Zahlen kennen. Ratenzahlung ist möglich.",
+g_k:"Risiko liegt bei uns",g_h:'Die 90-Tage-<br><em>Garantie.</em>',g_p:"Wenn du nach 90 Tagen nicht <b>mindestens 10 qualifizierte Bewerbungen im Monat</b> bekommst, arbeiten wir kostenlos weiter, bis es so ist. Ohne Kleingedrucktes.",
+fi_k:"Ehrlich gesagt",fi_h:'Für wen<br><em>das passt.</em>',fy:"Für dich, wenn",fyl:"<li>du bereits 5 bis 20K im Monat machst</li><li>dein Coaching nachweislich Ergebnisse liefert</li><li>du bereit bist, einmal ein Video aufzunehmen</li><li>du Entscheidungen nach Zahlen triffst, nicht nach Gefühl</li>",fn:"Nicht für dich, wenn",fnl:"<li>du gerade erst startest und noch keine Kunden hattest</li><li>du schnelles Geld ohne echtes Angebot suchst</li><li>du keine Zeit für Kundengespräche hast</li><li>du lieber alles selbst bauen willst</li>",
+d_k:"Warum es FORMWERK gibt",dalt:"Daniel, Gründer von FORMWERK",d_h:'Ich war<br><em>selbst Coach.</em>',d_p1:"Vier Jahre lang hab ich jeden Tag gepostet, in DMs verkauft und bei 9K im Monat festgehangen. Mein Coaching war gut. <b>Mein System war keins.</b>",d_p2:"Als ich den Funnel gebaut hatte, hat sich mein Umsatz in fünf Monaten verdreifacht, bei weniger Content. Heute bauen wir genau dieses System für andere Coaches, fertig statt als Kurs.",d_s:"Gründer, FORMWERK",
+q_h:'Fragen, die<br><em>jeder stellt.</em>',q1:"Was kostet das?",a1:"Das hängt von deinem Engpass ab. Im Erstgespräch rechnen wir mit deinen echten Zahlen und du bekommst ein festes Angebot. Ratenzahlung ist möglich.",q2:"Wie viel Zeit muss ich investieren?",a2:"Rund drei Stunden für den VSL-Dreh und 30 Minuten pro Woche für den Zahlen-Call. Den Rest bauen wir.",q3:"Ich habe nur 5.000 Follower. Funktioniert das?",a3:"Ja, wenn deine Audience aktiv ist. Wichtiger als Follower sind Story-Views. Ab rund 300 Story-Views pro Tag rechnet sich der Funnel.",q4:"Was, wenn es bei mir nicht funktioniert?",a4:"Dann greift die 90-Tage-Garantie: Wir arbeiten kostenlos weiter, bis du mindestens 10 qualifizierte Bewerbungen im Monat bekommst.",q5:"Muss ich Werbung schalten?",a5:"Nein. Wir starten mit deiner organischen Reichweite. Ads sind ein optionaler zweiter Schritt, wenn der Funnel nachweislich konvertiert.",q6:"Gehört der Funnel danach mir?",a6:"Ja. Seite, Video, Automationen und Daten gehören dir, auch wenn wir nicht weiter zusammenarbeiten.",
+fin_k:"Letzter Schritt",fin_h:'Bewirb dich für ein<br><em>kostenloses Erstgespräch.</em>',fin_p:"Wir schauen uns deinen Funnel vorher an. Im Call bekommst du eine ehrliche Prognose, auch wenn wir nicht zusammenarbeiten.",cp1:"Plätze im Januar",cp2:"3 von 4 vergeben",
+foot:'Konzeptprojekt · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · FORMWERK ist eine fiktive Marke. Alle Personen, Nachrichten, Zahlen und Ergebnisse auf dieser Seite sind erfundene Beispiele und keine Erfolgsversprechen. Fotos KI-generiert.',imp:"Impressum",priv:"Datenschutz",sb:"Januar: <b>nur noch 1 Platz frei</b>",sbc:"Erstgespräch sichern",
+_cap:["Wenn du Fitness-Coach bist und zwischen 5 und 20K im Monat machst…","…dann ist das hier das wichtigste Video, das du heute siehst.","Denn dein Problem ist <em>nicht</em> zu wenig Reichweite.","Dein Problem ist, was passiert, nachdem jemand dein Profil besucht.","In den nächsten 11 Minuten zeige ich dir die 4-Stufen-Pipeline…","…mit der unsere Coaches jede Woche planbar Bewerbungen bekommen."]},
+en:{_title:"FORMWERK · Free training for fitness coaches (concept)",bar:'Concept project by <b>Jan-Louis Bolze</b> · fictional brand, not a real company',more:"More projects",callout:"<b>Attention fitness coaches:</b> Only for coaches already making €5,000 to €20,000 a month",pill:"Free video training · 11 minutes",
+h1:"From 10K to 30K a month in 90 days, <mark>without posting more content</mark>",sub:"The funnel system that gets fitness coaches <b>8 to 15 qualified applications every week</b>. Watch the whole video before you apply.",valt:"Daniel, founder of FORMWERK, speaking to camera",snd:"Your video is already playing",snd2:"Click here to turn on the sound",vnote:"Concept · your VSL plays here",ch1:"Why more content doesn’t help",ch2:"The 4-stage pipeline",ch3:"Three case studies with numbers",ch4:"How we build it for you",
+cta:"Book your free strategy call",c1:"Apply in 2 minutes",c2:"Only 4 new coaches in January",c3:"Free, no obligation",trust:"<b>110+ fitness coaches</b> supported",tk1:"in 74 days",tk2:"in 61 days",tk3:"in 88 days",tk4:"in 52 days",tk5:"in 90 days",
+pr_k:"Results",pr_h:'What happens when<br><em>the system runs.</em>',w1t:"Payment received",w1s:"2 min ago",w1p:"12-week coaching · paid in full",w2s:"Online fitness coach",w2a:"4 calls tomorrow. All from the application. Bro, what is happening 😅",w2b:"That’s Monday’s story sequence. Working exactly as planned.",w2c:"Tue, 21:14",w3t:"Revenue per month",w4:"Three years and never above 9K. In month two with the funnel it was €19,800, and I posted less than before.",w4s:"Online fitness coach",w5t:"This week: 11 calls booked",w6s:"Nutrition coach",w6a:"First application 40 minutes after launch 🙏",w6c:"Fri, 18:02",w7s:"today",w7p:"Instalment 1 of 3",w8:"Best part: I don’t chase anyone anymore. People arrive pre-qualified and already know the price.",w8s:"Personal trainer, online",w9t:"Close rate on calls",w9p:"Because only qualified applicants land in the calendar.",wdisc:"Fictional examples for this concept: names, messages and numbers are made up.",
+p_k:"Honestly",p_h:'Does this sound<br><em>familiar?</em>',pl:"<li>You post every day, but your DMs stay quiet.</li><li>The leads that do come ask for the price first and then vanish.</li><li>One month 14K, the next 6K. You can’t plan anything like that.</li><li>You’ve bought courses and still sit alone with Canva and automations.</li>",s1:"More reels.",s2:"More stories.",s3:"More DMs.",p_h2:'Your bottleneck isn’t your content.<br><em>It’s what happens after.</em>',
+m_k:"The method",m_h:'The FORMWERK<br><em>pipeline.</em>',m_p:"Four stages between your content and your calendar. We build each one for you and measure where people drop off.",sg1s:"Reach",sg1h:"Content",sg1p:"Your content stays as it is. We just make sure profile visits don’t fizzle out.",sg1n:"profile visits",sg2s:"Trust",sg2h:"Story sequence",sg2p:"Seven days of stories with a goal: handle objections, show results, build curiosity for the video.",sg2n:"active story viewers",sg3s:"Sales",sg3h:"VSL",sg3p:"A video that explains your offer before you speak. We write the script and edit it.",sg3n:"video views",sg4s:"Filter",sg4h:"Application",sg4p:"Six questions separate browsers from buyers. Only the right people land in your calendar.",sg4n:"applications",sg5s:"Result",sg5h:"New clients",sg5p:"You only take calls with people who know what they want and what it costs.",sg5n:"clients per month",pnote:"Example numbers for a coach with 12,000 profile visits a month.",
+st_k:"Case study",st_n:"Max, 27 · online fitness coach",st_u:"Revenue per month",m1k:"Month 1",m1h:"Analysis",m1p:"Bottleneck found: 70% of profile visitors never saw an offer. Forecast before starting: 24 to 31K.",m2k:"Month 2",m2h:"Funnel live",m2p:"VSL filmed, application page and story sequence live. 23 applications in the first month.",m3k:"Months 3 to 6",m3h:"Scale",m3p:"One test every week. Close rate from 19 to 38%, revenue from 10K to 30.2K.",mo1:"Month 1",mo2:"Month 2",mo3:"Month 3",mo4:"Month 4",mo5:"Month 5",mo6:"Month 6",
+ca_k:"Funnel calculator",ca_h:'What your funnel<br><em>could bring.</em>',r1:"Profile visits per month",r2:"Application rate",r3:"Close rate on calls",r4:"Price of your coaching",f1:"Profile visits",f2:"Applications",f3:"Calls",f4:"New clients",mo:"Revenue per month",yr:"Per year",disc:"Example: 60% of applicants get a call. No revenue guarantee.",
+o_k:"The offer",o_h:'All built.<br><em>Nothing to DIY.</em>',v1h:"VSL: script, shoot briefing and edit",v1p:"A video in your style that explains your offer and handles objections up front.",v1v:"Value €3,500",v2h:"Application page with qualification",v2p:"Six questions, automatic scoring, only fitting leads in your calendar.",v2v:"Value €2,500",v3h:"7-day story sequences",v3p:"Scripts and templates that turn story viewers into applicants.",v3v:"Value €1,500",v4h:"CRM, automations and no-show protection",v4p:"Reminders, follow-ups and pre-call videos run on their own.",v4v:"Value €2,000",v5h:"Setter and closing scripts",v5p:"The call framework our coaches use to close 30 to 40%.",v5v:"Value €1,500",v6h:"12 weeks of optimisation",v6p:"A numbers call every week, one bottleneck, one test.",v6v:"Value €4,000",v7h:"<span>BONUS</span>Live dashboard for every funnel stage",v7p:"See every day where people drop off. No spreadsheets.",v7v:"Value €1,000",tot1:"Total value",tot2:"We discuss your investment on the call once we know your numbers. Instalments are possible.",
+g_k:"The risk is on us",g_h:'The 90-day<br><em>guarantee.</em>',g_p:"If you don’t get <b>at least 10 qualified applications a month</b> after 90 days, we keep working for free until you do. No fine print.",
+fi_k:"Honestly",fi_h:'Who this<br><em>is for.</em>',fy:"For you if",fyl:"<li>you already make 5 to 20K a month</li><li>your coaching gets proven results</li><li>you’re willing to record one video</li><li>you decide by numbers, not by gut feeling</li>",fn:"Not for you if",fnl:"<li>you’re just starting and haven’t had clients yet</li><li>you want quick money without a real offer</li><li>you have no time for sales calls</li><li>you’d rather build everything yourself</li>",
+d_k:"Why FORMWERK exists",dalt:"Daniel, founder of FORMWERK",d_h:'I was<br><em>a coach too.</em>',d_p1:"For four years I posted every day, sold in DMs and was stuck at 9K a month. My coaching was good. <b>My system wasn’t one.</b>",d_p2:"Once I built the funnel, my revenue tripled in five months with less content. Today we build exactly this system for other coaches, done for you instead of a course.",d_s:"Founder, FORMWERK",
+q_h:'Questions<br><em>everyone asks.</em>',q1:"What does it cost?",a1:"It depends on your bottleneck. On the call we run your real numbers and you get a fixed offer. Instalments are possible.",q2:"How much time do I need to invest?",a2:"About three hours for the VSL shoot and 30 minutes a week for the numbers call. We build the rest.",q3:"I only have 5,000 followers. Will this work?",a3:"Yes, if your audience is active. Story views matter more than followers. From around 300 story views a day the funnel pays off.",q4:"What if it doesn’t work for me?",a4:"Then the 90-day guarantee applies: we keep working for free until you get at least 10 qualified applications a month.",q5:"Do I need to run ads?",a5:"No. We start with your organic reach. Ads are an optional second step once the funnel provably converts.",q6:"Do I own the funnel afterwards?",a6:"Yes. Page, video, automations and data are yours, even if we stop working together.",
+fin_k:"Last step",fin_h:'Apply for a<br><em>free strategy call.</em>',fin_p:"We look at your funnel beforehand. On the call you get an honest forecast, even if we don’t work together.",cp1:"Spots in January",cp2:"3 of 4 taken",
+foot:'Concept project · design &amp; build: <a href="/">Jan-Louis Bolze</a> · FORMWERK is a fictional brand. All people, messages, numbers and results on this page are made-up examples, not promises. AI-generated photos.',imp:"Imprint",priv:"Privacy",sb:"January: <b>only 1 spot left</b>",sbc:"Book your call",
+_cap:["If you’re a fitness coach making between 5 and 20K a month…","…this is the most important video you’ll watch today.","Because your problem is <em>not</em> a lack of reach.","Your problem is what happens after someone visits your profile.","In the next 11 minutes I’ll show you the 4-stage pipeline…","…that gets our coaches predictable applications every week."]}};
 </script>
 <script src="/work/vendor/gsap/gsap.min.js"></script>
 <script src="/work/vendor/gsap/ScrollTrigger.min.js"></script>
@@ -378,11 +513,22 @@ foot:'Concept · design &amp; build: <a href="/">Jan-Louis Bolze</a> · AI-gener
 <script src="/work/motion.js"></script>
 <script>
 (function(){
-  var g=window.gsap,M=window.M||{};var $=function(s){return document.querySelector(s)};
+  var g=window.gsap,M=window.M||{},reduce=!g||M.reduce,$=function(s){return document.querySelector(s)};
   var en=function(){return document.documentElement.lang==='en'};
+  function L(){return window.I18N[en()?'en':'de']}
   function n(v,d){return v.toLocaleString(en()?'en-US':'de-DE',{maximumFractionDigits:d||0,minimumFractionDigits:d||0})}
   function eur(v){return en()?'€'+n(v):n(v)+' €'}
-  var nav=$('#nav'),ly=0;addEventListener('scroll',function(){var y=scrollY;nav.classList.toggle('sc',y>40);nav.classList.toggle('hide',y>ly&&y>innerHeight*.6);ly=y},{passive:true});
+  /* the VSL: muted autoplay look, captions, chapters; a click "turns the sound on" */
+  var vsl=$('#vsl'),cap=$('#cap'),vp=$('#vp'),vt=$('#vt'),chs=[].slice.call(document.querySelectorAll('#chap button')),T=662,t=0,on=false,ci=-1,last=0;
+  function fmt(s){s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+  function paint(){vp.style.width=(t/T*100)+'%';vt.textContent=fmt(t);var k=0;chs.forEach(function(b,i){if(t>=+b.dataset.t)k=i});chs.forEach(function(b,i){b.classList.toggle('on',i===k)});
+    var cs=L()._cap,i=Math.floor(t/3.2)%cs.length;if(i!==ci){ci=i;cap.classList.remove('on');setTimeout(function(){cap.innerHTML=cs[ci];cap.classList.add('on')},180)}}
+  function tick(now){var dt=Math.min(.1,(now-last)/1000);last=now;t=(t+dt*(on?1:.9))%T;paint();requestAnimationFrame(tick)}
+  if(!reduce)requestAnimationFrame(function(n0){last=n0;requestAnimationFrame(tick)});else{cap.innerHTML=L()._cap[0];cap.classList.add('on')}
+  function play(){on=true;vsl.classList.add('on');vsl.setAttribute('aria-label',en()?'Video playing':'Video läuft')}
+  vsl.addEventListener('click',play);vsl.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}});
+  chs.forEach(function(b){b.addEventListener('click',function(){t=+b.dataset.t;ci=-1;play();paint()})});
+  document.addEventListener('langchange',function(){ci=-1;paint()});
   /* calculator */
   function calc(){var v=+$('#r1').value,r=+$('#r2').value/100,c=+$('#r3').value/100,p=+$('#r4').value,ap=v*r,ca=ap*.6,cl=Math.round(ca*c),rev=cl*p;
     ['#r1','#r2','#r3','#r4'].forEach(function(id){var e=$(id);e.style.setProperty('--p',((e.value-e.min)/(e.max-e.min)*100)+'%')});
@@ -392,15 +538,20 @@ foot:'Concept · design &amp; build: <a href="/">Jan-Louis Bolze</a> · AI-gener
     $('#b1').style.width=lg(v)+'%';$('#b2').style.width=lg(ap)+'%';$('#b3').style.width=lg(ca)+'%';$('#b4').style.width=lg(cl)+'%';
     $('#rv').textContent=eur(rev);$('#yrv').textContent=eur(rev*12)}
   ['#r1','#r2','#r3','#r4'].forEach(function(id){$(id).addEventListener('input',calc)});document.addEventListener('langchange',calc);calc();
-  document.querySelectorAll('#bento div').forEach(function(d){d.addEventListener('pointermove',function(e){var r=d.getBoundingClientRect();d.style.setProperty('--x',(e.clientX-r.left)+'px');d.style.setProperty('--y',(e.clientY-r.top)+'px')})});
-  /* method: active phase swaps the photo */
-  var ms=[].slice.call(document.querySelectorAll('[data-ms]')),ims=[].slice.call(document.querySelectorAll('#mph img'));
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=+e.target.getAttribute('data-ms');ms.forEach(function(m,k){m.classList.toggle('on',k===i)});ims.forEach(function(im,k){im.classList.toggle('on',k===i)})}})},{rootMargin:'-45% 0px -45% 0px'});
-  ms.forEach(function(m){io.observe(m)});ms[0].classList.add('on');
-  if(!g||M.reduce)return;
+  /* sticky call to action once the video is out of view, hidden again at the final section */
+  var sb=$('#sb'),seen=false,vis={v:true,f:false};
+  function sbu(){sb.classList.toggle('on',!vis.v&&!vis.f)}
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===vsl)vis.v=e.isIntersecting;else vis.f=e.isIntersecting});sbu()}).observe(vsl);
+  new IntersectionObserver(function(es){vis.f=es[0].isIntersecting;sbu()}).observe($('.fin'));
+  if(reduce)return;
+  /* highlight marker sweeps in after the intro */
+  var mk=document.querySelector('.hero mark');if(mk){mk.style.setProperty('--mk',0);M.onIntro&&M.onIntro(function(){setTimeout(function(){var m=document.querySelector('.hero mark');if(m)m.style.setProperty('--mk',1)},400)})}
+  document.addEventListener('langchange',function(){var m=document.querySelector('.hero mark');if(m)m.style.setProperty('--mk',1)});
   /* strike-through lines draw one after another */
-  g.utils.toArray('#strike div').forEach(function(d,i){g.to(d,{'--s':1,ease:'none',scrollTrigger:{trigger:d,start:'top 75%',end:'top 45%',scrub:true}});g.to(d,{color:'#2a2927',ease:'none',scrollTrigger:{trigger:d,start:'top 60%',end:'top 45%',scrub:true}})});
-  g.from('#fwm',{yPercent:100,duration:1.6,scrollTrigger:{trigger:'.foot',start:'top 88%',once:true}});
+  g.utils.toArray('#strike div').forEach(function(d){g.to(d,{'--s':1,ease:'none',scrollTrigger:{trigger:d,start:'top 75%',end:'top 45%',scrub:true}});g.to(d,{color:'#2a2927',ease:'none',scrollTrigger:{trigger:d,start:'top 60%',end:'top 45%',scrub:true}})});
+  /* pipeline: stages light up left to right */
+  g.from('.sg',{y:40,opacity:0,stagger:.12,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'#pipe',start:'top 80%',once:true}});
+  g.from('.row',{x:-30,opacity:0,stagger:.07,duration:.9,ease:'expo.out',scrollTrigger:{trigger:'.stack2',start:'top 80%',once:true}});
 })();
 </script>
 <script type="module">
@@ -411,16 +562,18 @@ try{plate=createPlate(document.getElementById('pcv'))}catch(e){console.error(e)}
 try{stacks=createStacks(document.getElementById('scv'))}catch(e){console.error(e)}
 const rev=document.getElementById('rev'),chs=[...document.querySelectorAll('#sch div')],bars=[...document.querySelectorAll('#months s')];
 const eur=v=>{const n=Math.round(v/100)*100,s=n.toLocaleString(document.documentElement.lang==='en'?'en-US':'de-DE');return document.documentElement.lang==='en'?'€'+s:s+' €'};
-function update(p){
+let lastP=0;
+function update(p){lastP=p;
   if(stacks)stacks.setProgress(p);
   const m=Math.min(5.999,p/.92*6),i=Math.floor(m),f=m-i,v=MONTHS[i]+(MONTHS[Math.min(5,i+1)]-MONTHS[i])*Math.max(0,f*1.2-.2);
   rev.textContent=eur(Math.min(MONTHS[5],v));
   const c=p<.18?0:p<.36?1:2;chs.forEach((d,k)=>{d.style.opacity=k===c?1:0;d.style.transform=`translateY(${k===c?0:20}px)`;d.style.transition='opacity .5s,transform .6s'});
   bars.forEach((b,k)=>{b.style.transform=`scaleX(${Math.max(0,Math.min(1,m-k))})`});
 }
+document.addEventListener('langchange',()=>update(lastP));
 if(g&&window.ScrollTrigger&&!M.reduce){
   ScrollTrigger.create({trigger:'#stack',start:'top top',end:'bottom bottom',scrub:true,onUpdate:s=>update(s.progress)});update(0);
-  M.onIntro(tl=>{plate&&plate.intro()});
+  ScrollTrigger.create({trigger:'#guar',start:'top 85%',once:true,onEnter:()=>plate&&plate.intro()});
 }else{plate&&plate.show();update(1)}
 </script>
 </body>
