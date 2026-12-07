@@ -236,7 +236,7 @@ function popHTML(v){
 function openPop(id,focus,anim=true){
   const v=VENT.find(x=>x.id===id);openId=id;powerOn();const pop=$('#pop');
   pop.style.setProperty('--c',`var(${v.c})`);pop.innerHTML=popHTML(v);pop.classList.add('open');
-  if(anim&&!matchMedia('(prefers-reduced-motion: reduce)').matches)bootPop(pop);
+  if(anim)bootPop(pop);
   pop.querySelector('.x').addEventListener('click',closePop);
   $$('.chip').forEach(c=>c.setAttribute('aria-expanded',c.dataset.id===id));
   placePop();if(focus)pop.querySelector('.x').focus({preventScroll:true});

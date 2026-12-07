@@ -78,7 +78,7 @@ P.drawLive=(cx,dt,t,o={})=>{const now=performance.now(),on=F.st.lit;cx.lineCap='
   for(const l of P.lanes){if(l.lit<0)continue;const k=Math.min(1,(now-l.lit)/650);if(k<=0)continue;const p=l.near?[...l.p].reverse():l.p,d=l.L*k;
     cx.strokeStyle=hex(l.col,k<1?.85:.34);cx.lineWidth=1.4;stroke(cx,k<1?sub(p,0,d):p);
     if(k<1){const h=pat(p,d);cx.fillStyle='#fff';cx.shadowColor=l.col;cx.shadowBlur=12;cx.beginPath();cx.arc(h[0],h[1],2,0,7);cx.fill();cx.shadowBlur=0}}
-  if(o.probe&&F.m.in&&!F.RM){const mx=F.m.px,my=F.m.py,R0=o.probe;for(const l of P.lanes){let bi=-1,bd=R0;for(let i=0;i<l.S.length;i++){const s=l.S[i],d=Math.hypot(s[0]-mx,s[1]-my);if(d<bd){bd=d;bi=i}}
+  if(o.probe&&F.m.in){const mx=F.m.px,my=F.m.py,R0=o.probe;for(const l of P.lanes){let bi=-1,bd=R0;for(let i=0;i<l.S.length;i++){const s=l.S[i],d=Math.hypot(s[0]-mx,s[1]-my);if(d<bd){bd=d;bi=i}}
     if(bi<0)continue;const s=l.S[bi][2],a=1-bd/R0;cx.strokeStyle=hex(l.col,.9*a);cx.lineWidth=1.8;cx.shadowColor=hex(l.col,a);cx.shadowBlur=10*a;stroke(cx,sub(l.p,s-70*a-10,s+70*a+10));cx.shadowBlur=0}}
   for(const Q of P.pulses){Q.t+=dt;const v=560*dt,next=[];
     for(const h of Q.heads){if(h.da)h.a=Math.max(0,h.a-v);if(h.db)h.b=Math.min(h.l.L,h.b+v);cx.strokeStyle=hex(h.col,.95);cx.lineWidth=1.9;cx.shadowColor=h.col;cx.shadowBlur=12;
