@@ -30,11 +30,11 @@ const VENT=[
 ];
 /* the Websites popover lists every site; Nexus stays last */
 const SITES=[["Glowframe","https://glowframe.dev/"],["Growth OS","https://app.janlouisbolze.com/"],["NERO","/work/nero/"],["Aurelian","/work/aurelian/"],["FORMWERK","/work/formwerk/"],["Fluxboard","/work/fluxboard/"],["Elias Hart","/work/elias-hart/"],["Nexus","https://nexus.glowframe.dev/?key=5fau-bara-sg7r"]];
-/* cumulative UGC earnings over 30 days (USD), read off the payout app: payouts + bonuses per day */
-const PAY=[0,0,0,0,4220].concat(Array(18).fill(4220),Array(7).fill(12361));
-const BON=[0,0,0,0,0].concat(Array(18).fill(860),Array(7).fill(950));
+/* cumulative UGC earnings over the last 30 days (USD), read off the payout app on 7 Dec: payouts + bonuses per day */
+const PAY=Array(19).fill(4220).concat(Array(7).fill(12361),Array(4).fill(16148));
+const BON=[0].concat(Array(29).fill(850));
 function earnSVG(){
-  const W=264,H=92,top=8,bot=6,n=PAY.length,max=13311*1.06;
+  const W=264,H=92,top=8,bot=6,n=PAY.length,max=16998*1.06;
   const X=i=>+(i/n*W).toFixed(1),Y=v=>+(H-bot-v/max*(H-top-bot)).toFixed(1);
   const step=a=>{let d=`M0 ${Y(a[0])}`;for(let i=1;i<n;i++)d+=`H${X(i)}V${Y(a[i])}`;return d+`H${W}`};
   const tot=PAY.map((v,i)=>v+BON[i]),lp=step(PAY),lt=step(tot);
@@ -224,10 +224,10 @@ let openId=null;
 function popHTML(v){
   const t=T[lang];let extra='';
   if(v.stats){
-    extra=`<div class="st"><div><b style="color:var(--cy)">${lang==='en'?'4.2M+':'4,2 Mio.+'}</b><span>${t.s1}</span></div><div><b style="color:var(--pk)">${lang==='en'?'2.9M':'2,9 Mio.'}</b><span>${t.s2}</span></div><div><b style="color:var(--am)">${lang==='en'?'$13K+':'13K $+'}</b><span>${t.s3}</span></div><div><b style="color:var(--vi)">+${nf(8814)}%</b><span>${t.s4}</span></div></div>
-    <div class="eg" role="img" aria-label="${t.earn}: ${lang==='en'?'$13,311':'13.311 $'}"><div class="eh"><span>${t.earn}</span><b>${lang==='en'?'$13,311':'13.311 $'}</b></div>${earnSVG()}
+    extra=`<div class="st"><div><b style="color:var(--cy)">${lang==='en'?'4.2M+':'4,2 Mio.+'}</b><span>${t.s1}</span></div><div><b style="color:var(--pk)">${lang==='en'?'2.9M':'2,9 Mio.'}</b><span>${t.s2}</span></div><div><b style="color:var(--am)">${lang==='en'?'$16.9K+':'16,9K $+'}</b><span>${t.s3}</span></div><div><b style="color:var(--vi)">+${nf(6718)}%</b><span>${t.s4}</span></div></div>
+    <div class="eg" role="img" aria-label="${t.earn}: ${lang==='en'?'$16,998':'16.998 $'}"><div class="eh"><span>${t.earn}</span><b>${lang==='en'?'$16,998':'16.998 $'}</b></div>${earnSVG()}
     <div class="ex"><span>${t.d1}</span><span>${t.d30}</span></div>
-    <div class="el"><span><i style="background:var(--cy)"></i>${t.pay} ${lang==='en'?'$12.4K':'12,4K $'}</span><span><i style="background:var(--am)"></i>${t.bon} ${lang==='en'?'$950':'950 $'}</span></div></div>`}
+    <div class="el"><span><i style="background:var(--cy)"></i>${t.pay} ${lang==='en'?'$16.1K':'16,1K $'}</span><span><i style="background:var(--am)"></i>${t.bon} ${lang==='en'?'$850':'850 $'}</span></div></div>`}
   if(v.sites)extra=`<ul class="sl">${SITES.map((s,k)=>`<li style="--i:${k}"><a href="${s[1]}"${s[1][0]==='/'?'':' target="_blank" rel="noopener"'}><span><b class="ix">${String(k+1).padStart(2,'0')}</b>${esc(s[0])}</span><em class="vw">${lang==='en'?'View':'Ansehen'} <i aria-hidden="true">→</i></em></a></li>`).join('')}</ul><a class="go" href="/work/">${lang==='en'?'See all websites':'Alle Websites ansehen'} →</a>`;
   const links=v.links.map(l=>`<a class="go" href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join('');
   return `<div class="ph"><span class="role"><i></i>${esc(v.role[lang])}</span><button type="button" class="x" aria-label="${t.close}"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
