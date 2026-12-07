@@ -33,7 +33,7 @@ const VENT=[
  {id:"instagram",n:"Instagram",c:"--am",role:{en:"Journey",de:"Journey"},m:{en:"@raw_jano",de:"@raw_jano"},
   d:{en:"My journey, unfiltered. Body, business and everything in between.",de:"Meine Journey, ungefiltert. Körper, Business und alles dazwischen."},
   links:[["@raw_jano","https://www.instagram.com/raw_jano/"]]},
- {id:"websites",n:"Websites",c:"--si",role:{en:"Web design",de:"Webdesign"},m:{en:"6 sites",de:"6 Seiten"},
+ {id:"websites",n:"Websites",c:"--te",role:{en:"Web design",de:"Webdesign"},m:{en:"6 sites",de:"6 Seiten"},
   d:{en:"Sites I design and build. One live brand, five concepts with 3D and real interaction.",de:"Seiten, die ich designe und baue. Eine echte Marke, fünf Konzepte mit 3D und echter Interaktion."},
   links:[],sites:true}
 ];
@@ -124,60 +124,99 @@ function applyText(){
 
 function fit(c){const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*d),H=Math.round(r.height*d);if(c.width!==W||c.height!==H){c.width=W;c.height=H}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return [x,r.width,r.height]}
 
-/* ---------- circuit board ---------- */
-let powered=false,powerT=0,routes=[],lastW=0,lastH=0;
+/* ---------- circuit board ----------
+   Every venture hangs on a bus of parallel PCB traces. Traces leave the core through pins on its edge
+   (left/right on desktop, bottom on mobile), never through the logo, bend at 45° like a routed board,
+   drop vias at the bends and end in a connector on the card. Data packets run along each lane. */
+let powered=false,powerT=0,routes=[],deco=[],lastW=0,lastH=0,narrowB=false;
 function chipPos(w,h){
-  /* 3 chips left, 3 right; o = vertical offset where the trace leaves the core */
-  if(w>=700){const L=[.17,.5,.83],R=[.17,.5,.83],OL=[-30,0,30],OR=[-30,0,30];
-    return VENT.map((v,i)=>i<3?{x:w*.13,y:h*L[i],side:-1,k:i,o:OL[i]}:{x:w*.87,y:h*R[i-3],side:1,k:i-3,o:OR[i-3]})}
-  /* mobile: three rows of pairs; fixed rows leave room for the hint under the cards */
+  /* 3 chips left, 3 right; o = vertical offset where the bus leaves the core */
+  if(w>=700){const L=[.17,.5,.83],O=[-34,0,34];
+    return VENT.map((v,i)=>i<3?{x:w*.13,y:h*L[i],side:-1,k:i,o:O[i]}:{x:w*.87,y:h*L[i-3],side:1,k:i-3,o:O[i-3]})}
+  /* mobile: three rows of pairs below the core */
   const ys=[290,380,470];return VENT.map((v,i)=>({x:w*(i<3?.2:.8),y:ys[i%3],side:i<3?-1:1,k:i%3}));
 }
 function renderChips(){
-  $('#chips').innerHTML=VENT.map(v=>`<button type="button" class="chip${litSet.has(v.id)?' on':''}" style="--c:var(${v.c})" data-id="${v.id}" aria-expanded="${openId===v.id}" aria-controls="pop"><span class="pin"></span><span class="n">${esc(v.n)}</span><span class="m">${esc(v.m[lang])}</span></button>`).join('');
-  $$('.chip').forEach(c=>c.addEventListener('click',e=>{e.stopPropagation();const id=c.dataset.id;if(openId===id)closePop();else{SFX.play('open');openPop(id,true)}}));
+  $('#chips').innerHTML=VENT.map((v,i)=>`<button type="button" class="chip${litSet.has(v.id)?' on':''}" style="--c:var(${v.c})" data-id="${v.id}" aria-expanded="${openId===v.id}" aria-controls="pop"><span class="hl" aria-hidden="true"></span><span class="id" aria-hidden="true">N/0${i+1}</span><span class="pin"></span><span class="n">${esc(v.n)}</span><span class="m">${esc(v.m[lang])}</span><i class="cb a"></i><i class="cb b"></i></button>`).join('');
+  $$('.chip').forEach(c=>{c.addEventListener('click',e=>{e.stopPropagation();const id=c.dataset.id;if(openId===id)closePop();else{SFX.play('open');openPop(id,true)}});
+    if(matchMedia('(hover:hover)').matches){c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*14).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*14).toFixed(2)+'deg');c.style.setProperty('--gx',(x*100+50).toFixed(1)+'%')});
+      c.addEventListener('pointerleave',()=>{c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')})}});
   layoutD(true);
 }
+/* parallel copy of a polyline, d px to its left, with mitred corners so lanes stay evenly spaced through bends */
+function offsetPoly(pts,d){return pts.map((p,i)=>{const a=pts[i-1],b=pts[i+1];let n1=null,n2=null;
+  if(a){const dx=p[0]-a[0],dy=p[1]-a[1],l=Math.hypot(dx,dy)||1;n1=[-dy/l,dx/l]}if(b){const dx=b[0]-p[0],dy=b[1]-p[1],l=Math.hypot(dx,dy)||1;n2=[-dy/l,dx/l]}
+  n1=n1||n2;n2=n2||n1;let mx=n1[0]+n2[0],my=n1[1]+n2[1];const ml=Math.hypot(mx,my)||1;mx/=ml;my/=ml;const k=d/(mx*n1[0]+my*n1[1]);return [p[0]+mx*k,p[1]+my*k]})}
+function plen(r){let L=0;for(let i=1;i<r.length;i++)L+=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);return L}
+function centreRoute(p,cx,cy,w,narrow){
+  if(narrow){const off=30-p.k*12,sx=cx+p.side*off,sy=cy+66,ex=p.x-p.side*w*.18-p.side*3,ey=p.y,j=10;
+    /* down from the bottom edge, a 45° step outwards, down again, then across into the card */
+    return [[sx,sy],[sx,sy+66+p.k*8],[sx+p.side*j,sy+76+p.k*8],[sx+p.side*j,ey],[ex,ey]]}
+  const s=p.side,sx=cx+s*66,sy=cy+p.o,ex=p.x-s*88,ey=p.y,dy=ey-sy,ady=Math.abs(dy),sg=Math.sign(dy)||1,span=Math.abs(ex-sx);
+  if(ady<4){/* middle card: a small detour so the bus reads as routed, not drawn with a ruler */
+    const j=12,x1=sx+s*Math.min(70,span*.22),x2=ex-s*Math.min(70,span*.22);return [[sx,sy],[x1,sy],[x1+s*j,sy-j],[x2-s*j,sy-j],[x2,sy],[ex,ey]]}
+  const d1=Math.round(ady*.64),d2=ady-d1,x1=sx+s*26,x2=x1+s*d1,x4=ex-s*34,x3=x4-s*d2;
+  if(s*(x3-x2)>8)return [[sx,sy],[x1,sy],[x2,sy+sg*d1],[x3,sy+sg*d1],[x4,ey],[ex,ey]];
+  const b=sx+s*20;return [[sx,sy],[b,sy],[b+s*ady,ey],[ex,ey]];
+}
 function layoutD(force){
-  const b=$('#board'),w=b.clientWidth,narrow=w<700;b.classList.toggle('narrow',narrow);const h=b.clientHeight;if(!force&&w===lastW&&h===lastH&&routes.length)return;lastW=w;lastH=h;
+  const b=$('#board'),w=b.clientWidth,narrow=w<700;b.classList.toggle('narrow',narrow);narrowB=narrow;const h=b.clientHeight;if(!force&&w===lastW&&h===lastH&&routes.length)return;lastW=w;lastH=h;
   const core=$('.core'),pw=$('#power');
   core.style.top=narrow?'70px':'50%';pw.style.top=narrow?'146px':'calc(50% + 96px)';
-  const cy=narrow?70:h/2,cx=w/2,P=chipPos(w,h);
+  const cy=narrow?70:h/2,cx=w/2,P=chipPos(w,h),n=narrow?2:3,gap=narrow?4:6;
   $$('.chip').forEach((c,i)=>{c.style.left=P[i].x+'px';c.style.top=P[i].y+'px'});
-  routes=P.map(p=>{
-    if(!narrow){const sx=cx+p.side*66,sy=cy+p.o,ex=p.x-p.side*84,ey=p.y,b1=[sx+p.side*30,sy],dy=Math.abs(ey-sy);return [[sx,sy],b1,[b1[0]+p.side*dy,ey],[ex,ey]]}
-    /* traces 9px apart; the card that branches off first runs outermost, so no trace crosses another */
-    const off=26-p.k*9,sx=cx+p.side*off,sy=cy+66;if(p.mid)return [[sx,sy],[sx,p.y-32]];const ex=p.x-p.side*w*.18;return [[sx,sy],[sx,p.y],[ex,p.y]]});
-  routes.forEach(r=>{let L=0;for(let i=1;i<r.length;i++)L+=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);r.L=L});
+  routes=P.map((p,i)=>{const c=centreRoute(p,cx,cy,w,narrow),lanes=[];for(let j=0;j<n;j++){const d=(j-(n-1)/2)*gap,l=offsetPoly(c,d);l.L=plen(l);lanes.push(l)}
+    const r={c,lanes,side:p.side};r.L=plen(c);return r});
+  /* decoration: short dead-end traces around the core so it reads as a populated board */
+  deco=[];const D=(pts)=>{deco.push(pts)};
+  if(!narrow){[-46,-30,-14,14,30,46].forEach((x0,k)=>{const x=cx+x0,y=cy-66,len=18+((k*7)%3)*10,t=k<3?-1:1;D([[x,y],[x,y-len],[x+t*10,y-len-10],[x+t*10,y-len-22]])});
+    [-40,40].forEach(x0=>{D([[cx+x0,cy+66],[cx+x0,cy+78],[cx+x0+Math.sign(x0)*12,cy+90]])})}
+  else{[-1,1].forEach(s=>[-26,0,26].forEach((y0,k)=>{const x=cx+s*66,y=cy+y0;D([[x,y],[x+s*(14+k*6),y],[x+s*(24+k*6),y-10],[x+s*(46+k*4),y-10]])}))}
   buildDie(cx,cy,narrow);
   if(openId)placePop();
 }
-function along(r,d){for(let i=1;i<r.length;i++){const s=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);if(d<=s){const t=d/s;return [r[i-1][0]+(r[i][0]-r[i-1][0])*t,r[i-1][1]+(r[i][1]-r[i-1][1])*t]}d-=s}return r[r.length-1]}
+function along(r,d){for(let i=1;i<r.length;i++){const s=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);if(d<=s){const t=s?d/s:0;return [r[i-1][0]+(r[i][0]-r[i-1][0])*t,r[i-1][1]+(r[i][1]-r[i-1][1])*t]}d-=s}return r[r.length-1]}
+function path(x,r,upto){x.beginPath();x.moveTo(r[0][0],r[0][1]);if(upto==null){for(let k=1;k<r.length;k++)x.lineTo(r[k][0],r[k][1]);return}
+  let acc=0;for(let k=1;k<r.length;k++){const s=Math.hypot(r[k][0]-r[k-1][0],r[k][1]-r[k-1][1]);if(acc+s<=upto){x.lineTo(r[k][0],r[k][1]);acc+=s}else{const q=along(r,upto);x.lineTo(q[0],q[1]);break}}}
+function via(x,q,col,fill){x.beginPath();x.arc(q[0],q[1],2.7,0,7);x.fillStyle=fill||'#fff';x.fill();x.lineWidth=1.3;x.strokeStyle=col;x.stroke()}
 function drawBoard(t){
   layoutD();const [x,w,h]=fit($('#cD'));x.clearRect(0,0,w,h);
   x.fillStyle='rgba(11,13,18,.09)';for(let gx=12;gx<w;gx+=24)for(let gy=12;gy<h;gy+=24)x.fillRect(gx,gy,1,1);
-  routes.forEach((r,i)=>{const col=cssv(VENT[i].c),hot=openId===VENT[i].id,lit=powered?Math.max(0,(t-powerT-LOAD-i*170)*.55):0;
-    x.lineWidth=hot?3:2;x.lineJoin='round';x.lineCap='round';
-    x.strokeStyle='rgba(11,13,18,.10)';x.beginPath();r.forEach((q,k)=>k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke();
-    x.fillStyle='rgba(11,13,18,.18)';r.slice(1,-1).forEach(q=>{x.beginPath();x.arc(q[0],q[1],3,0,7);x.fill()});
+  x.lineJoin='round';x.lineCap='round';
+  /* dead-end traces */
+  const on=powered&&t-powerT>LOAD;
+  deco.forEach((d,k)=>{x.lineWidth=1.2;x.strokeStyle=on?'rgba(11,13,18,.2)':'rgba(11,13,18,.1)';path(x,d);x.stroke();via(x,d[d.length-1],on?'rgba(11,13,18,.32)':'rgba(11,13,18,.16)');
+    if(on){const L=plen(d),ph=((t*.05+k*37)%(L*3));if(ph<L){const q=along(d,ph);x.fillStyle='rgba(11,13,18,.45)';x.fillRect(q[0]-1.2,q[1]-1.2,2.4,2.4)}}});
+  routes.forEach((r,i)=>{const col=cssv(VENT[i].c),hot=openId===VENT[i].id,lit=powered?Math.max(0,(t-powerT-LOAD-i*170)*.55):0,lw=narrowB?1.3:1.5;
+    r.lanes.forEach((l,j)=>{x.lineWidth=lw;x.strokeStyle='rgba(11,13,18,.11)';path(x,l);x.stroke()});
+    /* vias at the second bend, staggered so they don't touch */
+    const vk=Math.min(2,r.c.length-2);
+    r.lanes.forEach((l,j)=>{const q=along(l,Math.min(l.L*.999,(r.lanes.length>2?18:12)+j*7));via(x,q,lit>0?hexA(col,.85):'rgba(11,13,18,.2)')});
     if(lit<=0)return;
-    x.strokeStyle=col;x.beginPath();x.moveTo(r[0][0],r[0][1]);let acc=0;
-    for(let k=1;k<r.length;k++){const s=Math.hypot(r[k][0]-r[k-1][0],r[k][1]-r[k-1][1]);if(acc+s<=lit){x.lineTo(r[k][0],r[k][1]);acc+=s}else{const q=along(r,lit);x.lineTo(q[0],q[1]);break}}x.stroke();
-    if(lit<r.L){const q=along(r,lit);x.fillStyle=col;x.beginPath();x.arc(q[0],q[1],3.4,0,7);x.fill();x.fillStyle=hexA(col,.18);x.beginPath();x.arc(q[0],q[1],8,0,7);x.fill()}
-    else{lightChip(i);const n=hot?5:3;for(let m=0;m<n;m++){const d=((t*(hot?.2:.12)+m*r.L/n+i*40)%r.L),q=along(r,d);x.fillStyle=col;x.beginPath();x.arc(q[0],q[1],2.6,0,7);x.fill();
-      for(let k=1;k<7;k++){const q2=along(r,Math.max(0,d-k*5));x.fillStyle=hexA(col,.35-k*.05);x.beginPath();x.arc(q2[0],q2[1],2.2,0,7);x.fill()}}}
+    r.lanes.forEach((l,j)=>{const lj=lit-j*22;if(lj<=0)return;x.lineWidth=hot?lw+.9:lw;x.strokeStyle=hexA(col,j===1||r.lanes.length<3?1:.72);path(x,l,Math.min(lj,l.L));x.stroke();
+      if(lj<l.L){const q=along(l,lj);x.fillStyle=col;x.beginPath();x.arc(q[0],q[1],2.6,0,7);x.fill();x.fillStyle=hexA(col,.16);x.beginPath();x.arc(q[0],q[1],7,0,7);x.fill()}});
+    if(lit<r.L)return;
+    lightChip(i);
+    /* connector pads where the bus meets the card */
+    r.lanes.forEach(l=>{const e=l[l.length-1];x.fillStyle=col;x.fillRect(e[0]-(r.side<0?0:4),e[1]-1.6,4,3.2)});
+    /* data packets: short dashes that run lane by lane at different speeds */
+    const per=hot?4:2;r.lanes.forEach((l,j)=>{for(let m=0;m<per;m++){const sp=(hot?.16:.09)*(1+((i+j)%3)*.22),d=((t*sp+m*l.L/per+i*53+j*29)%l.L),a=along(l,Math.max(0,d-9)),b=along(l,d);
+      x.strokeStyle=hexA(col,.25);x.lineWidth=lw+4;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();
+      x.strokeStyle=col;x.lineWidth=lw+1.4;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}});
   });
 }
-/* ---------- boot: the core loads like a CPU (die traces, scan line, loading bar, boot log), then current runs out to every card ---------- */
+/* ---------- boot: the core loads like a CPU (pins, scan line, loading bar, boot log), then current runs out to every card ---------- */
 const LOAD=920,litSet=new Set();
 function buildDie(cx,cy,narrow){
-  const c=66;let s='';
+  let s='';
+  /* package pins on all four edges */
   for(let k=18;k<=114;k+=8)s+=`<path class="pn" d="M${k} 4v3M${k} 125v3M4 ${k}h3M125 ${k}h3"/>`;
   s+='<path class="tx" d="M14 26h9l6 6v9M118 26h-9l-6 6v9M14 106h9l6-6v-9M118 106h-9l-6-6v-9M38 14v8M94 14v8M38 118v-8M94 118v-8"/>';
-  routes.forEach((r,i)=>{const ex=+(c+r[0][0]-cx).toFixed(1),ey=+(c+r[0][1]-cy).toFixed(1);let d;
-    if(!narrow){const L=ex<c,ix=L?46:86,iy=+(c+(ey-c)*.35).toFixed(1),mx=L?26:106;d=`M${ix} ${iy}L${mx} ${ey}H${ex}`}
-    else{const ix=+(c+(ex-c)*.45).toFixed(1);d=`M${ix} 102L${ex} 116V${ey}`}
-    s+=`<path class="dt" d="${d}"/><path class="dl" pathLength="1" style="stroke:var(${VENT[i].c});transition-delay:${360+i*90}ms" d="${d}"/>`});
+  /* lit bond pads where each bus leaves the package; short stubs stay well clear of the logo */
+  routes.forEach((r,i)=>r.lanes.forEach((l,j)=>{const px=+(l[0][0]-(cx-66)).toFixed(1),py=+(l[0][1]-(cy-66)).toFixed(1),dl=`transition-delay:${360+i*90+j*30}ms`;let d,pad;
+    if(!narrow){const L=px<66,x0=L?0:132,x1=L?13:119;pad=`<rect class="pd" x="${L?0:127}" y="${py-1.4}" width="5" height="2.8" style="fill:var(${VENT[i].c});${dl}"/>`;d=`M${x1} ${py}H${x0}`}
+    else{pad=`<rect class="pd" x="${px-1.4}" y="127" width="2.8" height="5" style="fill:var(${VENT[i].c});${dl}"/>`;d=`M${px} 120V132`}
+    s+=`<path class="dt" d="${d}"/><path class="dl" pathLength="1" style="stroke:var(${VENT[i].c});${dl}" d="${d}"/>${pad}`}));
   $('#die').innerHTML=s;
 }
 function bootLog(s){const h=$('#power .hint');h.textContent=s;h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash')}
