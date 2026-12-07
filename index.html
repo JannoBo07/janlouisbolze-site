@@ -51,9 +51,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <symbol id="jb" viewBox="0 0 175.8 409"><path fill-rule="evenodd" d="M43.5,88.8 L0.0,143.8 L0.0,144.5 L20.8,145.0 L20.8,225.5 L19.8,226.0 L1.2,206.5 L1.2,238.2 L25.8,270.5 L28.5,268.5 L43.5,251.5 Z M115.2,0.0 L53.8,75.0 L53.0,314.0 L113.0,409.0 L158.5,342.0 L175.8,314.0 L175.5,209.0 L155.0,190.2 L155.5,188.8 L175.5,170.8 L175.5,75.2 Z M109.0,222.2 L109.8,222.8 L109.5,357.8 L108.5,357.2 L79.5,311.2 L79.2,247.0 Z M135.2,201.5 L150.8,212.5 L150.2,311.0 L120.8,357.2 L119.2,358.0 L118.8,215.0 Z M109.8,43.8 L110.0,201.0 L108.8,203.0 L79.5,226.8 L79.0,81.0 Z M119.2,43.2 L150.8,81.2 L150.0,167.2 L120.2,193.5 L118.8,193.0 Z"/></symbol>
 </defs></svg>
 <div class="bg"></div>
+<canvas id="fx2" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<style>#fx,#fx2{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;display:block}</style>
 
 <style>
-nav.top{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid var(--line)}
 nav.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
 .logo{grid-column:2;display:grid;place-items:center}
 .logo svg{height:44px;width:auto}
@@ -270,7 +272,7 @@ input:focus,textarea:focus{border-color:var(--cy);background:#fff;box-shadow:0 0
 </dialog>
 
 <style>
-footer{background:var(--bg);border-top:1px solid var(--line);padding:28px 0 32px;color:var(--mute);font-size:13px}
+footer{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:28px 0 32px;color:var(--mute);font-size:13px}
 footer .wrap{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
 footer .soc{display:flex;gap:10px;justify-content:center}
 footer .soc a{width:44px;height:44px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;transition:border-color .2s}
@@ -289,5 +291,6 @@ footer .legal a:hover{color:var(--ink)}
 </div></footer>
 
 <script src="/assets/site.js"></script>
+<script src="/assets/bg/core.js"></script><script src="/assets/bg/pcb.js"></script><script src="/assets/bg/schem.js"></script><script src="/assets/bg/sound.js"></script><script src="/assets/bg/sil.js"></script><script src="/assets/bg/bg.js"></script>
 </body>
 </html>
