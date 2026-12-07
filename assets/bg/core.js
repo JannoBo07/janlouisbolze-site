@@ -41,7 +41,7 @@ if(board){const read=()=>{const c=board.classList,s=FX.st;
   read()}
 /* render loop: dt in seconds; pauses while the tab is hidden; with reduced motion it only draws on kick() */
 FX.loop=f=>{let prev=performance.now(),raf=0;
-  const step=now=>{raf=0;if(document.hidden)return;const dt=Math.min(.05,Math.max(0,(now-prev)/1000));prev=now;FX.t+=dt;const m=FX.m;m.px+=(m.x-m.px)*Math.min(1,dt*6);m.py+=(m.y-m.py)*Math.min(1,dt*6);
+  const step=now=>{raf=0;if(document.hidden)return;const dt=Math.min(.1,Math.max(0,(now-prev)/1000));prev=now;FX.t+=dt;const m=FX.m;m.px+=(m.x-m.px)*Math.min(1,dt*6);m.py+=(m.y-m.py)*Math.min(1,dt*6);
     try{f(dt,FX.t)}catch(e){console.error(e)}if(!RM)raf=requestAnimationFrame(step)};
   FX.kick=()=>{if(!raf){prev=performance.now();raf=requestAnimationFrame(step)}};
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)FX.kick()});
