@@ -276,7 +276,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 if(location.hash==='#contact')setTimeout(()=>{if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','')},400);
 
 let boardVisible=true;
-new IntersectionObserver(es=>es.forEach(e=>{boardVisible=e.isIntersecting;if(e.isIntersecting&&!powered)setTimeout(powerOn,3500)}),{threshold:.2}).observe($('#board'));
+new IntersectionObserver(es=>es.forEach(e=>{boardVisible=e.isIntersecting;if(e.isIntersecting&&!powered)setTimeout(powerOn,2300)}),{threshold:.2}).observe($('#board'));
 function loop(t){if(boardVisible)drawBoard(t);requestAnimationFrame(loop)}
 addEventListener('resize',()=>{layoutD(true)});
 

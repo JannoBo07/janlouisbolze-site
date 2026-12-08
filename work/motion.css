@@ -17,11 +17,12 @@ html.m-on:not(.m-ready) body{overflow:hidden}
 html.m-fine body,html.m-fine a,html.m-fine button{cursor:none}
 html.m-fine input,html.m-fine select,html.m-fine textarea{cursor:text}
 /* preloader shell: each page styles its own look */
+/* gradient text moved onto the split pieces (motion.js clipText) */
+.m-clip{background:none!important}
 #pre{position:fixed;inset:0;z-index:9000;clip-path:inset(0 0 0 0)}
-html.m-off #pre,html.m-reduce #pre{display:none}
+html.m-off #pre{display:none}
 [data-pre-bar]{transform-origin:0 50%;transform:scaleX(0)}
 /* GL image layer */
 .glfx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1}
 [data-gl].gl-ready{opacity:0!important}
 .on-gl{position:relative;z-index:2}
-@media (prefers-reduced-motion:reduce){.cur-dot,.cur-ring{display:none}}

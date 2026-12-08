@@ -8,7 +8,7 @@ const F=window.FX;if(!F)return;
 const [cv,cx]=F.canvas('fx'),SIL=window.makeSil?makeSil(F,document.getElementById('fx2')):null;
 const P=makePCB(F,{seed:42}),S=makeSchem(F,{seed:5});
 const sch=document.createElement('canvas'),halo=document.createElement('canvas'),comp=document.createElement('canvas');
-let built=false,baked=false,compd=false,t0=0,T0=0,on=false,pend=false,flooded=false,lastPart=null,frame=0;
+let built=false,baked=false,compd=false,t0=0,T0=0,on=false,flooded=false,lastPart=null,frame=0;
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,cl=x=>Math.max(0,Math.min(1,x)),sm=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)};
 const kick=()=>F.kick&&F.kick();
 function build(){P.build();S.build();baked=false;compd=false;if(!built)t0=F.t;
@@ -19,10 +19,11 @@ function build(){P.build();S.build();baked=false;compd=false;if(!built)t0=F.t;
   const h=halo.getContext('2d');h.setTransform(F.D,0,0,F.D,0,0);h.clearRect(0,0,F.W,F.H);h.lineCap='round';h.lineJoin='round';h.strokeStyle='rgba(255,255,255,.9)';
   for(const w of [9,6]){h.lineWidth=w;h.globalAlpha=w===9?.45:.8;for(const l of P.lanes){h.beginPath();h.moveTo(l.p[0][0],l.p[0][1]);for(const q of l.p)h.lineTo(q[0],q[1]);h.stroke()}}
   h.globalAlpha=1;h.fillStyle='rgba(255,255,255,.85)';for(const c of P.comps){if(c.k==='ic')h.fillRect(c.x-10,c.y-10,c.s+20,c.s+20);else h.fillRect(c.x-3,c.y-3,c.w+6,c.h+6)}
-  if(F.st.powered&&!on&&!pend){on=true;T0=F.t-5;flooded=true}
+  if(F.st.powered&&!on){on=true;T0=F.t-5;flooded=true}
   kick()}
 F.on('resize',()=>{clearTimeout(build.t);build.t=setTimeout(build,60)});
-F.on('power',()=>{pend=true;setTimeout(()=>{on=true;pend=false;T0=F.t;SND.whoosh()},650)});
+// the background answers the power switch on the same frame, so the boot has no dead moment
+F.on('power',()=>{on=true;T0=F.t;SND.whoosh();kick()});
 F.on('lit',kick);
 F.on('down',e=>{if(e.el&&e.el.closest&&e.el.closest('a,button,.chip,.pop,nav,input,label'))return;if(on&&P.pulseAt(e.x,e.y))SND.zap();kick()});
 F.on('chip',id=>{if(!on)return;const c=F.chips().find(c=>c.id===id);if(c){P.pulseAt(c.x,c.y,F.resolve(c.c),90);SND.zap()}});

@@ -4,11 +4,12 @@
    scroll-reactive marquees. Pages talk to it through window.M:
      M.wait(promise)  keep the preloader up until this resolves (3D models, textures)
      M.onIntro(fn)    run fn(timeline) when the preloader leaves
-     M.lenis          the smooth-scroll instance (null with reduced motion)
-   Everything degrades to a static, readable page when GSAP is missing or reduced motion is on. */
+     M.lenis          the smooth-scroll instance
+   Motion plays for everyone, also with "reduce motion" switched on in the OS or browser.
+   Only when GSAP is missing does the page fall back to a static, readable version. */
 (function(){
   var html=document.documentElement;
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce=false;
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
   var g=window.gsap;
   var waits=[],intros=[],splits=[];
@@ -30,19 +31,31 @@
 
   /* split text: lines slide up out of a mask */
   function targetsOf(s,type){return type==='chars'?s.chars:type==='words'?s.words:s.lines}
+  /* gradient text: Safari stops painting a parent's background-clip:text once the split pieces move on
+     their own layers, so the gradient moves onto every piece, sized and offset to look like one */
+  var clips=[];
+  function clipText(el,t){
+    if(!el._clipBg){var cs=getComputedStyle(el);if(!/text/.test(cs.backgroundClip+' '+cs.webkitBackgroundClip))return;
+      if(!cs.backgroundImage||cs.backgroundImage==='none')return;el._clipBg=cs.backgroundImage}
+    el.classList.add('m-clip');clips.push([el,t]);placeClip(el,t)}
+  function placeClip(el,t){var R=el.getBoundingClientRect();
+    t.forEach(function(n){var r=n.getBoundingClientRect(),st=n.style;st.backgroundImage=el._clipBg;st.backgroundRepeat='no-repeat';
+      st.backgroundSize=R.width+'px '+R.height+'px';st.backgroundPosition=(R.left-r.left)+'px '+(R.top-r.top)+'px';
+      st.webkitBackgroundClip='text';st.backgroundClip='text';st.color='transparent';st.webkitTextFillColor='transparent'})}
+  var clipT=0;addEventListener('resize',function(){clearTimeout(clipT);clipT=setTimeout(function(){clips.forEach(function(c){if(c[0].isConnected)placeClip(c[0],c[1])})},150)});
   function makeSplits(animate){
     if(!window.SplitText)return;
     document.querySelectorAll('[data-split]').forEach(function(el){
       var type=el.getAttribute('data-split')||'lines';
       var s=SplitText.create(el,{type:type==='chars'?'lines,chars':type==='words'?'lines,words':'lines',mask:'lines',linesClass:'sl'});
-      splits.push(s);var t=targetsOf(s,type);el._mt=t;
+      splits.push(s);var t=targetsOf(s,type);el._mt=t;clipText(el,t);
       if(!animate||reduce)return;
       g.set(t,{yPercent:115});
       if(el.hasAttribute('data-intro'))return;
       ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:function(){g.to(t,{yPercent:0,duration:1.25,stagger:type==='chars'?.016:type==='words'?.03:.08,delay:+(el.getAttribute('data-delay')||0)})}});
     });
   }
-  document.addEventListener('beforelangchange',function(){splits.forEach(function(s){s.revert()});splits.length=0});
+  document.addEventListener('beforelangchange',function(){splits.forEach(function(s){s.revert()});splits.length=0;clips.length=0});
   document.addEventListener('langchange',function(){if(M.started){makeSplits(false);ScrollTrigger.refresh()}});
 
   /* generic reveals */

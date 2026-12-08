@@ -1,7 +1,7 @@
 /* glfx.js: WebGL twins for page images. Every <img data-gl> gets a plane on one fixed canvas that
    tracks the image's box. The shader adds a wavy reveal on entry, a zoom + ripple under the cursor,
-   RGB split and a slight bend from scroll speed. Only on desktop with a fine pointer; everywhere else
-   the plain <img> stays as it is. Options: data-gl-radius (px corner radius), data-gl-rgb (0..2). */
+   RGB split and a slight bend from scroll speed. Runs wherever there is a mouse, at any window size and
+   with any motion setting; on touch screens the plain <img> keeps its scroll reveal from motion.js. Options: data-gl-radius (px corner radius), data-gl-rgb (0..2). */
 import * as THREE from '/work/vendor/three/three.module.min.js';
 
 const VS=`uniform float uVel;varying vec2 vUv;
@@ -26,7 +26,7 @@ void main(){vec2 uv=vUv;vec2 c=cover(uv);
 export function glImages(opts={}){
   const imgs=[...document.querySelectorAll(opts.selector||'img[data-gl]')];
   if(!imgs.length)return null;
-  if(!matchMedia('(hover:hover) and (pointer:fine)').matches||innerWidth<900||matchMedia('(prefers-reduced-motion: reduce)').matches)return null;
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return null;
   let renderer;
   try{renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,premultipliedAlpha:false})}catch(e){return null}
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);

@@ -130,7 +130,7 @@ _wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],_mo:["Jan","Feb","Mar","Apr","Ma
 <script>
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)},step=$('#step'),bar=$('#bar'),sn=$('#sn'),back=$('#back');
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce=false;
   function L(){return window.I18N[document.documentElement.lang==='en'?'en':'de']}
   var A=[],i=0,contact={n:'',e:'',i:''},cal={d:-1,s:-1},screen='q';
   var NQ=6,TOTAL=NQ+1;
