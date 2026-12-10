@@ -57,6 +57,8 @@ h1 em{font-style:italic;font-weight:500;color:var(--mute)}
 .meta p{font-size:14.5px;color:var(--mute);margin-top:2px}
 .badge{flex:none;display:inline-flex;align-items:center;gap:7px;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line2);border-radius:999px;padding:6px 10px;color:var(--mute)}
 .badge i{width:7px;height:7px;border-radius:50%;background:#b4b9c3}
+.card.main{border-color:color-mix(in srgb,var(--vi) 45%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--vi) 10%,transparent)}
+.tags .mn{color:var(--vi);border-color:color-mix(in srgb,var(--vi) 45%,transparent)}
 .badge.live{color:var(--li);border-color:color-mix(in srgb,var(--li) 40%,transparent)}
 .badge.live i{background:var(--li);box-shadow:0 0 0 0 rgba(76,154,0,.5);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 7px rgba(76,154,0,0)}100%{box-shadow:0 0 0 0 rgba(76,154,0,0)}}
@@ -91,31 +93,21 @@ footer a:hover{color:var(--ink)}
     </div>
     <div>
       <p data-i="lead">One live brand and five concepts. Each concept shows what a site can do for a different industry: scroll-driven 3D, WebGL motion, two languages.</p>
-      <div class="nums"><div><b>06</b><span data-i="n1">sites</span></div><div><b>03</b><span data-i="n2">with 3D</span></div><div><b>DE/EN</b><span data-i="n3">everywhere</span></div></div>
+      <div class="nums"><div><b>04</b><span data-i="n1">sites</span></div><div><b>03</b><span data-i="n2">with 3D</span></div><div><b>DE/EN</b><span data-i="n3">everywhere</span></div></div>
     </div>
   </section>
 
   <div class="filters" role="group" aria-label="Filter">
-    <button type="button" data-f="all" aria-pressed="true"><span data-i="f1">All</span><sup>6</sup></button>
+    <button type="button" data-f="all" aria-pressed="true"><span data-i="f1">All</span><sup>4</sup></button>
     <button type="button" data-f="live" aria-pressed="false"><span data-i="f2">Live</span><sup>1</sup></button>
-    <button type="button" data-f="concept" aria-pressed="false"><span data-i="f3">Concepts</span><sup>5</sup></button>
+    <button type="button" data-f="concept" aria-pressed="false"><span data-i="f3">Concepts</span><sup>3</sup></button>
   </div>
 
   <div class="grid">
-    <a class="card" data-k="live" href="https://glowframe.dev/" target="_blank" rel="noopener" style="--c:var(--pk)">
-      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>glowframe.dev</span></div><div class="vp" data-ia="data-hint:hover"><img src="/work/thumbs/glowframe.webp" alt="Glowframe website" loading="lazy"></div></div>
-      <div class="meta"><div><h3>Glowframe <span class="ar">↗</span></h3><p data-i="gf">My brand · faceless reel systems on Claude</p></div><span class="badge live"><i></i>Live</span></div>
-      <div class="tags"><span data-i="gft">Real brand</span><span>Live demo</span><span>EN/DE</span></div>
-    </a>
-    <a class="card" data-k="concept" href="/work/nero/" style="--c:var(--pk)">
-      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>/work/nero</span></div><div class="vp" data-ia="data-hint:hover"><img src="/work/thumbs/nero.webp" alt="NERO concept website" loading="lazy"></div></div>
-      <div class="meta"><div><h3>NERO <span class="ar">→</span></h3><p data-i="ne">Supercar rental · Munich</p></div><span class="badge"><i></i><span data-i="cb">Concept</span></span></div>
-      <div class="tags"><span data-i="net">3D scroll story</span><span data-i="t_book">Booking</span><span>DE/EN</span></div>
-    </a>
-    <a class="card" data-k="concept" href="/work/aurelian/" style="--c:#1d3a31">
-      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>/work/aurelian</span></div><div class="vp" data-ia="data-hint:hover"><img src="/work/thumbs/aurelian.webp" alt="Aurelian concept website" loading="lazy"></div></div>
-      <div class="meta"><div><h3>Aurelian <span class="ar">→</span></h3><p data-i="au">Longevity clinic · Hamburg</p></div><span class="badge"><i></i><span data-i="cb">Concept</span></span></div>
-      <div class="tags"><span data-i="aut">Particle morph in 3D</span><span data-i="t_tabs">Scroll story</span><span>DE/EN</span></div>
+    <a class="card main" data-k="live" href="https://app.janlouisbolze.com/" target="_blank" rel="noopener" style="--c:var(--vi)">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>app.janlouisbolze.com</span></div><div class="vp" data-ia="data-hint:hover"><img src="/work/thumbs/growth-os.webp" alt="Growth OS website" loading="lazy"></div></div>
+      <div class="meta"><div><h3>Growth OS <span class="ar">↗</span></h3><p data-i="go">My tool · AI COO for coaches &amp; creators</p></div><span class="badge live"><i></i>Live</span></div>
+      <div class="tags"><span class="mn" data-i="got">Main project</span><span data-i="go2">Voice-controlled</span><span>DE</span></div>
     </a>
     <a class="card" data-k="concept" href="/work/formwerk/" style="--c:var(--li)">
       <div class="shot"><div class="bar"><i></i><i></i><i></i><span>/work/formwerk</span></div><div class="vp" data-ia="data-hint:hover"><img src="/work/thumbs/formwerk.webp" alt="FORMWERK concept website" loading="lazy"></div></div>
@@ -146,11 +138,11 @@ footer a:hover{color:var(--ink)}
 <script>
 (function(){
   var T={
-    en:{_t:"Websites · JB",kick:"Work · Websites",h1:'Websites I <em>build.</em>',lead:"One live brand and five concepts. Each concept shows what a site can do for a different industry: scroll-driven 3D, WebGL motion, two languages.",n1:"sites",n2:"with 3D",n3:"everywhere",f1:"All",f2:"Live",f3:"Concepts",hover:"hover to scroll",
-      gf:"My brand · faceless reel systems on Claude",gft:"Real brand",cb:"Concept",ne:"Supercar rental · Munich",net:"3D scroll story",t_book:"Booking",au:"Longevity clinic · Hamburg",aut:"Particle morph in 3D",t_tabs:"Scroll story",fw:"VSL funnel · fitness coaches",fwt:"VSL + application",t_calc:"3D revenue stacks",fl:"SaaS landing page · analytics tool",flt:"Exploding 3D dashboard",t_chart:"Interactive charts",mr:"Creator & personal brand",mrt:"Film timeline story",t_news:"Newsletter",
+    en:{_t:"Websites · JB",kick:"Work · Websites",h1:'Websites I <em>build.</em>',lead:"My main tool and three concepts for coaches & creators: a VSL funnel, a creator site and a SaaS landing page.",n1:"sites",n2:"with 3D",n3:"everywhere",f1:"All",f2:"Live",f3:"Concepts",hover:"hover to scroll",
+      go:"My tool · AI COO for coaches & creators",got:"Main project",go2:"Voice-controlled",cb:"Concept",ne:"Supercar rental · Munich",net:"3D scroll story",t_book:"Booking",au:"Longevity clinic · Hamburg",aut:"Particle morph in 3D",t_tabs:"Scroll story",fw:"VSL funnel · fitness coaches",fwt:"VSL + application",t_calc:"3D revenue stacks",fl:"SaaS landing page · analytics tool",flt:"Exploding 3D dashboard",t_chart:"Interactive charts",mr:"Creator & personal brand",mrt:"Film timeline story",t_news:"Newsletter",
       note:"Concepts use fictional brands and AI-generated photos. They don't collect any data.",ct_h:"Want a site like this for your business?",ct_p:"Tell me what you're building. I reply to every serious message.",ct_b:"Get in touch",home:"Home",imp:"Imprint",priv:"Privacy"},
-    de:{_t:"Websites · JB",kick:"Arbeit · Websites",h1:'Websites, die ich <em>baue.</em>',lead:"Eine echte Marke und fünf Konzepte. Jedes Konzept zeigt, was eine Website für eine andere Branche leisten kann: 3D beim Scrollen, WebGL-Motion, zwei Sprachen.",n1:"Websites",n2:"mit 3D",n3:"überall",f1:"Alle",f2:"Live",f3:"Konzepte",hover:"hovern zum Scrollen",
-      gf:"Meine Marke · Faceless-Reel-Systeme mit Claude",gft:"Echte Marke",cb:"Konzept",ne:"Supercar-Vermietung · München",net:"3D-Scroll-Story",t_book:"Buchung",au:"Longevity-Klinik · Hamburg",aut:"3D-Partikel-Morph",t_tabs:"Scroll-Story",fw:"VSL-Funnel · Fitness-Coaches",fwt:"VSL + Bewerbung",t_calc:"3D-Umsatz-Stapel",fl:"SaaS-Landingpage · Analytics-Tool",flt:"3D-Dashboard-Story",t_chart:"Interaktive Charts",mr:"Creator & Personal Brand",mrt:"Film-Timeline-Story",t_news:"Newsletter",
+    de:{_t:"Websites · JB",kick:"Arbeit · Websites",h1:'Websites, die ich <em>baue.</em>',lead:"Mein Haupt-Tool und drei Konzepte für Coaches & Creator: ein VSL-Funnel, eine Creator-Seite und eine SaaS-Landingpage.",n1:"Websites",n2:"mit 3D",n3:"überall",f1:"Alle",f2:"Live",f3:"Konzepte",hover:"hovern zum Scrollen",
+      go:"Mein Tool · KI-COO für Coaches & Creator",got:"Hauptprojekt",go2:"per Sprache gesteuert",cb:"Konzept",ne:"Supercar-Vermietung · München",net:"3D-Scroll-Story",t_book:"Buchung",au:"Longevity-Klinik · Hamburg",aut:"3D-Partikel-Morph",t_tabs:"Scroll-Story",fw:"VSL-Funnel · Fitness-Coaches",fwt:"VSL + Bewerbung",t_calc:"3D-Umsatz-Stapel",fl:"SaaS-Landingpage · Analytics-Tool",flt:"3D-Dashboard-Story",t_chart:"Interaktive Charts",mr:"Creator & Personal Brand",mrt:"Film-Timeline-Story",t_news:"Newsletter",
       note:"Konzepte nutzen fiktive Marken und KI-generierte Fotos. Sie sammeln keine Daten.",ct_h:"Du willst so eine Seite für dein Business?",ct_p:"Erzähl mir, was du baust. Ich antworte auf jede ernsthafte Nachricht.",ct_b:"Schreib mir",home:"Startseite",imp:"Impressum",priv:"Datenschutz"}};
   var touch=matchMedia('(hover:none)').matches;var lang='en';try{var q=new URLSearchParams(location.search).get('lang');lang=q==='de'||q==='en'?q:(localStorage.getItem('lang')||'en')}catch(e){}
   function apply(){var t=T[lang];document.documentElement.lang=lang;document.title=t._t;
