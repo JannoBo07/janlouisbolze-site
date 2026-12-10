@@ -18,18 +18,18 @@ const T={
   s1:"Views in 90 Tagen",s2:"Views in einem Monat (Rekord)",s3:"in 30 Tagen verdient",s4:"Umsatz zum Vormonat",earn:"Einnahmen · 30 Tage",d1:"Tag 1",d30:"Tag 30",pay:"Auszahlungen",bon:"Boni"}
 };
 /* three cards: Websites on the left, UGC and Instagram on the right */
+const SITES=[["Growth OS","https://app.janlouisbolze.com/",1],["FORMWERK","/work/formwerk/"],["Fluxboard","/work/fluxboard/"],["Elias Hart","/work/elias-hart/"]];
 const VENT=[
  {id:"ugc",n:"UGC",c:"--cy",role:{en:"Creator",de:"Creator"},m:{en:"4.2M views",de:"4,2 Mio. Views"},
   d:{en:"I make short-form videos for AI brands and get paid for the reach they bring. Started from zero, now on five platforms.",de:"Ich mache Short-Form-Videos für AI-Brands und werde für die Reichweite bezahlt, die sie bringen. Von null gestartet, heute auf fünf Plattformen."},links:[],stats:true},
  {id:"instagram",n:"Instagram",c:"--am",role:{en:"Journey",de:"Journey"},m:{en:"@raw_jano",de:"@raw_jano"},
   d:{en:"My journey, unfiltered. Body, business and everything in between.",de:"Meine Journey, ungefiltert. Körper, Business und alles dazwischen."},
   links:[["@raw_jano","https://www.instagram.com/raw_jano/"]]},
- {id:"websites",n:"Websites",c:"--te",role:{en:"Web design",de:"Webdesign"},m:{en:"8 sites",de:"8 Seiten"},
+ {id:"websites",n:"Websites",c:"--te",role:{en:"Web design",de:"Webdesign"},m:{en:SITES.length+" sites",de:SITES.length+" Seiten"},
   d:{en:"Sites I designed and built. See for yourself.",de:"Seiten, die ich designt und gebaut habe. Sieh selbst."},
   links:[],sites:true}
 ];
 /* the Websites popover lists every site; Nexus stays last */
-const SITES=[["Growth OS","https://app.janlouisbolze.com/",1],["FORMWERK","/work/formwerk/"],["Fluxboard","/work/fluxboard/"],["Elias Hart","/work/elias-hart/"]];
 /* cumulative UGC earnings over the last 30 days (USD), read off the payout app on 7 Dec: payouts + bonuses per day */
 const PAY=Array(19).fill(4220).concat(Array(7).fill(12361),Array(4).fill(16148));
 const BON=[0].concat(Array(29).fill(850));
