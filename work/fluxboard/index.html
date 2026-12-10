@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-aw-grain data-aw-letterbox>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="/work/fonts/fonts.css">
 <link rel="stylesheet" href="/work/concept.css">
 <link rel="stylesheet" href="/work/motion.css">
+<link rel="stylesheet" href="/work/award.css">
 <style>
 /* Fluxboard v2: references are Linear, Vercel, Stripe and Raycast: near-black, crisp product UI,
    light beams instead of decoration, gradient used only as light, mono for numbers.
@@ -237,6 +238,28 @@ nav{pointer-events:auto;display:flex;align-items:center;gap:28px;padding:8px 8px
   .call{display:none}
 }
 @media (max-width:560px){.logo{font-size:0;gap:0}nav{gap:10px}.wrap{width:calc(100% - 32px)}.nr .btn.g{display:none}.cta{flex-direction:column;align-items:stretch}.goal{grid-template-columns:1fr;justify-items:center}.goal>div:last-child{width:100%}.ins{grid-template-columns:1fr}.fin{padding:100px 20px}}
+
+/* v4 cinematic layer (award.js) */
+:root{--aw-accent:#ff3d7f;--aw-ink:#edeef0;--aw-bg:#030304;--aw-grain:.055;--aw-font:"Geist Mono",ui-monospace,monospace}
+.manifest{padding:150px 24px 130px;text-align:center;position:relative}
+.manifest::before{content:"";position:absolute;inset:10% 15%;background:radial-gradient(50% 50% at 50% 50%,rgba(122,92,255,.12),transparent 70%);pointer-events:none;z-index:-1}
+.mf-k{font:500 12px "Geist Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:28px}
+.mf{font:600 clamp(32px,4.6vw,68px)/1.08 "Geist",sans-serif;letter-spacing:-.035em;max-width:17em;margin:0 auto}
+.mf .aw-w{display:inline-block}
+.mf em{font-style:normal}
+.mf em .aw-w{background:linear-gradient(90deg,var(--a),var(--b) 50%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.vband{padding:44px 0;border-block:1px solid var(--line);overflow:hidden;margin:40px 0 0}
+.vrow{font:600 clamp(64px,10vw,170px)/1 "Geist",sans-serif;letter-spacing:-.05em}
+.vrow>div{gap:.3em;align-items:center;padding-right:.3em}
+.vrow span{color:var(--ink)}
+.vrow span.o{color:transparent;-webkit-text-stroke:1.5px rgba(237,238,240,.4)}
+.vrow span.g{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.vrow b{font-size:.3em;color:var(--b);font-weight:400}
+.stats b.aw-odo{display:flex}
+.giant-w{padding:30px 0 0;overflow:hidden}
+.giant{font:700 100px/.86 "Geist",sans-serif;letter-spacing:-.06em;width:100%;padding:0 20px}
+.giant .aw-gi>span{color:transparent;-webkit-text-stroke:1.2px rgba(237,238,240,.32)}
+.giant .aw-gi>span:nth-child(5){color:#ff7a45;-webkit-text-stroke:0}.giant .aw-gi>span:nth-child(6){color:#ff5a62;-webkit-text-stroke:0}.giant .aw-gi>span:nth-child(7){color:#ff3d7f;-webkit-text-stroke:0}.giant .aw-gi>span:nth-child(8){color:#bc4cbf;-webkit-text-stroke:0}.giant .aw-gi>span:nth-child(9){color:#7a5cff;-webkit-text-stroke:0}
 </style>
 <script src="/assets/g.js" defer></script>
 </head>
@@ -250,7 +273,7 @@ nav{pointer-events:auto;display:flex;align-items:center;gap:28px;padding:8px 8px
 </nav></div>
 
 <main>
-<section class="hero">
+<section class="hero" data-chapter="Start" data-chapter-en="Start">
   <canvas id="fx1" aria-hidden="true"></canvas>
   <span class="badge" data-intro><b data-i="new">Neu</b><span data-i="badge">KI-Wochenreport, jeden Montag im Postfach</span></span>
   <h1 data-split data-intro data-ih="h1">Alle Zahlen deines Business. <span class="grad">Ein Dashboard.</span></h1>
@@ -259,7 +282,7 @@ nav{pointer-events:auto;display:flex;align-items:center;gap:28px;padding:8px 8px
   <p class="note" data-intro data-i="note">Keine Kreditkarte · Setup in 4 Minuten · EU-Hosting</p>
 </section>
 
-<section id="assemble">
+<section id="assemble" data-chapter="Produkt" data-chapter-en="Product">
   <div class="astage" id="astage">
     <div class="aglow"></div>
     <div class="scaler" id="scaler"><div class="app3d" id="app3d">
@@ -287,13 +310,18 @@ nav{pointer-events:auto;display:flex;align-items:center;gap:28px;padding:8px 8px
   </div>
 </section>
 
-<section class="ints wrap center"><span class="kick"><i></i><span data-i="int">Verbindet sich in Sekunden mit deinen Tools</span></span>
+<section class="manifest" data-chapter="Warum" data-chapter-en="Why">
+  <p class="mf-k"><span data-scramble data-i="mf_k">Warum Fluxboard</span></p>
+  <p class="mf" data-wordlight data-ih="mf">Jeden Morgen zehn Tabs für eine einzige Frage: <em>Läuft es?</em> Fluxboard beantwortet sie, bevor du sie stellst.</p>
+</section>
+
+<section class="ints wrap center" data-chapter="Integrationen" data-chapter-en="Integrations"><span class="kick"><i></i><span data-scramble data-i="int">Verbindet sich in Sekunden mit deinen Tools</span></span>
   <div class="mq" data-marquee="40"><div>
     <span><i style="background:#635bff"></i>Stripe</span><span><i style="background:#ff0033"></i>YouTube</span><span><i style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)"></i>Instagram</span><span><i style="background:#fff"></i>TikTok</span><span><i style="background:#ff7a59"></i>HubSpot</span><span><i style="background:#fff"></i>Notion</span><span><i style="background:#4a154b"></i>Slack</span><span><i style="background:#96bf48"></i>Shopify</span><span><i style="background:#0f9d58"></i>Sheets</span><span><i style="background:#2d8cff"></i>Calendly</span></div></div>
 </section>
 
-<section class="feat wrap" id="features">
-  <div class="center"><span class="kick"><i></i><span data-i="f_k">Funktionen</span></span><h2 data-split data-ih="f_h">Weniger Tabs.<br>Mehr Klarheit.</h2><p class="lead" data-reveal data-i="f_p">Fluxboard erledigt jeden Morgen die Arbeit, für die du sonst zehn Tabs öffnest. Probier es direkt hier aus.</p></div>
+<section class="feat wrap" id="features" data-chapter="Funktionen" data-chapter-en="Features">
+  <div class="center"><span class="kick"><i></i><span data-scramble data-i="f_k">Funktionen</span></span><h2 data-skew data-split data-ih="f_h">Weniger Tabs.<br>Mehr Klarheit.</h2><p class="lead" data-reveal data-i="f_p">Fluxboard erledigt jeden Morgen die Arbeit, für die du sonst zehn Tabs öffnest. Probier es direkt hier aus.</p></div>
   <div class="bento" data-stagger>
     <div class="beam bx-a"><h3 data-i="b1h">Dein Briefing, bevor der Kaffee fertig ist.</h3><p data-i="b1p">Über Nacht liest Fluxboard alle Quellen und fasst zusammen, was sich verändert hat. In Sätzen, nicht in Tabellen.</p>
       <div class="brief"><div class="hd"><i>✦</i><div><b data-i="bt">Briefing</b> · <span data-i="bd">Dienstag, 7:02</span></div></div><p id="type"></p></div>
@@ -305,26 +333,28 @@ nav{pointer-events:auto;display:flex;align-items:center;gap:28px;padding:8px 8px
         <div><label for="gr"><span data-i="gl">Monatsziel</span><output id="go"></output></label><input type="range" id="gr" min="30000" max="140000" step="5000" value="75000"><div class="gmsg" id="gmsg"></div></div></div></div>
     <div class="beam bx-d"><h3 data-i="b4h">Jede Quelle. Ein Blick.</h3><p data-i="b4p">Welcher Kanal Leads bringt und welcher Umsatz. Oft nicht derselbe.</p>
       <div class="seg" id="sseg" style="margin-top:18px"><button type="button" aria-pressed="true" data-m="l" data-i="sb1">Leads</button><button type="button" aria-pressed="false" data-m="r" data-i="sb2">Umsatz</button></div><div id="srows" style="margin-top:8px"></div></div>
-    <div class="beam bx-e"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3 data-i="b5h">EU-Hosting</h3><p data-i="b5p">Daten bleiben in Frankfurt. DSGVO-konform ab Tag eins.</p></div>
-    <div class="beam bx-f"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M17 11a3 3 0 100-6M22 21a5 5 0 00-5-5"/></svg></div><h3 data-i="b6h">Fürs ganze Team</h3><p data-i="b6p">Rollen, geteilte Dashboards, Kommentare an jeder Zahl.</p></div>
-    <div class="beam bx-g"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3 data-i="b7h">App für unterwegs</h3><p data-i="b7p">iOS und Android, mit Widget für den Homescreen.</p></div>
+    <div class="beam bx-e" data-tilt="6"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3 data-i="b5h">EU-Hosting</h3><p data-i="b5p">Daten bleiben in Frankfurt. DSGVO-konform ab Tag eins.</p></div>
+    <div class="beam bx-f" data-tilt="6"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M17 11a3 3 0 100-6M22 21a5 5 0 00-5-5"/></svg></div><h3 data-i="b6h">Fürs ganze Team</h3><p data-i="b6p">Rollen, geteilte Dashboards, Kommentare an jeder Zahl.</p></div>
+    <div class="beam bx-g" data-tilt="6"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3 data-i="b7h">App für unterwegs</h3><p data-i="b7p">iOS und Android, mit Widget für den Homescreen.</p></div>
   </div>
 </section>
 
-<section class="wrap"><div class="stats" data-stagger><div><b>4′</b><span data-i="st1">Setup, ohne Code</span></div><div><b>40+</b><span data-i="st2">Integrationen</span></div><div><b>EU</b><span data-i="st3">Hosting in Frankfurt</span></div><div><b>99,9 %</b><span data-i="st4">Verfügbarkeit, Ziel</span></div></div></section>
+<div class="vband" aria-hidden="true"><div class="vrow" data-vmarq="60" data-skew><div><span data-i="mq1">Umsatz</span><b>✦</b><span class="o" data-i="mq2">Leads</span><b>✦</b><span class="g" data-i="mq3">Reichweite</span><b>✦</b><span class="o" data-i="mq4">Conversion</span><b>✦</b><span data-i="mq5">Ziele</span><b>✦</b></div></div></div>
 
-<section class="price wrap center" id="preise">
-  <span class="kick"><i></i><span data-i="p_k">Preise</span></span><h2 data-split data-ih="p_h">Einfach.<br>Monatlich kündbar.</h2>
+<section class="wrap" data-chapter="Zahlen" data-chapter-en="Numbers"><div class="stats" data-stagger><div><b data-odo>4′</b><span data-i="st1">Setup, ohne Code</span></div><div><b data-odo>40+</b><span data-i="st2">Integrationen</span></div><div><b>EU</b><span data-i="st3">Hosting in Frankfurt</span></div><div><b data-odo>99,9 %</b><span data-i="st4">Verfügbarkeit, Ziel</span></div></div></section>
+
+<section class="price wrap center" id="preise" data-chapter="Preise" data-chapter-en="Pricing">
+  <span class="kick"><i></i><span data-scramble data-i="p_k">Preise</span></span><h2 data-skew data-split data-ih="p_h">Einfach.<br>Monatlich kündbar.</h2>
   <div class="pt"><span data-i="p_m">Monatlich</span><button class="sw" id="sw" type="button" role="switch" aria-checked="false" aria-label="Jährlich"></button><span data-i="p_y">Jährlich</span><span class="save" data-i="p_s">2 Monate gratis</span></div>
   <div class="tiers" data-stagger>
-    <div class="beam tier"><h4>Solo</h4><p data-i="t1p">Für Creator und Selbstständige.</p><div class="pr"><span class="cur" style="font:inherit;color:inherit;margin:0"></span><em class="am" data-m="19" data-y="15" style="font-style:normal">19</em><span data-i="pm">/ Monat</span></div><ul data-ih="t1l"><li>5 Datenquellen</li><li>Tägliches Briefing</li><li>1 Monatsziel</li></ul><a class="btn g" href="#preise" data-i="tb">Kostenlos testen</a></div>
-    <div class="beam tier f"><span class="tag" data-i="tf">Beliebt</span><h4>Team</h4><p data-i="t2p">Für wachsende Teams bis 10 Personen.</p><div class="pr"><span class="cur" style="font:inherit;color:inherit;margin:0"></span><em class="am" data-m="49" data-y="39" style="font-style:normal">49</em><span data-i="pm">/ Monat</span></div><ul data-ih="t2l"><li>Unbegrenzte Quellen</li><li>KI-Wochenreport</li><li>Geteilte Dashboards</li><li>Slack-Alerts</li></ul><a class="btn w" href="#preise" data-i="tb">Kostenlos testen</a></div>
-    <div class="beam tier"><h4>Scale</h4><p data-i="t3p">Für Unternehmen mit mehreren Marken.</p><div class="pr"><span class="cur" style="font:inherit;color:inherit;margin:0"></span><em class="am" data-m="129" data-y="107" style="font-style:normal">129</em><span data-i="pm">/ Monat</span></div><ul data-ih="t3l"><li>Mehrere Workspaces</li><li>API-Zugang</li><li>Persönliches Onboarding</li></ul><a class="btn g" href="#preise" data-i="tc">Kontakt</a></div>
+    <div data-tilt="4" class="beam tier"><h4>Solo</h4><p data-i="t1p">Für Creator und Selbstständige.</p><div class="pr"><span class="cur" style="font:inherit;color:inherit;margin:0"></span><em class="am" data-m="19" data-y="15" style="font-style:normal">19</em><span data-i="pm">/ Monat</span></div><ul data-ih="t1l"><li>5 Datenquellen</li><li>Tägliches Briefing</li><li>1 Monatsziel</li></ul><a class="btn g" href="#preise" data-i="tb">Kostenlos testen</a></div>
+    <div data-tilt="4" class="beam tier f"><span class="tag" data-i="tf">Beliebt</span><h4>Team</h4><p data-i="t2p">Für wachsende Teams bis 10 Personen.</p><div class="pr"><span class="cur" style="font:inherit;color:inherit;margin:0"></span><em class="am" data-m="49" data-y="39" style="font-style:normal">49</em><span data-i="pm">/ Monat</span></div><ul data-ih="t2l"><li>Unbegrenzte Quellen</li><li>KI-Wochenreport</li><li>Geteilte Dashboards</li><li>Slack-Alerts</li></ul><a class="btn w" href="#preise" data-i="tb">Kostenlos testen</a></div>
+    <div data-tilt="4" class="beam tier"><h4>Scale</h4><p data-i="t3p">Für Unternehmen mit mehreren Marken.</p><div class="pr"><span class="cur" style="font:inherit;color:inherit;margin:0"></span><em class="am" data-m="129" data-y="107" style="font-style:normal">129</em><span data-i="pm">/ Monat</span></div><ul data-ih="t3l"><li>Mehrere Workspaces</li><li>API-Zugang</li><li>Persönliches Onboarding</li></ul><a class="btn g" href="#preise" data-i="tc">Kontakt</a></div>
   </div>
 </section>
 
-<section class="wrap faq" id="faq">
-  <div><span class="kick"><i></i>FAQ</span><h2 data-split data-ih="q_h">Gute<br>Fragen.</h2></div>
+<section class="wrap faq" id="faq" data-chapter="FAQ" data-chapter-en="FAQ">
+  <div><span class="kick"><i></i>FAQ</span><h2 data-skew data-split data-ih="q_h">Gute<br>Fragen.</h2></div>
   <div class="acc" data-acc>
     <div><button aria-expanded="true" data-i="q1">Wie lange dauert das Setup?</button><div class="ans"><p data-i="a1">Rund vier Minuten. Du verbindest deine Tools per Klick, Fluxboard lädt die letzten 12 Monate automatisch.</p></div></div>
     <div><button aria-expanded="false" data-i="q2">Brauche ich technisches Wissen?</button><div class="ans"><p data-i="a2">Nein. Keine Formeln, kein Code. Wenn du eine App installieren kannst, kannst du Fluxboard einrichten.</p></div></div>
@@ -333,10 +363,11 @@ nav{pointer-events:auto;display:flex;align-items:center;gap:28px;padding:8px 8px
   </div>
 </section>
 
-<section class="fin"><canvas id="fx2" aria-hidden="true"></canvas>
+<section class="fin" data-chapter="Loslegen" data-chapter-en="Get started"><canvas id="fx2" aria-hidden="true"></canvas>
   <h2 data-split data-ih="fin_h">Starte deinen Morgen mit Klarheit.</h2><p class="lead" data-reveal data-i="fin_p" style="margin:18px auto 0">14 Tage kostenlos, keine Kreditkarte, in vier Minuten eingerichtet.</p>
   <div class="cta" data-reveal><a class="btn w" href="#preise" data-magnetic><span data-magnetic-inner data-i="cta1">14 Tage kostenlos testen</span></a></div>
 </section>
+<div class="giant-w"><div class="giant" data-giant>Fluxboard</div></div>
 </main>
 <div class="wrap foot"><span data-ih="foot">Konzept · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · Beispieldaten · Markennamen gehören ihren Inhabern</span><span><a href="/impressum" data-i="imp">Impressum</a> · <a href="/datenschutz" data-i="priv">Datenschutz</a></span></div>
 
@@ -363,12 +394,14 @@ _brief:["Yesterday was your second-best Tuesday. The new YouTube video brings 3�
 _toasts:[["New purchase · +€129","Stripe · just now"],["New lead · YouTube","1 min ago"],["Goal update · 86%","Monthly revenue goal"],["New purchase · +€249","Shopify · just now"]],
 _goalOk:"On track. Goal likely reached on day {d}.",_goalNo:"You need {x} more per day.",_tipPre:"Day",_tipW:"Week",_tipD:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]}};
 </script>
+<script>Object.assign(I18N.de,{mf_k:"Warum Fluxboard",mf:"Jeden Morgen zehn Tabs für eine einzige Frage: <em>Läuft es?</em> Fluxboard beantwortet sie, bevor du sie stellst.",mq1:"Umsatz",mq2:"Leads",mq3:"Reichweite",mq4:"Conversion",mq5:"Ziele"});Object.assign(I18N.en,{mf_k:"Why Fluxboard",mf:"Ten tabs every morning for one single question: <em>Is it working?</em> Fluxboard answers it before you ask.",mq1:"Revenue",mq2:"Leads",mq3:"Reach",mq4:"Conversion",mq5:"Goals"});</script>
 <script src="/work/vendor/gsap/gsap.min.js"></script>
 <script src="/work/vendor/gsap/ScrollTrigger.min.js"></script>
 <script src="/work/vendor/gsap/SplitText.min.js"></script>
 <script src="/work/vendor/lenis/lenis.min.js"></script>
 <script src="/work/concept.js"></script>
 <script src="/work/motion.js"></script>
+<script src="/work/award.js"></script>
 <script>
 (function(){
   var g=window.gsap,M=window.M||{};var reduce=!g||M.reduce;var $=function(id){return document.getElementById(id)};

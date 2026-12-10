@@ -1,0 +1,38 @@
+/* award.css: looks for award.js. Pages tune it with --aw-accent, --aw-ink, --aw-bg, --aw-hud-bottom, --aw-font */
+.aw-grain{position:fixed;inset:-120px;z-index:9500;pointer-events:none;opacity:var(--aw-grain,.07);mix-blend-mode:overlay;background-size:180px;animation:aw-grain 1s steps(8) infinite;will-change:transform}
+@keyframes aw-grain{0%{transform:translate(0,0)}12%{transform:translate(-38px,22px)}25%{transform:translate(24px,-46px)}37%{transform:translate(-52px,-14px)}50%{transform:translate(40px,34px)}62%{transform:translate(-16px,50px)}75%{transform:translate(56px,-24px)}87%{transform:translate(-30px,-40px)}100%{transform:translate(0,0)}}
+.aw-lb{position:fixed;inset:0;z-index:8900;pointer-events:none}
+.aw-lb i{position:absolute;left:0;right:0;height:13vh;background:var(--aw-bg,#000);transform-origin:50% 0}
+.aw-lb i:first-child{top:0}
+.aw-lb i:last-child{bottom:0;transform-origin:50% 100%}
+.aw-hud{position:fixed;left:12px;top:50%;z-index:60;display:flex;align-items:center;gap:8px;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);font:600 10px/1 var(--aw-font,"JetBrains Mono",ui-monospace,monospace);letter-spacing:.16em;text-transform:uppercase;color:var(--aw-ink,#fff);pointer-events:none;opacity:0;transition:opacity .6s;mix-blend-mode:difference}
+.aw-hud.on{opacity:.85}
+.aw-hud.on.end{opacity:0}
+.aw-hud .aw-n,.aw-hud .aw-nm{display:inline-block;overflow:hidden;width:1.4em;line-height:1.4em}
+.aw-hud b,.aw-hud em{display:inline-block;font-style:normal;font-weight:700}
+.aw-hud b{font-size:15px;letter-spacing:.04em}
+.aw-hud .aw-of{opacity:.5}
+.aw-hud .aw-nm{margin-top:6px}
+.aw-hud i{display:block;width:1px;height:90px;margin-top:8px;background:rgba(255,255,255,.22);overflow:hidden;flex:none}
+.aw-hud s{display:block;width:100%;height:100%;background:var(--aw-ink,#fff);transform:scaleY(0);transform-origin:50% 100%}
+@media (max-width:1100px){.aw-hud{display:none}}
+[data-skew]{will-change:transform}
+[data-vmarq]{overflow:hidden;white-space:nowrap;contain:paint}
+[data-vmarq]>*{display:inline-flex;will-change:transform}
+[data-wipe]{will-change:clip-path}
+[data-zoomin]{transform-origin:50% 0;will-change:transform}
+.aw-spot{position:relative;transform-style:preserve-3d;will-change:transform}
+.aw-tilt{will-change:transform}
+.aw-spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--aw-accent,#fff) 22%,transparent),transparent 60%);mix-blend-mode:screen}
+.aw-spot:hover::after{opacity:1}
+.aw-odo{display:inline-flex;align-items:baseline}
+.aw-d{position:relative;display:inline-block;height:1.25em;line-height:1.25;overflow:hidden;vertical-align:baseline}
+.aw-d>i{line-height:1.25}
+.aw-d>i{font-style:normal;visibility:hidden}
+.aw-d>span{position:absolute;left:-.2em;right:-.2em;top:0;display:flex;flex-direction:column;text-align:center}
+.aw-d>span>span{display:block;height:1.25em;line-height:1.25}
+[data-giant]{display:block;white-space:nowrap;line-height:.8;overflow:hidden;text-align:center}
+.aw-gi{display:inline-flex}
+.aw-gi>span{display:inline-block;will-change:transform}
+html.m-off .aw-lb,html.m-off .aw-hud{display:none}
+@media print{.aw-grain,.aw-lb,.aw-hud{display:none}}

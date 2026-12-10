@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-aw-grain data-aw-letterbox>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/work/fonts/fonts.css">
 <link rel="stylesheet" href="/work/concept.css">
 <link rel="stylesheet" href="/work/motion.css">
+<link rel="stylesheet" href="/work/award.css">
 <style>
 /* FORMWERK v3: a VSL funnel page built like the best-converting coaching funnels: ICP callout, one promise,
    one video, one button, proof wall, named mechanism, value stack, risk reversal, application.
@@ -293,6 +294,31 @@ input[type=range]:focus-visible{outline:2px solid var(--sig);outline-offset:8px}
   .sb span{display:none}.sb a{flex:1;text-align:center}
   .trust{flex-direction:column;gap:8px}
 }
+
+/* v4 cinematic layer (award.js) */
+:root{--aw-accent:#ff4a1c;--aw-ink:#ece9e2;--aw-bg:#050505;--aw-hud-bottom:86px;--aw-font:"Inter Tight",sans-serif}
+.hero{isolation:isolate}
+.hero::before{content:"";position:absolute;left:50%;top:-30px;width:min(1500px,140vw);height:92vh;transform:translateX(-50%);background:radial-gradient(42% 58% at 50% 0%,rgba(255,74,28,.2),rgba(255,74,28,.05) 45%,transparent 72%);pointer-events:none;z-index:-1;animation:fw-lamp 7s ease-in-out infinite}
+@keyframes fw-lamp{0%,100%{opacity:.85}48%{opacity:1}52%{opacity:.7}56%{opacity:1}}
+.vband{padding:56px 0 40px;border-block:1px solid var(--line);margin-top:30px;overflow:hidden;background:linear-gradient(180deg,transparent,rgba(255,74,28,.04),transparent)}
+.vrow{font:900 clamp(64px,11vw,190px)/.9 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.vrow>div{gap:.32em;align-items:center;padding-right:.32em}
+.vrow span{color:var(--chalk)}
+.vrow span i{font-style:normal;color:var(--sig)}
+.vrow span.o{color:transparent;-webkit-text-stroke:2px rgba(236,233,226,.55)}
+.vrow span.s{color:var(--sig)}
+.vrow b{font-size:.3em;color:var(--sig);transform:translateY(-.15em)}
+.sg.aw-spot,.wc.aw-spot{overflow:hidden}
+.offer{background:radial-gradient(60% 44% at 50% 0%,rgba(255,74,28,.2),transparent 70%),linear-gradient(180deg,#140d0a,#0e0b0a 50%,#0c0c0c)}
+.reframe .aw-w{display:inline-block}
+.reframe em .aw-w{color:var(--sig)}
+.tot .tv.aw-odo{position:relative;text-decoration:none}
+.tot .tv.aw-odo::after{content:"";position:absolute;left:-6px;right:-6px;top:47%;height:4px;margin-top:-2px;background:var(--sig);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.tot .tv.aw-odo.aw-done::after{transform:scaleX(1)}
+.giant-w{padding:40px 0 10px;border-top:1px solid var(--line);overflow:hidden}
+.giant{font:900 100px/.8 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;width:100%;padding:0 18px}
+.giant .aw-gi>span{color:transparent;-webkit-text-stroke:1.5px rgba(236,233,226,.4)}
+.giant .aw-gi>span:nth-child(n+5){color:var(--sig);-webkit-text-stroke:0}
 </style>
 <script src="/assets/g.js" defer></script>
 </head>
@@ -303,7 +329,7 @@ input[type=range]:focus-visible{outline:2px solid var(--sig);outline-offset:8px}
 <header class="top"><span class="logo">FORM<span>WERK</span></span><div class="lsw" role="group" aria-label="Sprache"><button type="button" data-lang="de"><span>DE</span></button><button type="button" data-lang="en"><span>EN</span></button></div></header>
 
 <main>
-<section class="hero">
+<section class="hero" data-chapter="Training" data-chapter-en="Training">
   <span class="pill" data-intro><i></i><span data-i="pill">Kostenloses Video-Training · 11 Minuten</span></span>
   <h1 data-intro data-ih="h1">In 90 Tagen von 10K auf 30K&nbsp;€ im Monat, <mark>ohne mehr Content</mark> zu posten</h1>
   <p class="sub" data-intro data-ih="sub">Das Funnel-System, mit dem Fitness-Coaches <b>jede Woche 8 bis 15 qualifizierte Bewerbungen</b> bekommen. Schau dir das Video ganz an, bevor du dich bewirbst.</p>
@@ -329,53 +355,57 @@ input[type=range]:focus-visible{outline:2px solid var(--sig);outline-offset:8px}
     <span><b>J. Richter</b> 8,4K → 21,7K € <i data-i="tk1">in 74 Tagen</i></span><span><b>L. Neumann</b> 6,1K → 17,9K € <i data-i="tk2">in 61 Tagen</i></span><span><b>M. Sander</b> 11K → 32,4K € <i data-i="tk3">in 88 Tagen</i></span><span><b>F. Kraus</b> 4,9K → 14,2K € <i data-i="tk4">in 52 Tagen</i></span><span><b>T. Wolf</b> 12,3K → 29,8K € <i data-i="tk5">in 90 Tagen</i></span></div></div>
 </section>
 
-<section class="proof wrap" id="proof">
-  <div class="center"><span class="k" data-i="pr_k">Ergebnisse</span><h2 style="margin-top:20px" data-split data-ih="pr_h">Was passiert, wenn<br><em>das System läuft.</em></h2></div>
+<div class="vband" aria-hidden="true">
+  <div class="vrow" data-vmarq="70" data-skew><div><span>10K <i>→</i> 30K</span><b>◆</b><span class="o" data-i="mq1">Ohne mehr Content</span><b>◆</b><span class="s" data-i="mq2">8–15 Bewerbungen pro Woche</span><b>◆</b><span class="o" data-i="mq3">In 90 Tagen</span><b>◆</b></div></div>
+</div>
+
+<section class="proof wrap" id="proof" data-chapter="Ergebnisse" data-chapter-en="Results">
+  <div class="center"><span class="k" data-scramble data-i="pr_k">Ergebnisse</span><h2 style="margin-top:20px" data-skew data-split data-ih="pr_h">Was passiert, wenn<br><em>das System läuft.</em></h2></div>
   <div class="wall" data-stagger>
-    <div class="wc pay"><div class="hd"><span class="ic" style="background:rgba(60,207,142,.15);color:#3ccf8e">€</span><div><b data-i="w1t">Zahlung eingegangen</b> · <span data-i="w1s">vor 2 Min.</span></div></div><div class="amt">+3.000,00 €</div><p data-i="w1p">Coaching 12 Wochen · Einmalzahlung</p></div>
-    <div class="wc"><div class="hd"><span class="ini" style="background:#ffd24a">F</span><div><b>Felix K.</b><br><span data-i="w2s">Online-Fitnesscoach</span></div></div><div class="chat"><div class="m me" data-i="w2a">4 Calls morgen. Alle über die Bewerbung. Bro, was passiert hier 😅</div><div class="m" data-i="w2b">Das ist die Story-Sequenz von Montag. Läuft genau wie geplant.</div><small data-i="w2c">Di, 21:14</small></div></div>
-    <div class="wc"><div class="hd"><span class="ic" style="background:rgba(255,74,28,.15);color:#ff4a1c">↗</span><b data-i="w3t">Umsatz pro Monat</b></div><div class="bars"><div><i style="height:30%"></i><span>Aug</span></div><div><i style="height:36%"></i><span>Sep</span></div><div><i style="height:62%"></i><span>Okt</span></div><div><i style="height:96%"></i><span>Nov</span></div></div><div class="big2"><s>8.900 €</s>27.940 €</div></div>
-    <div class="wc"><p class="qt" data-i="w4">Drei Jahre lang nie über 9K. Im zweiten Monat mit dem Funnel waren es 19.800 €, und ich hab weniger gepostet als vorher.</p><div class="who"><span class="ini" style="background:#ff4a1c">J</span><div><b>Jonas R.</b><span data-i="w4s">Online-Fitnesscoach</span></div><span class="r">8,4K → 21,7K</span></div></div>
-    <div class="wc"><div class="hd"><span class="ic" style="background:rgba(255,74,28,.15);color:#ff4a1c">▦</span><div><b data-i="w5t">Diese Woche: 11 Calls gebucht</b></div></div><div class="cal"><span class="b"></span><span></span><span class="b"></span><span class="b"></span><span></span><span class="b"></span><span class="b"></span><span></span><span class="b"></span><span class="b"></span><span></span><span class="b"></span><span class="b"></span><span class="b"></span><span></span></div></div>
-    <div class="wc"><div class="hd"><span class="ini" style="background:#3ccf8e">L</span><div><b>Lea N.</b><br><span data-i="w6s">Ernährungscoach</span></div></div><div class="chat"><div class="m me" data-i="w6a">Erste Bewerbung 40 Minuten nach dem Launch 🙏</div><small data-i="w6c">Fr, 18:02</small></div></div>
-    <div class="wc pay"><div class="hd"><span class="ic" style="background:rgba(60,207,142,.15);color:#3ccf8e">€</span><div><b data-i="w1t">Zahlung eingegangen</b> · <span data-i="w7s">heute</span></div></div><div class="amt">+1.800,00 €</div><p data-i="w7p">Ratenzahlung 1 von 3</p></div>
-    <div class="wc"><p class="qt" data-i="w8">Das Beste: Ich schreibe niemandem mehr hinterher. Die Leute kommen vorqualifiziert in den Call und wissen schon, was es kostet.</p><div class="who"><span class="ini" style="background:#ece9e2">M</span><div><b>Marco S.</b><span data-i="w8s">Personal Trainer, online</span></div><span class="r">11K → 32,4K</span></div></div>
-    <div class="wc"><div class="hd"><span class="ic" style="background:rgba(255,210,74,.15);color:#ffd24a">%</span><b data-i="w9t">Abschlussquote im Call</b></div><div class="big2"><s>18 %</s>41 %</div><p class="wnote" data-i="w9p">Weil nur noch qualifizierte Bewerber im Kalender landen.</p></div>
+    <div class="wc pay" data-spot="4"><div class="hd"><span class="ic" style="background:rgba(60,207,142,.15);color:#3ccf8e">€</span><div><b data-i="w1t">Zahlung eingegangen</b> · <span data-i="w1s">vor 2 Min.</span></div></div><div class="amt">+3.000,00 €</div><p data-i="w1p">Coaching 12 Wochen · Einmalzahlung</p></div>
+    <div class="wc" data-spot="4"><div class="hd"><span class="ini" style="background:#ffd24a">F</span><div><b>Felix K.</b><br><span data-i="w2s">Online-Fitnesscoach</span></div></div><div class="chat"><div class="m me" data-i="w2a">4 Calls morgen. Alle über die Bewerbung. Bro, was passiert hier 😅</div><div class="m" data-i="w2b">Das ist die Story-Sequenz von Montag. Läuft genau wie geplant.</div><small data-i="w2c">Di, 21:14</small></div></div>
+    <div class="wc" data-spot="4"><div class="hd"><span class="ic" style="background:rgba(255,74,28,.15);color:#ff4a1c">↗</span><b data-i="w3t">Umsatz pro Monat</b></div><div class="bars"><div><i style="height:30%"></i><span>Aug</span></div><div><i style="height:36%"></i><span>Sep</span></div><div><i style="height:62%"></i><span>Okt</span></div><div><i style="height:96%"></i><span>Nov</span></div></div><div class="big2"><s>8.900 €</s>27.940 €</div></div>
+    <div class="wc" data-spot="4"><p class="qt" data-i="w4">Drei Jahre lang nie über 9K. Im zweiten Monat mit dem Funnel waren es 19.800 €, und ich hab weniger gepostet als vorher.</p><div class="who"><span class="ini" style="background:#ff4a1c">J</span><div><b>Jonas R.</b><span data-i="w4s">Online-Fitnesscoach</span></div><span class="r">8,4K → 21,7K</span></div></div>
+    <div class="wc" data-spot="4"><div class="hd"><span class="ic" style="background:rgba(255,74,28,.15);color:#ff4a1c">▦</span><div><b data-i="w5t">Diese Woche: 11 Calls gebucht</b></div></div><div class="cal"><span class="b"></span><span></span><span class="b"></span><span class="b"></span><span></span><span class="b"></span><span class="b"></span><span></span><span class="b"></span><span class="b"></span><span></span><span class="b"></span><span class="b"></span><span class="b"></span><span></span></div></div>
+    <div class="wc" data-spot="4"><div class="hd"><span class="ini" style="background:#3ccf8e">L</span><div><b>Lea N.</b><br><span data-i="w6s">Ernährungscoach</span></div></div><div class="chat"><div class="m me" data-i="w6a">Erste Bewerbung 40 Minuten nach dem Launch 🙏</div><small data-i="w6c">Fr, 18:02</small></div></div>
+    <div class="wc pay" data-spot="4"><div class="hd"><span class="ic" style="background:rgba(60,207,142,.15);color:#3ccf8e">€</span><div><b data-i="w1t">Zahlung eingegangen</b> · <span data-i="w7s">heute</span></div></div><div class="amt">+1.800,00 €</div><p data-i="w7p">Ratenzahlung 1 von 3</p></div>
+    <div class="wc" data-spot="4"><p class="qt" data-i="w8">Das Beste: Ich schreibe niemandem mehr hinterher. Die Leute kommen vorqualifiziert in den Call und wissen schon, was es kostet.</p><div class="who"><span class="ini" style="background:#ece9e2">M</span><div><b>Marco S.</b><span data-i="w8s">Personal Trainer, online</span></div><span class="r">11K → 32,4K</span></div></div>
+    <div class="wc" data-spot="4"><div class="hd"><span class="ic" style="background:rgba(255,210,74,.15);color:#ffd24a">%</span><b data-i="w9t">Abschlussquote im Call</b></div><div class="big2"><s>18 %</s>41 %</div><p class="wnote" data-i="w9p">Weil nur noch qualifizierte Bewerber im Kalender landen.</p></div>
   </div>
   <p class="wnote center" data-i="wdisc">Fiktive Beispiele dieses Konzepts: Namen, Nachrichten und Zahlen sind erfunden.</p>
 </section>
 
-<section class="prob">
+<section class="prob" data-chapter="Engpass" data-chapter-en="Bottleneck">
   <div class="narrow">
-    <span class="k" data-i="p_k">Ehrlich gesagt</span>
-    <h2 style="margin-top:20px" data-split data-ih="p_h">Kommt dir das<br><em>bekannt vor?</em></h2>
+    <span class="k" data-scramble data-i="p_k">Ehrlich gesagt</span>
+    <h2 style="margin-top:20px" data-skew data-split data-ih="p_h">Kommt dir das<br><em>bekannt vor?</em></h2>
     <ul class="pl" data-stagger data-ih="pl"><li>Du postest jeden Tag, aber in deinen DMs ist es still.</li><li>Die Leads, die kommen, fragen zuerst nach dem Preis und sind dann weg.</li><li>Ein Monat 14K, der nächste 6K. Planen kannst du so nichts.</li><li>Du hast schon Kurse gekauft und sitzt trotzdem allein mit Canva und Automationen da.</li></ul>
     <div class="strike" id="strike"><div data-i="s1">Mehr Reels.</div><div data-i="s2">Mehr Stories.</div><div data-i="s3">Mehr DMs.</div></div>
-    <h2 class="reframe" data-split data-ih="p_h2">Dein Engpass ist nicht dein Content.<br><em>Es ist das, was danach passiert.</em></h2>
+    <h2 class="reframe" data-wordlight data-ih="p_h2">Dein Engpass ist nicht dein Content.<br><em>Es ist das, was danach passiert.</em></h2>
   </div>
 </section>
 
-<section class="mech wrap" id="pipeline">
-  <span class="k" data-i="m_k">Die Methode</span>
-  <h2 style="margin-top:20px" data-split data-ih="m_h">Die FORMWERK-<br><em>Pipeline.</em></h2>
+<section class="mech wrap" id="pipeline" data-chapter="Methode" data-chapter-en="Method">
+  <span class="k" data-scramble data-i="m_k">Die Methode</span>
+  <h2 style="margin-top:20px" data-skew data-split data-ih="m_h">Die FORMWERK-<br><em>Pipeline.</em></h2>
   <p class="lead" data-reveal data-i="m_p">Vier Stufen zwischen deinem Content und deinem Kalender. Wir bauen jede davon fertig und messen, wo Leute abspringen.</p>
   <div class="pipe" id="pipe">
     <svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M60 20H940"/><path class="fl" d="M60 20H940"/></svg>
     <div class="stg">
-      <div class="sg"><div class="no"><b>1</b><span data-i="sg1s">Reichweite</span></div><h3 data-i="sg1h">Content</h3><p data-i="sg1p">Dein Content bleibt, wie er ist. Wir sorgen nur dafür, dass Profilbesuche nicht verpuffen.</p><div class="n"><span data-count="12000">12.000</span><small data-i="sg1n">Profilbesuche</small></div></div>
-      <div class="sg"><div class="no"><b>2</b><span data-i="sg2s">Vertrauen</span></div><h3 data-i="sg2h">Story-Sequenz</h3><p data-i="sg2p">Sieben Tage Stories mit Ziel: Einwände klären, Ergebnisse zeigen, Neugier auf das Video wecken.</p><div class="n"><span data-count="1900">1.900</span><small data-i="sg2n">aktive Story-Viewer</small></div></div>
-      <div class="sg"><div class="no"><b>3</b><span data-i="sg3s">Verkauf</span></div><h3 data-i="sg3h">VSL</h3><p data-i="sg3p">Ein Video, das dein Angebot erklärt, bevor du sprichst. Wir schreiben das Skript und schneiden es.</p><div class="n"><span data-count="640">640</span><small data-i="sg3n">Video-Views</small></div></div>
-      <div class="sg"><div class="no"><b>4</b><span data-i="sg4s">Filter</span></div><h3 data-i="sg4h">Bewerbung</h3><p data-i="sg4p">Sechs Fragen trennen Interessenten von Käufern. Nur die Richtigen landen in deinem Kalender.</p><div class="n"><span data-count="96">96</span><small data-i="sg4n">Bewerbungen</small></div></div>
-      <div class="sg last"><div class="no"><b>✓</b><span data-i="sg5s">Ergebnis</span></div><h3 data-i="sg5h">Neue Kunden</h3><p data-i="sg5p">Du führst nur noch Calls mit Leuten, die schon wissen, was sie wollen und was es kostet.</p><div class="n"><span data-count="14">14</span><small data-i="sg5n">Kunden pro Monat</small></div></div>
+      <div class="sg" data-spot="7"><div class="no"><b>1</b><span data-i="sg1s">Reichweite</span></div><h3 data-i="sg1h">Content</h3><p data-i="sg1p">Dein Content bleibt, wie er ist. Wir sorgen nur dafür, dass Profilbesuche nicht verpuffen.</p><div class="n"><span data-count="12000">12.000</span><small data-i="sg1n">Profilbesuche</small></div></div>
+      <div class="sg" data-spot="7"><div class="no"><b>2</b><span data-i="sg2s">Vertrauen</span></div><h3 data-i="sg2h">Story-Sequenz</h3><p data-i="sg2p">Sieben Tage Stories mit Ziel: Einwände klären, Ergebnisse zeigen, Neugier auf das Video wecken.</p><div class="n"><span data-count="1900">1.900</span><small data-i="sg2n">aktive Story-Viewer</small></div></div>
+      <div class="sg" data-spot="7"><div class="no"><b>3</b><span data-i="sg3s">Verkauf</span></div><h3 data-i="sg3h">VSL</h3><p data-i="sg3p">Ein Video, das dein Angebot erklärt, bevor du sprichst. Wir schreiben das Skript und schneiden es.</p><div class="n"><span data-count="640">640</span><small data-i="sg3n">Video-Views</small></div></div>
+      <div class="sg" data-spot="7"><div class="no"><b>4</b><span data-i="sg4s">Filter</span></div><h3 data-i="sg4h">Bewerbung</h3><p data-i="sg4p">Sechs Fragen trennen Interessenten von Käufern. Nur die Richtigen landen in deinem Kalender.</p><div class="n"><span data-count="96">96</span><small data-i="sg4n">Bewerbungen</small></div></div>
+      <div class="sg last" data-spot="7"><div class="no"><b>✓</b><span data-i="sg5s">Ergebnis</span></div><h3 data-i="sg5h">Neue Kunden</h3><p data-i="sg5p">Du führst nur noch Calls mit Leuten, die schon wissen, was sie wollen und was es kostet.</p><div class="n"><span data-count="14">14</span><small data-i="sg5n">Kunden pro Monat</small></div></div>
     </div>
   </div>
   <p class="pnote" data-i="pnote">Beispielzahlen für einen Coach mit 12.000 Profilbesuchen im Monat.</p>
 </section>
 
-<section id="stack">
+<section id="stack" data-chapter="Fallbeispiel" data-chapter-en="Case study">
   <div class="sstage">
     <canvas id="scv" aria-label="Umsatz-Stapel als 3D-Grafik"></canvas>
-    <div class="shud"><span class="k" data-i="st_k">Fallbeispiel</span><div class="nm" data-i="st_n">Max, 27 · Online-Fitnesscoach</div><b id="rev">10.000 €</b><span data-i="st_u">Umsatz pro Monat</span></div>
+    <div class="shud"><span class="k" data-scramble data-i="st_k">Fallbeispiel</span><div class="nm" data-i="st_n">Max, 27 · Online-Fitnesscoach</div><b id="rev">10.000 €</b><span data-i="st_u">Umsatz pro Monat</span></div>
     <div class="sch" id="sch">
       <div><small data-i="m1k">Monat 1</small><h3 data-i="m1h">Analyse</h3><p data-i="m1p">Engpass gefunden: 70 % der Profilbesucher sahen nie ein Angebot. Prognose vor dem Start: 24 bis 31K.</p></div>
       <div><small data-i="m2k">Monat 2</small><h3 data-i="m2h">Funnel live</h3><p data-i="m2p">VSL gedreht, Bewerbungsseite und Story-Sequenz live. 23 Bewerbungen im ersten Monat.</p></div>
@@ -385,9 +415,9 @@ input[type=range]:focus-visible{outline:2px solid var(--sig);outline-offset:8px}
   </div>
 </section>
 
-<section class="calc" id="rechner">
+<section class="calc" id="rechner" data-chapter="Rechner" data-chapter-en="Calculator">
   <div class="wrap">
-    <span class="k" data-i="ca_k">Funnel-Rechner</span>
+    <span class="k" data-scramble data-i="ca_k">Funnel-Rechner</span>
     <h2 data-split data-ih="ca_h" style="margin-top:20px">Was dein Funnel<br><em>bringen kann.</em></h2>
     <div class="cg">
       <div data-reveal>
@@ -408,9 +438,9 @@ input[type=range]:focus-visible{outline:2px solid var(--sig);outline-offset:8px}
   </div>
 </section>
 
-<section class="offer" id="angebot">
+<section class="offer" id="angebot" data-chapter="Angebot" data-chapter-en="Offer" data-wipe>
   <div class="narrow">
-    <div class="center"><span class="k" data-i="o_k">Das Angebot</span><h2 style="margin-top:20px" data-split data-ih="o_h">Alles gebaut.<br><em>Nichts zum Selbermachen.</em></h2></div>
+    <div class="center"><span class="k" data-scramble data-i="o_k">Das Angebot</span><h2 style="margin-top:20px" data-skew data-split data-ih="o_h">Alles gebaut.<br><em>Nichts zum Selbermachen.</em></h2></div>
     <div class="stack2">
       <div class="row"><span class="ck">✓</span><div><h3 data-i="v1h">VSL: Skript, Dreh-Briefing und Schnitt</h3><p data-i="v1p">Ein Video in deinem Look, das dein Angebot erklärt und Einwände vorher klärt.</p></div><span class="v" data-i="v1v">Wert 3.500 €</span></div>
       <div class="row"><span class="ck">✓</span><div><h3 data-i="v2h">Bewerbungsseite mit Qualifizierung</h3><p data-i="v2p">Sechs Fragen, automatische Auswertung, nur passende Leads im Kalender.</p></div><span class="v" data-i="v2v">Wert 2.500 €</span></div>
@@ -419,37 +449,37 @@ input[type=range]:focus-visible{outline:2px solid var(--sig);outline-offset:8px}
       <div class="row"><span class="ck">✓</span><div><h3 data-i="v5h">Setter- und Closing-Skripte</h3><p data-i="v5p">Der Gesprächsleitfaden, mit dem unsere Coaches 30 bis 40 % abschließen.</p></div><span class="v" data-i="v5v">Wert 1.500 €</span></div>
       <div class="row"><span class="ck">✓</span><div><h3 data-i="v6h">12 Wochen Optimierung</h3><p data-i="v6p">Jede Woche ein Zahlen-Call, ein Engpass, ein Test.</p></div><span class="v" data-i="v6v">Wert 4.000 €</span></div>
       <div class="row bonus"><span class="ck">✓</span><div><h3 data-ih="v7h"><span>BONUS</span>Live-Dashboard für jede Funnel-Stufe</h3><p data-i="v7p">Du siehst jeden Tag, wo Leute abspringen. Ohne Tabellen.</p></div><span class="v" data-i="v7v">Wert 1.000 €</span></div>
-      <div class="tot"><div><small data-i="tot1">Gesamtwert</small><div class="tv">16.000 €</div></div><p data-i="tot2">Deine Investition besprechen wir im Erstgespräch, wenn wir deine Zahlen kennen. Ratenzahlung ist möglich.</p></div>
+      <div class="tot"><div><small data-i="tot1">Gesamtwert</small><div class="tv" data-odo>16.000 €</div></div><p data-i="tot2">Deine Investition besprechen wir im Erstgespräch, wenn wir deine Zahlen kennen. Ratenzahlung ist möglich.</p></div>
     </div>
     <div class="guar" id="guar">
       <div class="seal"><canvas id="pcv" aria-hidden="true"></canvas></div>
-      <div><span class="k" data-i="g_k">Risiko liegt bei uns</span><h3 style="margin-top:18px" data-ih="g_h">Die 90-Tage-<br><em>Garantie.</em></h3><p data-ih="g_p">Wenn du nach 90 Tagen nicht <b>mindestens 10 qualifizierte Bewerbungen im Monat</b> bekommst, arbeiten wir kostenlos weiter, bis es so ist. Ohne Kleingedrucktes.</p></div>
+      <div><span class="k" data-scramble data-i="g_k">Risiko liegt bei uns</span><h3 style="margin-top:18px" data-ih="g_h">Die 90-Tage-<br><em>Garantie.</em></h3><p data-ih="g_p">Wenn du nach 90 Tagen nicht <b>mindestens 10 qualifizierte Bewerbungen im Monat</b> bekommst, arbeiten wir kostenlos weiter, bis es so ist. Ohne Kleingedrucktes.</p></div>
     </div>
     <div class="center" style="margin-top:70px" data-reveal><div class="cta"><a class="btn" href="bewerbung/"><span data-i="cta">Kostenloses Erstgespräch sichern</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small><span data-i="c1">Bewerbung in 2 Minuten</span><span data-i="c2">Nur 4 neue Coaches im Januar</span></small></div></div>
   </div>
 </section>
 
-<section class="fit">
+<section class="fit" data-chapter="Für wen" data-chapter-en="Who it fits">
   <div class="wrap">
-    <div class="center"><span class="k" data-i="fi_k">Ehrlich gesagt</span><h2 style="margin-top:20px" data-split data-ih="fi_h">Für wen<br><em>das passt.</em></h2></div>
+    <div class="center"><span class="k" data-scramble data-i="fi_k">Ehrlich gesagt</span><h2 style="margin-top:20px" data-skew data-split data-ih="fi_h">Für wen<br><em>das passt.</em></h2></div>
     <div class="fg"><div data-reveal><h3 data-i="fy">Für dich, wenn</h3><ul data-ih="fyl"><li>du bereits 5 bis 20K im Monat machst</li><li>dein Coaching nachweislich Ergebnisse liefert</li><li>du bereit bist, einmal ein Video aufzunehmen</li><li>du Entscheidungen nach Zahlen triffst, nicht nach Gefühl</li></ul></div>
       <div class="no" data-reveal><h3 data-i="fn">Nicht für dich, wenn</h3><ul data-ih="fnl"><li>du gerade erst startest und noch keine Kunden hattest</li><li>du schnelles Geld ohne echtes Angebot suchst</li><li>du keine Zeit für Kundengespräche hast</li><li>du lieber alles selbst bauen willst</li></ul></div></div>
   </div>
 </section>
 
-<section class="fd">
+<section class="fd" data-chapter="Gründer" data-chapter-en="Founder">
   <div class="wrap fdg">
     <div class="ph" data-img><img src="img/founder.webp" alt="Daniel, Gründer von FORMWERK" data-ia="alt:dalt" loading="lazy"></div>
-    <div><span class="k" data-i="d_k">Warum es FORMWERK gibt</span><h2 style="margin-top:20px" data-split data-ih="d_h">Ich war<br><em>selbst Coach.</em></h2>
+    <div><span class="k" data-scramble data-i="d_k">Warum es FORMWERK gibt</span><h2 style="margin-top:20px" data-skew data-split data-ih="d_h">Ich war<br><em>selbst Coach.</em></h2>
       <p data-reveal data-ih="d_p1">Vier Jahre lang hab ich jeden Tag gepostet, in DMs verkauft und bei 9K im Monat festgehangen. Mein Coaching war gut. <b>Mein System war keins.</b></p>
       <p data-reveal data-ih="d_p2">Als ich den Funnel gebaut hatte, hat sich mein Umsatz in fünf Monaten verdreifacht, bei weniger Content. Heute bauen wir genau dieses System für andere Coaches, fertig statt als Kurs.</p>
       <div class="sig" data-reveal>Daniel Brück<small data-i="d_s">Gründer, FORMWERK</small></div></div>
   </div>
 </section>
 
-<section class="faq">
+<section class="faq" data-chapter="FAQ" data-chapter-en="FAQ">
   <div class="narrow">
-    <div class="center"><span class="k">FAQ</span><h2 style="margin-top:20px" data-split data-ih="q_h">Fragen, die<br><em>jeder stellt.</em></h2></div>
+    <div class="center"><span class="k" data-scramble>FAQ</span><h2 style="margin-top:20px" data-skew data-split data-ih="q_h">Fragen, die<br><em>jeder stellt.</em></h2></div>
     <div class="acc" data-acc>
       <div><button aria-expanded="true" data-i="q1">Was kostet das?</button><div class="ans"><p data-i="a1">Das hängt von deinem Engpass ab. Im Erstgespräch rechnen wir mit deinen echten Zahlen und du bekommst ein festes Angebot. Ratenzahlung ist möglich.</p></div></div>
       <div><button aria-expanded="false" data-i="q2">Wie viel Zeit muss ich investieren?</button><div class="ans"><p data-i="a2">Rund drei Stunden für den VSL-Dreh und 30 Minuten pro Woche für den Zahlen-Call. Den Rest bauen wir.</p></div></div>
@@ -461,13 +491,14 @@ input[type=range]:focus-visible{outline:2px solid var(--sig);outline-offset:8px}
   </div>
 </section>
 
-<section class="fin">
-  <span class="k" data-i="fin_k">Letzter Schritt</span>
+<section class="fin" data-chapter="Bewerbung" data-chapter-en="Apply">
+  <span class="k" data-scramble data-i="fin_k">Letzter Schritt</span>
   <h2 style="margin:20px auto 0;max-width:12em" data-split data-ih="fin_h">Bewirb dich für ein<br><em>kostenloses Erstgespräch.</em></h2>
   <p class="lead" data-reveal data-i="fin_p">Wir schauen uns deinen Funnel vorher an. Im Call bekommst du eine ehrliche Prognose, auch wenn wir nicht zusammenarbeiten.</p>
   <div class="cap2" data-reveal><div><b data-i="cp1">Plätze im Januar</b><span data-i="cp2">3 von 4 vergeben</span></div><i><s></s></i></div>
   <div class="cta" data-reveal><a class="btn" href="bewerbung/" data-magnetic=".15"><span data-magnetic-inner data-i="cta">Kostenloses Erstgespräch sichern</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small><span data-i="c1">Bewerbung in 2 Minuten</span><span data-i="c3">Kostenlos und unverbindlich</span></small></div>
 </section>
+<div class="giant-w"><div class="giant" data-giant>FORMWERK</div></div>
 </main>
 <footer class="foot"><p data-ih="foot">Konzeptprojekt · Design &amp; Build: <a href="/">Jan-Louis Bolze</a> · FORMWERK ist eine fiktive Marke. Alle Personen, Nachrichten, Zahlen und Ergebnisse auf dieser Seite sind erfundene Beispiele und keine Erfolgsversprechen. Fotos KI-generiert.</p><p style="margin-top:8px"><a href="/impressum" data-i="imp">Impressum</a> · <a href="/datenschutz" data-i="priv">Datenschutz</a></p></footer>
 <div class="sb" id="sb"><span data-ih="sb">Januar: <b>nur noch 1 Platz frei</b></span><a href="bewerbung/" data-i="sbc">Erstgespräch sichern</a></div>
@@ -507,12 +538,14 @@ fin_k:"Last step",fin_h:'Apply for a<br><em>free strategy call.</em>',fin_p:"We 
 foot:'Concept project · design &amp; build: <a href="/">Jan-Louis Bolze</a> · FORMWERK is a fictional brand. All people, messages, numbers and results on this page are made-up examples, not promises. AI-generated photos.',imp:"Imprint",priv:"Privacy",sb:"January: <b>only 1 spot left</b>",sbc:"Book your call",
 _cap:["If you’re a fitness coach making between 5 and 20K a month…","…this is the most important video you’ll watch today.","Because your problem is <em>not</em> a lack of reach.","Your problem is what happens after someone visits your profile.","In the next 11 minutes I’ll show you the 4-stage pipeline…","…that gets our coaches predictable applications every week."]}};
 </script>
+<script>Object.assign(I18N.de,{mq1:"Ohne mehr Content",mq2:"8–15 Bewerbungen pro Woche",mq3:"In 90 Tagen"});Object.assign(I18N.en,{mq1:"Without more content",mq2:"8–15 applications a week",mq3:"In 90 days"});</script>
 <script src="/work/vendor/gsap/gsap.min.js"></script>
 <script src="/work/vendor/gsap/ScrollTrigger.min.js"></script>
 <script src="/work/vendor/gsap/SplitText.min.js"></script>
 <script src="/work/vendor/lenis/lenis.min.js"></script>
 <script src="/work/concept.js"></script>
 <script src="/work/motion.js"></script>
+<script src="/work/award.js"></script>
 <script>
 (function(){
   var g=window.gsap,M=window.M||{},reduce=!g||M.reduce,$=function(s){return document.querySelector(s)};
