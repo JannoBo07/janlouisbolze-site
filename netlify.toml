@@ -29,6 +29,12 @@
 
 
 [[redirects]]
+  from = "/work"
+  to = "https://app.janlouisbolze.com/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/work/*"
   to = "https://app.janlouisbolze.com/"
   status = 301
