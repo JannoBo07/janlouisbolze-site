@@ -18,18 +18,18 @@ const T={
   s1:"Views in 90 Tagen",s2:"Views in einem Monat (Rekord)",s3:"in 30 Tagen verdient",s4:"Umsatz zum Vormonat",earn:"Einnahmen · 30 Tage",d1:"Tag 1",d30:"Tag 30",pay:"Auszahlungen",bon:"Boni"}
 };
 /* three cards: Websites on the left, UGC and Instagram on the right */
-const SITES=[["Growth OS","https://app.janlouisbolze.com/",1],["FORMWERK","/work/formwerk/"],["Fluxboard","/work/fluxboard/"],["Elias Hart","/work/elias-hart/"]];
+const SITES=[["Growth OS","https://app.janlouisbolze.com/",1]];
 const VENT=[
  {id:"ugc",n:"UGC",c:"--cy",role:{en:"Creator",de:"Creator"},m:{en:"4.2M views",de:"4,2 Mio. Views"},
   d:{en:"I make short-form videos for AI brands and get paid for the reach they bring. Started from zero, now on five platforms.",de:"Ich mache Short-Form-Videos für AI-Brands und werde für die Reichweite bezahlt, die sie bringen. Von null gestartet, heute auf fünf Plattformen."},links:[],stats:true},
  {id:"instagram",n:"Instagram",c:"--am",role:{en:"Journey",de:"Journey"},m:{en:"@raw_jano",de:"@raw_jano"},
   d:{en:"My journey, unfiltered. Body, business and everything in between.",de:"Meine Journey, ungefiltert. Körper, Business und alles dazwischen."},
   links:[["@raw_jano","https://www.instagram.com/raw_jano/"]]},
- {id:"websites",n:"Websites",c:"--te",role:{en:"Web design",de:"Webdesign"},m:{en:SITES.length+" sites",de:SITES.length+" Seiten"},
-  d:{en:"Sites I designed and built. See for yourself.",de:"Seiten, die ich designt und gebaut habe. Sieh selbst."},
+ {id:"websites",n:"Websites",c:"--te",role:{en:"Web design",de:"Webdesign"},m:{en:"Growth OS",de:"Growth OS"},
+  d:{en:"Growth OS: my AI COO for coaches & creators. Built by me, live.",de:"Growth OS: mein KI-COO für Coaches & Creator. Selbst gebaut, live."},
   links:[],sites:true}
 ];
-/* the Websites popover lists every site; Nexus stays last */
+/* the Websites popover lists Growth OS */
 /* cumulative UGC earnings over the last 30 days (USD), read off the payout app on 7 Dec: payouts + bonuses per day */
 const PAY=Array(19).fill(4220).concat(Array(7).fill(12361),Array(4).fill(16148));
 const BON=[0].concat(Array(29).fill(850));
@@ -228,7 +228,7 @@ function popHTML(v){
     <div class="eg" role="img" aria-label="${t.earn}: ${lang==='en'?'$16,998':'16.998 $'}"><div class="eh"><span>${t.earn}</span><b>${lang==='en'?'$16,998':'16.998 $'}</b></div>${earnSVG()}
     <div class="ex"><span>${t.d1}</span><span>${t.d30}</span></div>
     <div class="el"><span><i style="background:var(--cy)"></i>${t.pay} ${lang==='en'?'$16.1K':'16,1K $'}</span><span><i style="background:var(--am)"></i>${t.bon} ${lang==='en'?'$850':'850 $'}</span></div></div>`}
-  if(v.sites)extra=`<ul class="sl">${SITES.map((s,k)=>`<li style="--i:${k}"><a href="${s[1]}"${s[1][0]==='/'?'':' target="_blank" rel="noopener"'}><span><b class="ix">${String(k+1).padStart(2,'0')}</b>${esc(s[0])}${s[2]?`<i class="mn">${lang==='en'?'Main':'Haupt'}</i>`:''}</span><em class="vw">${lang==='en'?'View':'Ansehen'} <i aria-hidden="true">→</i></em></a></li>`).join('')}</ul><a class="go" href="/work/">${lang==='en'?'See all websites':'Alle Websites ansehen'} →</a>`;
+  if(v.sites)extra=`<ul class="sl">${SITES.map((s,k)=>`<li style="--i:${k}"><a href="${s[1]}"${s[1][0]==='/'?'':' target="_blank" rel="noopener"'}><span><b class="ix">${String(k+1).padStart(2,'0')}</b>${esc(s[0])}${s[2]?`<i class="mn">${lang==='en'?'Main':'Haupt'}</i>`:''}</span><em class="vw">${lang==='en'?'View':'Ansehen'} <i aria-hidden="true">→</i></em></a></li>`).join('')}</ul><a class="go" href="https://app.janlouisbolze.com/" target="_blank" rel="noopener">${lang==='en'?'Open Growth OS':'Growth OS öffnen'} →</a>`;
   const links=v.links.map(l=>`<a class="go" href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join('');
   return `<div class="ph"><span class="role"><i></i>${esc(v.role[lang])}</span><button type="button" class="x" aria-label="${t.close}"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
    <h3 id="popTitle">${esc(v.n)}</h3><p>${esc(v.d[lang])}</p>${extra}${links?`<div>${links}</div>`:''}`;

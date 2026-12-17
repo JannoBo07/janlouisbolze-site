@@ -27,7 +27,9 @@
   status = 301
   force = true
 
-[[headers]]
-  for = "/work/*"
-  [headers.values]
-    Cache-Control = "public, max-age=3600, stale-while-revalidate=604800"
+
+[[redirects]]
+  from = "/work/*"
+  to = "https://app.janlouisbolze.com/"
+  status = 301
+  force = true
