@@ -55,7 +55,7 @@ async function rotate(){
    (left/right on desktop, bottom on phones), never through the logo, bend at 45° like a routed board,
    drop vias at the bends and end in a connector on the card. Data packets run along each lane. */
 let powered=false,powerT=0,routes=[],deco=[],BW=0,BH=0,narrowB=false,openId=null;
-const litSet=new Set(),LOAD=920;
+const litSet=new Set(),LOAD=1250;
 function renderChips(){
   $('#chips').innerHTML=CARDS.map(v=>{const on=litSet.has(v.id)?' on':'',inner=`<span class="hl" aria-hidden="true"></span><span class="pin"></span><span class="n">${esc(v.n)}</span><span class="m">${esc(v.m)}</span>${v.href?'<span class="ar" aria-hidden="true">→</span>':''}<i class="cb a"></i><i class="cb b"></i>`;
     return v.href?`<a class="chip ${v.cls}${on}" style="--c:var(${v.c})" data-id="${v.id}" href="${v.href}" target="_blank" rel="noopener">${inner}</a>`
