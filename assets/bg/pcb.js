@@ -30,26 +30,38 @@ function bus(x,y,d,n,sp,steps,src,pts){const c=pts||centre(x,y,d,steps,10);const
     const lane={p,L,S:samp(p,6),near:da<db?0:1,dist:Math.min(da,db),col:colourAt((a[0]+b[0])/2,(a[1]+b[1])/2),lit:-1,src,end:R()<.55?'via':'pad'};P.lanes.push(lane);return lane});
   if(src)src.lanes.push(...ids);return ids}
 /* a chip with four buses at a fixed spot; h and v point from the corner towards the middle of the page */
-function corner(x,y,h,v,lab,top,bot){const s=52,c={k:'ic',x,y,s,pins:6,lanes:[],lab,boot:-1};P.comps.push(c);markRect(x-8,y-8,x+s+8,y+s+8);
+function corner(x,y,h,v,lab,top,bot,third){const s=52,c={k:'ic',x,y,s,pins:6,lanes:[],lab,boot:-1};P.comps.push(c);markRect(x-8,y-8,x+s+8,y+s+8);
   const run=(n,pts)=>bus(0,0,0,n,7,0,c,pts),mx=x+s/2,my=y+s/2,out=h<0?P.W+12:-12,far=v>0?top:bot+24;
   let a=h<0?x-8:x+s+8;run(4,[[a,my],[a+h*56,my],[a+h*120,my+v*64],[a+h*230,my+v*64]]);
   a=h<0?x+s+8:x-8;run(4,[[a,my],[a-h*28,my],[a-h*74,my-v*46],[out,my-v*46]]);
-  let b=v>0?y-8:y+s+8;run(3,[[mx,b],[mx,b-v*20],[mx-h*40,b-v*60],[mx-h*40,far]]);
+  let b=v>0?y-8:y+s+8;run(3,third||[[mx,b],[mx,b-v*20],[mx-h*40,b-v*60],[mx-h*40,far]]);
   b=v>0?y+s+8:y-8;run(3,[[mx,b],[mx,b+v*34],[mx+h*46,b+v*80],[mx+h*46,b+v*124]])}
+/* a chip at a fixed spot with hand-routed buses (for the black corners in the white) */
+function part(x,y,s,lab,runs){const c={k:'ic',x,y,s,pins:Math.floor((s-10)/7),lanes:[],lab,boot:-1};P.comps.push(c);markRect(x-8,y-8,x+s+8,y+s+8);
+  for(const[n,pts]of runs)bus(0,0,0,n,7,0,c,pts)}
+const cutW=()=>+document.documentElement.dataset.cut||0;
 function regions(){const out=[],pad=(r,p)=>({x0:r.left-p,y0:r.top-p,x1:r.right+p,y1:r.bottom+p});
   ['.hey','.line','nav.top','.power'].forEach(s=>{const e=document.querySelector(s);if(!e)return;const r=pad(F.rect(e),s==='nav.top'?0:26);
+    if(s==='nav.top'&&cutW())r.x1=F.W-cutW()+36;
     // the heading blocks span the whole column: on desktop keep only the width of their text free
     if(!F.mob&&(s==='.hey'||s==='.line')){const m=(r.x0+r.x1)/2,w=s==='.hey'?170:340;r.x0=Math.max(r.x0,m-w);r.x1=Math.min(r.x1,m+w)}out.push(r)});
   out.push({x0:CO.x-CO.w/2-92,y0:CO.y-CO.h/2-92,x1:CO.x+CO.w/2+92,y1:CO.y+CO.h/2+92});
   for(const c of CH){out.push({x0:c.x-c.w/2-56,y0:c.y-c.h/2-56,x1:c.x+c.w/2+56,y1:c.y+c.h/2+56});}
+  // nothing may sit half under the white below the lower slant
+  const c=cutW(),e=document.getElementById('edge');if(c&&e){const bot=F.rect(e).top;for(let y=bot;y<F.H;y+=10)out.push({x0:c-(y+10-bot)-18,y0:y,x1:F.W,y1:y+10})}
   // keep the corridors of the real board traces free (site.js publishes them on the board element)
   for(const q of F.corridors())out.push({x0:q[0]-26,y0:q[1]-24,x1:q[0]+26,y1:q[1]+24});
   return out}
 P.build=()=>{F.seed(opt.seed||42);P.W=F.W;P.H=F.H;cols=Math.ceil(F.W/CS);rows=Math.ceil(F.H/CS);occ=new Uint8Array(cols*rows);P.lanes=[];P.comps=[];P.leds=[];P.pulses=[];P.packets=[];
   CH=F.chips();CO=F.core();P.core=CO;P.chips=CH;for(const b of regions())markRect(b.x0,b.y0,b.x1,b.y1);
   const mob=F.mob,area=F.W*F.H,dens=.5;
-  if(!mob){const e=document.getElementById('edge'),bot=e?F.rect(e).top:F.VH-250;
-    corner(F.W-196,150,-1,1,'U21',72,bot);corner(132,Math.round(bot)-128,1,-1,'U22',72,bot);corner(F.W-196,Math.round(bot)-128,-1,-1,'U23',72,bot)}
+  if(!mob){const e=document.getElementById('edge'),bot=e?F.rect(e).top:F.VH-250,y=Math.round(bot),w=F.W,c=cutW(),lo=c>220,hi=c>375;
+    // cables run on into the black corners: U21 up into the header, U22 down below the old line
+    corner(w-196,150,-1,1,'U21',c?-14:72,bot,hi?[[w-170,142],[w-170,84],[w-214,40],[w-272,40]]:null);
+    corner(132,y-128,1,-1,'U22',72,bot,lo?[[158,y-68],[158,y-48],[118,y-8],[118,y+71]]:null);corner(w-196,y-128,-1,-1,'U23',72,bot);
+    if(hi){part(w-320,20,40,'U25',[[3,[[w-328,40],[w-336,40],[w-348,28],[w-348,-14]]],[2,[[w-300,68],[w-300,94],[w-340,134],[w-340,158]]]]);
+      bus(0,0,0,3,7,0,null,[[w-8,46],[w-116,46],[w-140,22],[w-140,-14]])}
+    if(lo)part(92,y+80,52,'U24',[[4,[[152,y+106],[182,y+106],[328,y-40],[420,y-40]]],[4,[[84,y+106],[64,y+106],[40,y+130],[-12,y+130]]],[3,[[118,y+140],[118,y+156],[92,y+182],[92,F.H+12]]]])}
   const nIC=Math.round(area/(mob?150000:95000)*dens);
   for(let t=0,made=0;t<400&&made<nIC;t++){const s=Math.round(34+R()*34),x=Math.round(30+R()*(F.W-60-s)),y=Math.round(90+R()*(F.H-120-s));let ok=true;
     for(let yy=y-22;yy<=y+s+22&&ok;yy+=CS)for(let xx=x-22;xx<=x+s+22;xx+=CS)if(!free(xx,yy)){ok=false;break}if(!ok)continue;
