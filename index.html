@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JB</title>
 <meta name="description" content="Jan-Louis Bolze. Ich baue Dinge: Growth OS, Funnels und Websites für Coaches &amp; Creator. Über 4,2 Mio. Views in 90 Tagen.">
-<meta name="theme-color" content="#0d0708">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://janlouisbolze.com/">
 <meta property="og:type" content="website">
@@ -70,6 +70,7 @@ nav.top .wrap{display:grid;place-items:center;height:72px}
 @media (max-width:600px){.logo svg{height:36px}}
 </style>
 <nav class="top" aria-label="Start">
+  <svg class="edge" id="edgeTop" aria-hidden="true"><path class="w" fill="#fff"/><path class="l" fill="none" stroke="#f0b64a" stroke-width="18" stroke-opacity=".34" filter="url(#eb2)"/><path class="l" fill="none" stroke="#ffc65c" stroke-width="6" stroke-opacity=".8" filter="url(#eb1)"/><path class="l" fill="none" stroke="#ffe7ae" stroke-width="2"/></svg>
   <div class="wrap">
     <a href="/" class="logo" aria-label="Jan-Louis Bolze, Startseite"><svg viewBox="0 0 175.8 409" aria-hidden="true"><use href="#jb" fill="url(#chrome)"/></svg></a>
   </div>
@@ -288,10 +289,10 @@ footer .legal a:hover{color:var(--ink)}
 :root{--edge:#e0a23a}
 /* Iron Man flavour: hot-rod red plates, gold seams, ice-blue light. When the power comes on, four armour plates
    lock around the core and the main card gets its red plate. Moves use transform and opacity only */
-nav.top{border-bottom:0}
-nav.top::before{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:var(--gold);
-  clip-path:polygon(0 0,calc(50% - 78px) 0,calc(50% - 66px) 11px,calc(50% + 66px) 11px,calc(50% + 78px) 0,100% 0,100% 1px,calc(50% + 78.5px) 1px,calc(50% + 66.5px) 12px,calc(50% - 66.5px) 12px,calc(50% - 78.5px) 1px,0 1px)}
-nav.top::after{content:"";position:absolute;left:calc(50% - 78px);width:156px;bottom:-10px;height:10px;background:rgba(13,7,8,.92);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,12px 100%)}
+/* white header like the footer: the same gold light line, stepping down around the logo */
+nav.top{background:#fff;border-bottom:0}
+nav.top .logo use{fill:#14090b}
+nav.top .edge{position:absolute;left:0;top:calc(100% - 1px);overflow:visible;pointer-events:none}
 .hudbar{position:sticky;top:0;height:0;z-index:41;pointer-events:none;font-family:var(--mono);font-size:13px;color:var(--mute)}
 .hudbar .wrap{display:flex;justify-content:space-between;transform:translateY(-46px)}
 .hudbar .up{color:var(--ice)}
