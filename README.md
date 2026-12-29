@@ -4,8 +4,9 @@ Personal site of Jan-Louis Bolze. Plain HTML, CSS and JS, no build step.
 
 ## Files
 
-- `index.html` – the site (one clean screen: greeting, circuit board, chip details, contact dialog)
-- `assets/site.js` – texts EN/DE, ventures, numbers, circuit animation, charts
+- `index.html` – the site, German only (one clean screen: greeting, circuit board with two cards, footer with the 1:1 application, contact dialog)
+- `assets/site.js` – texts, cards, numbers, circuit animation, chart
+- `assets/bg/` – animated background: finished layers moved by CSS, adapts to slow devices (see `core.js`)
 - `assets/fonts.css`, `assets/fonts/` – self-hosted fonts (no Google requests)
 - `impressum.html`, `datenschutz.html` – legal pages (German)
 - `danke.html` – page after the contact form was sent
@@ -14,9 +15,9 @@ Personal site of Jan-Louis Bolze. Plain HTML, CSS and JS, no build step.
 
 ## Change things
 
-- Texts: `T.en` / `T.de` at the top of `assets/site.js`
-- Chips (name, colour, text, links): `VENT` in `assets/site.js`; rotating lines: `lines` in `T`
-- Numbers: UGC chip popover in `popHTML` and `PLAT` in `assets/site.js`
+- Rotating lines: `LINES` at the top of `assets/site.js`
+- Cards (name, colour, text, link, place): `CARDS` in `assets/site.js`
+- Numbers: UGC popover in `popHTML`, `PAY` and `BON` in `assets/site.js`
 - Contact form goes to `jan-louis@bolze.de` via FormSubmit. The very first message triggers an activation email from FormSubmit, confirm it once.
 
 ## Deploy (Netlify)

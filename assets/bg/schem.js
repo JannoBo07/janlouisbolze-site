@@ -9,8 +9,8 @@ const blocked=(x0,y0,x1,y1)=>{for(const b of calm)if(x1>b[0]&&x0<b[2]&&y1>b[1]&&
 const taken=[];const overlaps=(x0,y0,x1,y1)=>taken.some(t=>x1>t[0]&&x0<t[2]&&y1>t[1]&&y0<t[3]);
 const colourAt=(x,y)=>{let best=null,bd=1e9;for(const c of chips){const a1=Math.atan2(y-core.y,x-core.x),a2=Math.atan2(c.y-core.y,c.x-core.x);let d=Math.abs(a1-a2);d=Math.min(d,Math.PI*2-d);if(d<bd){bd=d;best=c}}return best?F.resolve(best.c):F.colors.vi};
 S.build=()=>{F.seed(opt.seed||5);S.parts=[];S.wires=[];taken.length=0;core=F.core();chips=F.chips();
-  calm=opt.free?[]:['.hey','.line','.ctas','.power','.tap','.core'].map(s=>document.querySelector(s)).filter(Boolean).map(e=>{const r=F.rect(e);return[r.left-30,r.top-24,r.right+30,r.bottom+24]});
-  if(!opt.free){for(const c of chips)calm.push([c.x-c.w/2-24,c.y-c.h/2-24,c.x+c.w/2+24,c.y+c.h/2+24]);for(const c of chips)for(let i=0;i<=20;i++){const t=i/20,x=core.x+(c.x-core.x)*t,y=core.y+(c.y-core.y)*t;calm.push([x-40,y-34,x+40,y+34])}}
+  calm=opt.free?[]:['.hey','.line','.power','.core'].map(s=>document.querySelector(s)).filter(Boolean).map(e=>{const r=F.rect(e);return[r.left-30,r.top-24,r.right+30,r.bottom+24]});
+  if(!opt.free){for(const c of chips)calm.push([c.x-c.w/2-24,c.y-c.h/2-24,c.x+c.w/2+24,c.y+c.h/2+24]);for(const q of F.corridors())calm.push([q[0]-30,q[1]-28,q[0]+30,q[1]+28])}
   const want=Math.round(F.W*F.H/(F.mob?26000:17000)*(opt.density||1)),kinds=['R','R','R','C','C','L','D','Q','U','A'];
   for(let t=0;t<3000&&S.parts.length<want;t++){const k=kinds[Math.floor(R()*kinds.length)],vert=R()<.45;let w,h;
     if(k==='U'){w=4;h=2+Math.floor(R()*3)}else if(k==='A'){w=3;h=3}else if(k==='Q'){w=2;h=2}else{w=vert?1:3;h=vert?3:1}

@@ -1,8 +1,9 @@
 /* Circuit-board generator: routed buses with 45° bends, ICs, small parts, a graph of connected lanes,
-   plus the live layers (current flood after power, probe glow, pulses, packets, LEDs). Page coordinates. */
+   plus the live layer (current flood after power, pulses, packets, LEDs). Finished traces are baked into the
+   board layer, so per frame only what moves is drawn. No canvas shadows: glows are wide, pale strokes. */
 window.makePCB=function(F,opt={}){
 const DIRS=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]],CS=5,R=F.rnd;
-const P={lanes:[],comps:[],leds:[],nodes:new Map(),pulses:[],packets:[],base:document.createElement('canvas'),W:0,H:0};
+const P={lanes:[],comps:[],leds:[],nodes:new Map(),pulses:[],packets:[],W:0,H:0};
 let occ,cols,rows,CH=[],CO={x:0,y:0};
 const hex=P.hex=(c,a)=>{const[r,g,b]=F.rgb(c);return`rgba(${r},${g},${b},${a})`};
 const cell=(x,y)=>{const i=Math.floor(x/CS),j=Math.floor(y/CS);if(i<0||j<0||i>=cols||j>=rows)return-1;return j*cols+i};
@@ -29,9 +30,11 @@ function bus(x,y,d,n,sp,steps,src){const c=centre(x,y,d,steps,10);const ls=[];fo
     const lane={p,L,S:samp(p,6),near:da<db?0:1,dist:Math.min(da,db),col:colourAt((a[0]+b[0])/2,(a[1]+b[1])/2),lit:-1,src,end:R()<.55?'via':'pad'};P.lanes.push(lane);return lane});
   if(src)src.lanes.push(...ids);return ids}
 function regions(){const out=[],pad=(r,p)=>({x0:r.left-p,y0:r.top-p,x1:r.right+p,y1:r.bottom+p});
-  ['.hey','.line','.ctas','nav.top','.power','.tap'].forEach(s=>{const e=document.querySelector(s);if(e)out.push(pad(F.rect(e),s==='nav.top'?0:26))});
+  ['.hey','.line','nav.top','.power'].forEach(s=>{const e=document.querySelector(s);if(e)out.push(pad(F.rect(e),s==='nav.top'?0:26))});
   out.push({x0:CO.x-CO.w/2-46,y0:CO.y-CO.h/2-58,x1:CO.x+CO.w/2+46,y1:CO.y+CO.h/2+46});
-  for(const c of CH){out.push({x0:c.x-c.w/2-24,y0:c.y-c.h/2-24,x1:c.x+c.w/2+24,y1:c.y+c.h/2+24});for(let i=0;i<=24;i++){const t=i/24,x=CO.x+(c.x-CO.x)*t,y=CO.y+(c.y-CO.y)*t;out.push({x0:x-34,y0:y-30,x1:x+34,y1:y+30})}}
+  for(const c of CH){out.push({x0:c.x-c.w/2-24,y0:c.y-c.h/2-24,x1:c.x+c.w/2+24,y1:c.y+c.h/2+24});}
+  // keep the corridors of the real board traces free (site.js publishes them on the board element)
+  for(const q of F.corridors())out.push({x0:q[0]-26,y0:q[1]-24,x1:q[0]+26,y1:q[1]+24});
   return out}
 P.build=()=>{F.seed(opt.seed||42);P.W=F.W;P.H=F.H;cols=Math.ceil(F.W/CS);rows=Math.ceil(F.H/CS);occ=new Uint8Array(cols*rows);P.lanes=[];P.comps=[];P.leds=[];P.pulses=[];P.packets=[];
   CH=F.chips();CO=F.core();P.core=CO;P.chips=CH;for(const b of regions())markRect(b.x0,b.y0,b.x1,b.y1);
@@ -52,9 +55,8 @@ P.build=()=>{F.seed(opt.seed||42);P.W=F.W;P.H=F.H;cols=Math.ceil(F.W/CS);rows=Ma
   P.nodes=new Map();const key=p=>Math.round(p[0]/6)+','+Math.round(p[1]/6);
   P.lanes.forEach((l,i)=>{l.i=i;for(const e of [0,1]){const k=key(e?l.p[l.p.length-1]:l.p[0]);if(!P.nodes.has(k))P.nodes.set(k,[]);P.nodes.get(k).push([i,e])}});
   for(const c of P.comps)if(c.k==='ic')c.dist=Math.hypot(c.x+c.s/2-CO.x,c.y+c.s/2-CO.y);
-  if(F.st.powered)for(const l of P.lanes)l.lit=0;
-  P.drawBase()};
-P.drawBase=(ctx,scale=F.D)=>{const b=P.base;b.width=Math.round(F.W*scale);b.height=Math.round(F.H*scale);const x=ctx||b.getContext('2d');x.setTransform(scale,0,0,scale,0,0);x.clearRect(0,0,F.W,F.H);
+  };
+P.drawBase=x=>{
   x.lineCap='round';x.lineJoin='round';
   const path=l=>{x.beginPath();x.moveTo(l.p[0][0],l.p[0][1]);for(const q of l.p)x.lineTo(q[0],q[1]);x.stroke()};
   x.strokeStyle='rgba(11,13,18,.11)';x.lineWidth=3.2;P.lanes.forEach(path);x.strokeStyle='#fff';x.lineWidth=1.3;P.lanes.forEach(path);
@@ -70,29 +72,32 @@ const stroke=P.stroke=(cx,p)=>{cx.beginPath();cx.moveTo(p[0][0],p[0][1]);for(let
 P.pulseAt=(x,y,col,reach=70)=>{const Q={seen:new Set(),heads:[],t:0};
   for(const l of P.lanes){let bi=-1,bd=reach;for(let i=0;i<l.S.length;i++){const d=Math.hypot(l.S[i][0]-x,l.S[i][1]-y);if(d<bd){bd=d;bi=i}}if(bi>=0){Q.seen.add(l.i);const s=l.S[bi][2];Q.heads.push({l,a:s,b:s,da:-1,db:1,col:col||l.col})}}
   if(Q.heads.length)P.pulses.push(Q);return Q.heads.length};
-function spread(Q,l,end,col){const k=(end?l.p[l.p.length-1]:l.p[0]),key=Math.round(k[0]/6)+','+Math.round(k[1]/6);const list=(P.nodes.get(key)||[]).slice();if(l.src&&!end){for(const o of l.src.lanes)list.push([o.i,0]);if(l.src.boot<0)l.src.boot=performance.now()}
+function spread(Q,l,end,col){const k=(end?l.p[l.p.length-1]:l.p[0]),key=Math.round(k[0]/6)+','+Math.round(k[1]/6);const list=(P.nodes.get(key)||[]).slice();if(l.src&&!end){for(const o of l.src.lanes)list.push([o.i,0]);}
   for(const[i,e]of list){if(Q.seen.has(i))continue;Q.seen.add(i);const o=P.lanes[i];Q.heads.push(e?{l:o,a:o.L,b:o.L,da:-1,db:0,col}:{l:o,a:0,b:0,da:0,db:1,col})}}
 /* power: the flood runs along the network with a little jitter so it branches instead of forming a ring */
-P.power=(delay=700)=>{const t=performance.now()+delay;for(const l of P.lanes)l.lit=t+l.dist*1.05+Math.pow(R(),2)*700;for(const c of P.comps)if(c.k==='ic')c.boot=t+c.dist*1.05+300};
-P.drawLive=(cx,dt,t,o={})=>{const now=performance.now(),on=F.st.lit;cx.lineCap='round';cx.lineJoin='round';
-  for(const l of P.lanes){if(l.lit<0)continue;const k=Math.min(1,(now-l.lit)/650);if(k<=0)continue;const p=l.near?[...l.p].reverse():l.p,d=l.L*k;
-    cx.strokeStyle=hex(l.col,k<1?.85:.34);cx.lineWidth=1.4;stroke(cx,k<1?sub(p,0,d):p);
-    if(k<1){const h=pat(p,d);cx.fillStyle='#fff';cx.shadowColor=l.col;cx.shadowBlur=12;cx.beginPath();cx.arc(h[0],h[1],2,0,7);cx.fill();cx.shadowBlur=0}}
-  if(o.probe&&F.m.in){const mx=F.m.px,my=F.m.py,R0=o.probe;for(const l of P.lanes){let bi=-1,bd=R0;for(let i=0;i<l.S.length;i++){const s=l.S[i],d=Math.hypot(s[0]-mx,s[1]-my);if(d<bd){bd=d;bi=i}}
-    if(bi<0)continue;const s=l.S[bi][2],a=1-bd/R0;cx.strokeStyle=hex(l.col,.9*a);cx.lineWidth=1.8;cx.shadowColor=hex(l.col,a);cx.shadowBlur=10*a;stroke(cx,sub(l.p,s-70*a-10,s+70*a+10));cx.shadowBlur=0}}
-  for(const Q of P.pulses){Q.t+=dt;const v=560*dt,next=[];
-    for(const h of Q.heads){if(h.da)h.a=Math.max(0,h.a-v);if(h.db)h.b=Math.min(h.l.L,h.b+v);cx.strokeStyle=hex(h.col,.95);cx.lineWidth=1.9;cx.shadowColor=h.col;cx.shadowBlur=12;
-      if(h.db)stroke(cx,sub(h.l.p,Math.max(0,h.b-70),h.b));if(h.da)stroke(cx,sub(h.l.p,h.a,Math.min(h.l.L,h.a+70)));cx.shadowBlur=0;
+P.power=(delay=0)=>{const t=performance.now()+delay;for(const l of P.lanes){l.lit=t+l.dist*1.05+Math.pow(R(),2)*700;l.baked=false}for(const c of P.comps)if(c.k==='ic'){c.boot=t+c.dist*1.05+300;c.baked=false}};
+const LIT=.3;
+const bakeLane=(bx,l)=>{l.baked=true;bx.lineCap='round';bx.lineJoin='round';bx.strokeStyle=hex(l.col,LIT);bx.lineWidth=1.4;stroke(bx,l.p)};
+const bakeIC=(bx,c)=>{c.baked=true;bx.fillStyle=hex(colourAt(c.x,c.y),.5);bx.beginPath();bx.arc(c.x+c.s-6,c.y+c.s-6,1.9,0,7);bx.fill()};
+P.bakeLit=bx=>{for(const l of P.lanes){l.lit=0;bakeLane(bx,l)}for(const c of P.comps)if(c.k==='ic'){c.boot=0;bakeIC(bx,c)}};
+const glow=(cx,p,c,a,w)=>{cx.strokeStyle=hex(c,a*.16);cx.lineWidth=w+5;stroke(cx,p);cx.strokeStyle=hex(c,a);cx.lineWidth=w;stroke(cx,p)};
+/* draws only what moves; returns true when something was drawn. o.quiet: no packets or LEDs, o.few: fewer packets */
+P.drawLive=(cx,bx,dt,t,o={})=>{const now=performance.now(),on=F.st.lit;let any=false;cx.lineCap='round';cx.lineJoin='round';
+  for(const l of P.lanes){if(l.lit<0||l.baked)continue;const k=(now-l.lit)/650;if(k<=0)continue;if(k>=1){bakeLane(bx,l);continue}any=true;
+    const p=l.near?(l.r||(l.r=[...l.p].reverse())):l.p,d=l.L*k;cx.strokeStyle=hex(l.col,.7);cx.lineWidth=1.4;stroke(cx,sub(p,0,d));
+    const h=pat(p,d);cx.fillStyle=hex(l.col,.18);cx.beginPath();cx.arc(h[0],h[1],5,0,7);cx.fill();cx.fillStyle=hex(l.col,.95);cx.beginPath();cx.arc(h[0],h[1],1.8,0,7);cx.fill()}
+  for(const Q of P.pulses){any=true;Q.t+=dt;const v=560*dt,next=[];
+    for(const h of Q.heads){if(h.da)h.a=Math.max(0,h.a-v);if(h.db)h.b=Math.min(h.l.L,h.b+v);
+      if(h.db)glow(cx,sub(h.l.p,Math.max(0,h.b-70),h.b),h.col,.8,1.8);if(h.da)glow(cx,sub(h.l.p,h.a,Math.min(h.l.L,h.a+70)),h.col,.8,1.8);
       if(h.db&&h.b>=h.l.L&&!h.eb){h.eb=1;next.push([h.l,1,h.col])}if(h.da&&h.a<=0&&!h.ea){h.ea=1;next.push([h.l,0,h.col])}}
     for(const[l,e,c]of next)spread(Q,l,e,c);Q.heads=Q.heads.filter(h=>!((!h.db||h.eb)&&(!h.da||h.ea)))}
-  P.pulses=P.pulses.filter(Q=>Q.heads.length&&Q.t<8);
-  if(R()<dt*(on?16:2.4)&&P.lanes.length){const l=P.lanes[Math.floor(R()*P.lanes.length)];if(l.L>60)P.packets.push({l,d:0,v:(on?170:70)+R()*130,rev:on?l.near===0:R()<.5})}
+  P.pulses=P.pulses.filter(Q=>Q.heads.length&&Q.t<5);
+  if(on&&!o.quiet&&R()<dt*(o.few?4:8)&&P.lanes.length){const l=P.lanes[Math.floor(R()*P.lanes.length)];if(l.baked&&l.L>60)P.packets.push({l,d:0,v:120+R()*100,rev:l.near===0})}
   P.packets=P.packets.filter(q=>(q.d+=q.v*dt)<q.l.L+34);
-  for(const q of P.packets){const p=q.rev?[...q.l.p].reverse():q.l.p,h=pat(p,Math.min(q.d,q.l.L)),c=on?q.l.col:'#0b0d12';cx.strokeStyle=hex(c,on?.9:.3);cx.lineWidth=1.8;if(on){cx.shadowColor=c;cx.shadowBlur=10}stroke(cx,sub(p,q.d-34,Math.min(q.d,q.l.L)));cx.shadowBlur=0;cx.fillStyle=on?'#fff':'rgba(11,13,18,.45)';cx.beginPath();cx.arc(h[0],h[1],1.6,0,7);cx.fill()}
+  for(const q of P.packets){any=true;const p=q.rev?(q.l.r||(q.l.r=[...q.l.p].reverse())):q.l.p;glow(cx,sub(p,q.d-30,Math.min(q.d,q.l.L)),q.l.col,.75,1.7)}
   // ICs boot one after another: pins light up in sequence, then a status LED stays on
-  for(const c of P.comps){if(c.k!=='ic'||c.boot<0)continue;const k=(now-c.boot)/500;if(k<0)continue;const col=colourAt(c.x,c.y);
-    if(k<1){const n=c.pins*4,m=Math.floor(k*n),off=(c.s-(c.pins-1)*7)/2;cx.fillStyle=hex(col,.85);for(let i=0;i<m;i++){const side=i%4,t=off+Math.floor(i/4)*7;if(side===0)cx.fillRect(c.x+t-1.2,c.y-7,2.4,6);else if(side===1)cx.fillRect(c.x+c.s+1,c.y+t-1.2,6,2.4);else if(side===2)cx.fillRect(c.x+t-1.2,c.y+c.s+1,2.4,6);else cx.fillRect(c.x-7,c.y+t-1.2,6,2.4)}
-      if(!c.snd&&o.onBoot){c.snd=1;o.onBoot(c)}}
-    const a=.35+.3*Math.sin(t*2+c.x*.01);cx.fillStyle=hex(col,a);cx.beginPath();cx.arc(c.x+c.s-6,c.y+c.s-6,1.9,0,7);cx.fill()}
-  if(on)for(const L of P.leds){const a=Math.max(0,Math.sin(t*3+L.ph));cx.fillStyle=hex(L.col,.25+.7*a);cx.shadowColor=L.col;cx.shadowBlur=10*a;const p=L.p;cx.fillRect(p.x+1,p.y+1,p.w-2,p.h-2);cx.shadowBlur=0}};
+  for(const c of P.comps){if(c.k!=='ic'||c.boot<0||c.baked)continue;const k=(now-c.boot)/500;if(k<0)continue;if(k>=1){bakeIC(bx,c);continue}any=true;
+    const n=c.pins*4,m=Math.floor(k*n),off=(c.s-(c.pins-1)*7)/2;cx.fillStyle=hex(colourAt(c.x,c.y),.6);for(let i=0;i<m;i++){const side=i%4,u=off+Math.floor(i/4)*7;if(side===0)cx.fillRect(c.x+u-1.2,c.y-7,2.4,6);else if(side===1)cx.fillRect(c.x+c.s+1,c.y+u-1.2,6,2.4);else if(side===2)cx.fillRect(c.x+u-1.2,c.y+c.s+1,2.4,6);else cx.fillRect(c.x-7,c.y+u-1.2,6,2.4)}}
+  if(on&&!o.quiet&&P.leds.length){any=true;for(const L of P.leds){const a=Math.max(0,Math.sin(t*2+L.ph)),p=L.p;cx.fillStyle=hex(L.col,.15+.5*a);cx.fillRect(p.x+1,p.y+1,p.w-2,p.h-2)}}
+  return any};
 return P};
