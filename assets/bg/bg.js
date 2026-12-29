@@ -11,9 +11,9 @@ const P=makePCB(F,{seed:42}),S=makeSchem(F,{seed:5});
 let built=false,drawn=false,t0=0,T0=0,on=false,flooded=false,gone=false,dirty=false,silAt=-1;
 const cl=x=>Math.max(0,Math.min(1,x));
 /* board layer: white halo under every trace, copper and parts on top */
-function board(){bx.setTransform(F.D,0,0,F.D,0,0);bx.clearRect(0,0,F.W,F.H);bx.lineCap='round';bx.lineJoin='round';bx.strokeStyle='rgba(255,255,255,.72)';bx.lineWidth=7;
+function board(){bx.setTransform(F.D,0,0,F.D,0,0);bx.clearRect(0,0,F.W,F.H);bx.lineCap='round';bx.lineJoin='round';bx.strokeStyle='rgba(13,7,8,.6)';bx.lineWidth=7;
   bx.beginPath();for(const l of P.lanes){bx.moveTo(l.p[0][0],l.p[0][1]);for(const q of l.p)bx.lineTo(q[0],q[1])}bx.stroke();
-  bx.fillStyle='rgba(255,255,255,.7)';for(const c of P.comps){if(c.k==='ic')bx.fillRect(c.x-10,c.y-10,c.s+20,c.s+20);else bx.fillRect(c.x-3,c.y-3,c.w+6,c.h+6)}
+  bx.fillStyle='rgba(13,7,8,.6)';for(const c of P.comps){if(c.k==='ic')bx.fillRect(c.x-10,c.y-10,c.s+20,c.s+20);else bx.fillRect(c.x-3,c.y-3,c.w+6,c.h+6)}
   P.drawBase(bx);if(flooded)P.bakeLit(bx)}
 function schem(k){sx.setTransform(F.D,0,0,F.D,0,0);sx.clearRect(0,0,F.W,F.H);S.draw(sx,{a:.3,k})}
 function build(){P.build();S.build();const c=F.core();for(const v of [bv,sv])v.style.transformOrigin=`${c.x}px ${c.y}px`;

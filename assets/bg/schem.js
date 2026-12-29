@@ -43,11 +43,11 @@ function sym(cx,p,k){const{x,y,w,h,vert}=p,X1=x+w*G,Y1=y+h*G,H=a=>vert?[x+G/2,a]
 function endSym(cx,w){const e=w.p[w.p.length-1];cx.beginPath();if(w.end==='gnd'){cx.moveTo(e[0]-8,e[1]);cx.lineTo(e[0]+8,e[1]);cx.moveTo(e[0]-5,e[1]+3);cx.lineTo(e[0]+5,e[1]+3);cx.moveTo(e[0]-2,e[1]+6);cx.lineTo(e[0]+2,e[1]+6)}else{cx.moveTo(e[0]-6,e[1]+5);cx.lineTo(e[0],e[1]-1);cx.lineTo(e[0]+6,e[1]+5)}cx.stroke()}
 /* o.k(item)->progress, o.a = ink alpha, o.on = coloured, o.hov(part)->0..1 */
 S.draw=(cx,o={})=>{const K=o.k||(()=>1),a=o.a??.3,on=o.on;cx.lineCap='round';cx.lineJoin='round';cx.font='500 8.5px "IBM Plex Mono",monospace';
-  for(const w of S.wires){const k=K(w);if(k<=0)continue;cx.strokeStyle=on?hex(w.col,a*1.4):`rgba(11,13,18,${a*.85})`;cx.lineWidth=1;poly(cx,w.p,k);if(k>=1){if(w.end)endSym(cx,w);
-    if(w.net){const m=w.p[2];cx.fillStyle=on?hex(w.col,Math.min(1,a*2.4)):`rgba(11,13,18,${a*1.2})`;cx.fillText(w.net,m[0]+4,m[1]-4)}
-    for(const q of [w.p[0],w.end?null:w.p[w.p.length-1]]){if(!q)continue;cx.fillStyle=on?hex(w.col,a*2):`rgba(11,13,18,${a*1.3})`;cx.beginPath();cx.arc(q[0],q[1],1.8,0,7);cx.fill()}}}
+  for(const w of S.wires){const k=K(w);if(k<=0)continue;cx.strokeStyle=on?hex(w.col,a*1.4):`rgba(255,214,168,${a*.85})`;cx.lineWidth=1;poly(cx,w.p,k);if(k>=1){if(w.end)endSym(cx,w);
+    if(w.net){const m=w.p[2];cx.fillStyle=on?hex(w.col,Math.min(1,a*2.4)):`rgba(255,214,168,${a*1.2})`;cx.fillText(w.net,m[0]+4,m[1]-4)}
+    for(const q of [w.p[0],w.end?null:w.p[w.p.length-1]]){if(!q)continue;cx.fillStyle=on?hex(w.col,a*2):`rgba(255,214,168,${a*1.3})`;cx.beginPath();cx.arc(q[0],q[1],1.8,0,7);cx.fill()}}}
   for(const p of S.parts){const k=K(p);if(k<=0)continue;const hov=o.hov?o.hov(p):0,al=a+hov*.6;
-    cx.strokeStyle=hov>.05||on?hex(p.col,Math.min(1,al*(on?1.5:1.2))):`rgba(11,13,18,${al})`;cx.lineWidth=1.1+hov;if(hov>.05){cx.shadowColor=hex(p.col,hov);cx.shadowBlur=12*hov}sym(cx,p,k);cx.shadowBlur=0;
-    if(k>=1){const lx=p.vert?p.x+G:p.x,ly=p.vert?p.y+G*.6:p.y-4;cx.fillStyle=`rgba(11,13,18,${Math.min(1,a*1.4+hov*.5)})`;cx.fillText(p.lab,lx,ly);cx.fillStyle=hov>.05?hex(p.col,.5+hov*.5):`rgba(11,13,18,${a})`;cx.fillText(p.val,lx,ly+(p.vert?10:-10))}
+    cx.strokeStyle=hov>.05||on?hex(p.col,Math.min(1,al*(on?1.5:1.2))):`rgba(255,214,168,${al})`;cx.lineWidth=1.1+hov;if(hov>.05){cx.shadowColor=hex(p.col,hov);cx.shadowBlur=12*hov}sym(cx,p,k);cx.shadowBlur=0;
+    if(k>=1){const lx=p.vert?p.x+G:p.x,ly=p.vert?p.y+G*.6:p.y-4;cx.fillStyle=`rgba(255,214,168,${Math.min(1,a*1.4+hov*.5)})`;cx.fillText(p.lab,lx,ly);cx.fillStyle=hov>.05?hex(p.col,.5+hov*.5):`rgba(255,214,168,${a})`;cx.fillText(p.val,lx,ly+(p.vert?10:-10))}
     if(on&&p.k==='D'&&o.t!=null){const b=.5+.5*Math.sin(o.t*3+p.x*.03),g=cx.createRadialGradient(p.cx,p.cy,0,p.cx,p.cy,22);g.addColorStop(0,hex(p.col,.35*b));g.addColorStop(1,hex(p.col,0));cx.fillStyle=g;cx.fillRect(p.cx-22,p.cy-22,44,44)}}};
 return S};

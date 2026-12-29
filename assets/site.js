@@ -22,7 +22,7 @@ function earnSVG(){
   /* bonus band: total line forward, payouts line backward */
   const back=[];for(let i=n-1;i>=1;i--){back.push(`H${X(i)}V${Y(PAY[i-1])}`)}
   const bandPath=lt+`V${Y(PAY[n-1])}`+back.join('')+`H0Z`;
-  const grid=[.25,.5,.75].map(f=>`<line x1="0" x2="${W}" y1="${(top+(H-top-bot)*f).toFixed(1)}" y2="${(top+(H-top-bot)*f).toFixed(1)}" stroke="rgba(11,13,18,.09)" stroke-dasharray="2 4"/>`).join('');
+  const grid=[.25,.5,.75].map(f=>`<line x1="0" x2="${W}" y1="${(top+(H-top-bot)*f).toFixed(1)}" y2="${(top+(H-top-bot)*f).toFixed(1)}" stroke="rgba(255,214,168,.09)" stroke-dasharray="2 4"/>`).join('');
   return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="egf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cy)" stop-opacity=".22"/><stop offset="1" stop-color="var(--cy)" stop-opacity="0"/></linearGradient></defs>${grid}
    <g class="eg-draw"><path d="${lp}V${H}H0Z" fill="url(#egf)"/><path d="${bandPath}" fill="var(--am)" fill-opacity=".75"/><path d="${lp}" fill="none" stroke="var(--cy)" stroke-width="1.6" stroke-linejoin="round"/><path d="${lt}" fill="none" stroke="var(--am)" stroke-width="1.2" stroke-linejoin="round"/></g>
    <circle class="eg-dot" cx="${W-3}" cy="${Y(tot[n-1])}" r="3" fill="var(--am)"/></svg>`;
@@ -108,16 +108,16 @@ function layout(){
 function along(r,d){for(let i=1;i<r.length;i++){const s=Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]);if(d<=s){const t=s?d/s:0;return [r[i-1][0]+(r[i][0]-r[i-1][0])*t,r[i-1][1]+(r[i][1]-r[i-1][1])*t]}d-=s}return r[r.length-1]}
 function path(x,r,upto){x.beginPath();x.moveTo(r[0][0],r[0][1]);if(upto==null){for(let k=1;k<r.length;k++)x.lineTo(r[k][0],r[k][1]);return}
   let acc=0;for(let k=1;k<r.length;k++){const s=Math.hypot(r[k][0]-r[k-1][0],r[k][1]-r[k-1][1]);if(acc+s<=upto){x.lineTo(r[k][0],r[k][1]);acc+=s}else{const q=along(r,upto);x.lineTo(q[0],q[1]);break}}}
-function via(x,q,col){x.beginPath();x.arc(q[0],q[1],2.7,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=1.3;x.strokeStyle=col;x.stroke()}
+function via(x,q,col){x.beginPath();x.arc(q[0],q[1],2.7,0,7);x.fillStyle='#0d0708';x.fill();x.lineWidth=1.3;x.strokeStyle=col;x.stroke()}
 /* everything that doesn't move is drawn once into an offscreen picture and redrawn only when its state changes */
 const stat=document.createElement('canvas');let statKey='';
 function bake(on,full){
   const x=stat.getContext('2d'),d=$('#cD')._d,lw=narrowB?1.3:1.5;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,BW,BH);x.lineJoin='round';x.lineCap='round';
-  x.fillStyle='rgba(11,13,18,.09)';for(let gx=12;gx<BW;gx+=24)for(let gy=12;gy<BH;gy+=24)x.fillRect(gx,gy,1,1);
-  deco.forEach(p=>{x.lineWidth=1.2;x.strokeStyle=on?'rgba(11,13,18,.2)':'rgba(11,13,18,.1)';path(x,p);x.stroke();via(x,p[p.length-1],on?'rgba(11,13,18,.32)':'rgba(11,13,18,.16)')});
+  x.fillStyle='rgba(255,214,168,.09)';for(let gx=12;gx<BW;gx+=24)for(let gy=12;gy<BH;gy+=24)x.fillRect(gx,gy,1,1);
+  deco.forEach(p=>{x.lineWidth=1.2;x.strokeStyle=on?'rgba(255,214,168,.2)':'rgba(255,214,168,.1)';path(x,p);x.stroke();via(x,p[p.length-1],on?'rgba(255,214,168,.32)':'rgba(255,214,168,.16)')});
   routes.forEach((r,i)=>{const v=CARDS[i],hot=openId===v.id,done=full[i],k=v.cls==='sm'?.7:1;
-    r.lanes.forEach((l,j)=>{x.lineWidth=done&&hot?lw+.9:lw;x.strokeStyle=done?`rgba(${v.rgb},${(j===1||r.lanes.length<3?1:.72)*k})`:'rgba(11,13,18,.11)';path(x,l);x.stroke()});
-    r.lanes.forEach((l,j)=>via(x,along(l,Math.min(l.L*.999,(r.lanes.length>2?18:12)+j*7)),done?`rgba(${v.rgb},${.85*k})`:'rgba(11,13,18,.2)'));
+    r.lanes.forEach((l,j)=>{x.lineWidth=done&&hot?lw+.9:lw;x.strokeStyle=done?`rgba(${v.rgb},${(j===1||r.lanes.length<3?1:.72)*k})`:'rgba(255,214,168,.11)';path(x,l);x.stroke()});
+    r.lanes.forEach((l,j)=>via(x,along(l,Math.min(l.L*.999,(r.lanes.length>2?18:12)+j*7)),done?`rgba(${v.rgb},${.85*k})`:'rgba(255,214,168,.2)'));
     /* connector pads where the bus meets the card */
     if(done)r.lanes.forEach(l=>{const e=l[l.length-1];x.fillStyle=`rgba(${v.rgb},${k})`;r.end==='v'?x.fillRect(e[0]-1.6,e[1]-4,3.2,4):x.fillRect(e[0]-(r.end==='l'?0:4),e[1]-1.6,4,3.2)})});
 }
@@ -127,7 +127,7 @@ function drawBoard(t){
   const key=`${on}|${full}|${openId}`;if(key!==statKey){bake(on,full);statKey=key;full.forEach((f,i)=>f&&lightChip(i))}
   x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.drawImage(stat,0,0);x.setTransform(d,0,0,d,0,0);x.lineJoin='round';x.lineCap='round';
   const still=window.FX&&FX.tier>1;
-  if(on&&!still)deco.forEach((p,k)=>{const ph=((t*.05+k*37)%(p.L*3));if(ph<p.L){const q=along(p,ph);x.fillStyle='rgba(11,13,18,.45)';x.fillRect(q[0]-1.2,q[1]-1.2,2.4,2.4)}});
+  if(on&&!still)deco.forEach((p,k)=>{const ph=((t*.05+k*37)%(p.L*3));if(ph<p.L){const q=along(p,ph);x.fillStyle='rgba(255,214,168,.45)';x.fillRect(q[0]-1.2,q[1]-1.2,2.4,2.4)}});
   routes.forEach((r,i)=>{const v=CARDS[i],hot=openId===v.id,c=a=>`rgba(${v.rgb},${a})`;
     if(!full[i]){if(lit[i]<=0)return;
       r.lanes.forEach((l,j)=>{const lj=lit[i]-j*22;if(lj<=0)return;x.lineWidth=lw;x.strokeStyle=c(j===1||r.lanes.length<3?1:.72);path(x,l,Math.min(lj,l.L));x.stroke();

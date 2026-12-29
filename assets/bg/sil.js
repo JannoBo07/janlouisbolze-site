@@ -12,12 +12,13 @@ void main(){
   highp vec2 px=vec2(gl_FragCoord.x,uR.y-gl_FragCoord.y)/uD;vec2 pv=px/vec2(uR.x/uD,uVH);
   highp vec2 uv=((px-uZc)/uS+uI*.5)/uI;
   vec3 c=texture(tx,clamp(uv,0.,1.)).rgb;float l=dot(c,vec3(.299,.587,.114));
-  // calmer behind the greeting, a little clearer towards the edges
+  float s=smoothstep(.02,.75,1.-l);// lines of the die, bright on dark
+  // calmer behind the greeting, clearer towards the edges
   float calm=smoothstep(.08,.5,length((pv-vec2(.5,.25))*vec2(1.,1.5)));
-  vec3 col=mix(vec3(1.),c,.2+.12*calm);
+  vec3 base=vec3(.051,.027,.031);
+  vec3 col=base+s*vec3(.86,.20,.17)*(.16+.16*calm)+(c-vec3(l))*.0*(.35+.65*calm)*.5;
   float inside=step(0.,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);
-  col=mix(vec3(1.),col,inside);
-  o=vec4(mix(col,vec3(1.),.14),1.);
+  o=vec4(max(mix(base,mix(base,col,.7),inside),base*.6),1.);
 }`;
 const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x};
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);

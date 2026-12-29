@@ -31,14 +31,14 @@ function bus(x,y,d,n,sp,steps,src){const c=centre(x,y,d,steps,10);const ls=[];fo
   if(src)src.lanes.push(...ids);return ids}
 function regions(){const out=[],pad=(r,p)=>({x0:r.left-p,y0:r.top-p,x1:r.right+p,y1:r.bottom+p});
   ['.hey','.line','nav.top','.power'].forEach(s=>{const e=document.querySelector(s);if(e)out.push(pad(F.rect(e),s==='nav.top'?0:26))});
-  out.push({x0:CO.x-CO.w/2-46,y0:CO.y-CO.h/2-58,x1:CO.x+CO.w/2+46,y1:CO.y+CO.h/2+46});
-  for(const c of CH){out.push({x0:c.x-c.w/2-24,y0:c.y-c.h/2-24,x1:c.x+c.w/2+24,y1:c.y+c.h/2+24});}
+  out.push({x0:CO.x-CO.w/2-92,y0:CO.y-CO.h/2-92,x1:CO.x+CO.w/2+92,y1:CO.y+CO.h/2+92});
+  for(const c of CH){out.push({x0:c.x-c.w/2-56,y0:c.y-c.h/2-56,x1:c.x+c.w/2+56,y1:c.y+c.h/2+56});}
   // keep the corridors of the real board traces free (site.js publishes them on the board element)
   for(const q of F.corridors())out.push({x0:q[0]-26,y0:q[1]-24,x1:q[0]+26,y1:q[1]+24});
   return out}
 P.build=()=>{F.seed(opt.seed||42);P.W=F.W;P.H=F.H;cols=Math.ceil(F.W/CS);rows=Math.ceil(F.H/CS);occ=new Uint8Array(cols*rows);P.lanes=[];P.comps=[];P.leds=[];P.pulses=[];P.packets=[];
   CH=F.chips();CO=F.core();P.core=CO;P.chips=CH;for(const b of regions())markRect(b.x0,b.y0,b.x1,b.y1);
-  const mob=F.mob,area=F.W*F.H,dens=opt.density||1;
+  const mob=F.mob,area=F.W*F.H,dens=.5;
   const nIC=Math.round(area/(mob?150000:95000)*dens);
   for(let t=0,made=0;t<400&&made<nIC;t++){const s=Math.round(34+R()*34),x=Math.round(30+R()*(F.W-60-s)),y=Math.round(90+R()*(F.H-120-s));let ok=true;
     for(let yy=y-22;yy<=y+s+22&&ok;yy+=CS)for(let xx=x-22;xx<=x+s+22;xx+=CS)if(!free(xx,yy)){ok=false;break}if(!ok)continue;
@@ -49,9 +49,9 @@ P.build=()=>{F.seed(opt.seed||42);P.W=F.W;P.H=F.H;cols=Math.ceil(F.W/CS);rows=Ma
   for(let t=0,made=0;t<900&&made<nS;t++){const v=R()<.5,w=v?6:13,h=v?13:6,x=Math.round(14+R()*(F.W-28)),y=Math.round(84+R()*(F.H-100));let ok=true;
     for(let yy=y-8;yy<=y+h+8&&ok;yy+=CS)for(let xx=x-8;xx<=x+w+8;xx+=CS)if(!free(xx,yy)){ok=false;break}if(!ok)continue;
     const kind=R()<.12?'D':R()<.5?'R':'C',p={k:'smd',x,y,w,h,v,kind,lab:R()<.45?kind+(10+made):''};P.comps.push(p);markRect(x-3,y-3,x+w+3,y+h+3);made++;if(kind==='D')P.leds.push({p,ph:R()*6,col:colourAt(x,y)})}
-  for(let i=0;i<(mob?6:16);i++){const side=i%4,n=2+Math.floor(R()*5);let x,y,d;
+  for(let i=0;i<(mob?4:10);i++){const side=i%4,n=2+Math.floor(R()*5);let x,y,d;
     if(side===0){x=-4;y=90+R()*(F.H-120);d=0}else if(side===1){x=F.W+4;y=90+R()*(F.H-120);d=4}else if(side===2){x=40+R()*(F.W-80);y=F.H+4;d=6}else{x=40+R()*(F.W-80);y=76;d=2}bus(x,y,d,n,7,20+Math.floor(R()*60),null)}
-  for(let t=0;t<(mob?60:180);t++){const x=R()*F.W,y=80+R()*(F.H-80);if(!free(x,y))continue;bus(x,y,Math.floor(R()*8),1+(R()<.4?1:0),7,6+Math.floor(R()*24),null)}
+  for(let t=0;t<(mob?18:54);t++){const x=R()*F.W,y=80+R()*(F.H-80);if(!free(x,y))continue;bus(x,y,Math.floor(R()*8),1+(R()<.4?1:0),7,6+Math.floor(R()*24),null)}
   P.nodes=new Map();const key=p=>Math.round(p[0]/6)+','+Math.round(p[1]/6);
   P.lanes.forEach((l,i)=>{l.i=i;for(const e of [0,1]){const k=key(e?l.p[l.p.length-1]:l.p[0]);if(!P.nodes.has(k))P.nodes.set(k,[]);P.nodes.get(k).push([i,e])}});
   for(const c of P.comps)if(c.k==='ic')c.dist=Math.hypot(c.x+c.s/2-CO.x,c.y+c.s/2-CO.y);
@@ -59,15 +59,15 @@ P.build=()=>{F.seed(opt.seed||42);P.W=F.W;P.H=F.H;cols=Math.ceil(F.W/CS);rows=Ma
 P.drawBase=x=>{
   x.lineCap='round';x.lineJoin='round';
   const path=l=>{x.beginPath();x.moveTo(l.p[0][0],l.p[0][1]);for(const q of l.p)x.lineTo(q[0],q[1]);x.stroke()};
-  x.strokeStyle='rgba(11,13,18,.11)';x.lineWidth=3.2;P.lanes.forEach(path);x.strokeStyle='#fff';x.lineWidth=1.3;P.lanes.forEach(path);
-  for(const l of P.lanes){const e=l.p[l.p.length-1];x.beginPath();x.arc(e[0],e[1],l.end==='via'?3.2:2.6,0,7);x.fillStyle='#fff';x.fill();x.strokeStyle='rgba(11,13,18,.22)';x.lineWidth=1;x.stroke();if(l.end==='via'){x.beginPath();x.arc(e[0],e[1],1,0,7);x.fillStyle='rgba(11,13,18,.25)';x.fill()}}
+  x.strokeStyle='rgba(255,214,168,.11)';x.lineWidth=3.2;P.lanes.forEach(path);x.strokeStyle='#0d0708';x.lineWidth=1.3;P.lanes.forEach(path);
+  for(const l of P.lanes){const e=l.p[l.p.length-1];x.beginPath();x.arc(e[0],e[1],l.end==='via'?3.2:2.6,0,7);x.fillStyle='#0d0708';x.fill();x.strokeStyle='rgba(255,214,168,.22)';x.lineWidth=1;x.stroke();if(l.end==='via'){x.beginPath();x.arc(e[0],e[1],1,0,7);x.fillStyle='rgba(255,214,168,.25)';x.fill()}}
   x.font='500 7px "IBM Plex Mono",monospace';x.textBaseline='bottom';
-  for(const c of P.comps){if(c.k==='ic'){const{x:cx0,y:cy0,s,pins}=c,off=(s-(pins-1)*7)/2;x.fillStyle='rgba(11,13,18,.13)';
+  for(const c of P.comps){if(c.k==='ic'){const{x:cx0,y:cy0,s,pins}=c,off=(s-(pins-1)*7)/2;x.fillStyle='rgba(255,214,168,.13)';
       for(let i=0;i<pins;i++){const t=off+i*7;x.fillRect(cx0+t-1.2,cy0-7,2.4,6);x.fillRect(cx0+t-1.2,cy0+s+1,2.4,6);x.fillRect(cx0-7,cy0+t-1.2,6,2.4);x.fillRect(cx0+s+1,cy0+t-1.2,6,2.4)}
-      x.fillStyle='#fbfbfc';x.strokeStyle='rgba(11,13,18,.2)';x.lineWidth=1;x.beginPath();if(x.roundRect)x.roundRect(cx0,cy0,s,s,3);else x.rect(cx0,cy0,s,s);x.fill();x.stroke();x.beginPath();x.arc(cx0+6,cy0+6,1.6,0,7);x.fillStyle='rgba(11,13,18,.25)';x.fill();x.fillStyle='rgba(11,13,18,.32)';x.fillText(c.lab,cx0,cy0-9)}
-    else{const{x:sx,y:sy,w,h,v}=c;x.fillStyle='rgba(11,13,18,.14)';if(v){x.fillRect(sx,sy,w,3.6);x.fillRect(sx,sy+h-3.6,w,3.6)}else{x.fillRect(sx,sy,3.6,h);x.fillRect(sx+w-3.6,sy,3.6,h)}
-      x.strokeStyle='rgba(11,13,18,.16)';x.lineWidth=.8;x.strokeRect(sx+.5,sy+.5,w-1,h-1);if(c.lab){x.fillStyle='rgba(11,13,18,.24)';x.fillText(c.lab,sx+w+2,sy+h)}}}
-  for(const [hx,hy] of [[28,100],[F.W-28,100],[28,F.H-28],[F.W-28,F.H-28]]){x.beginPath();x.arc(hx,hy,9,0,7);x.strokeStyle='rgba(11,13,18,.16)';x.lineWidth=2.2;x.stroke()}};
+      x.fillStyle='#190c0d';x.strokeStyle='rgba(255,214,168,.2)';x.lineWidth=1;x.beginPath();if(x.roundRect)x.roundRect(cx0,cy0,s,s,3);else x.rect(cx0,cy0,s,s);x.fill();x.stroke();x.beginPath();x.arc(cx0+6,cy0+6,1.6,0,7);x.fillStyle='rgba(255,214,168,.25)';x.fill();x.fillStyle='rgba(255,214,168,.32)';x.fillText(c.lab,cx0,cy0-9)}
+    else{const{x:sx,y:sy,w,h,v}=c;x.fillStyle='rgba(255,214,168,.14)';if(v){x.fillRect(sx,sy,w,3.6);x.fillRect(sx,sy+h-3.6,w,3.6)}else{x.fillRect(sx,sy,3.6,h);x.fillRect(sx+w-3.6,sy,3.6,h)}
+      x.strokeStyle='rgba(255,214,168,.16)';x.lineWidth=.8;x.strokeRect(sx+.5,sy+.5,w-1,h-1);if(c.lab){x.fillStyle='rgba(255,214,168,.24)';x.fillText(c.lab,sx+w+2,sy+h)}}}
+  for(const [hx,hy] of [[28,100],[F.W-28,100],[28,F.H-28],[F.W-28,F.H-28]]){x.beginPath();x.arc(hx,hy,9,0,7);x.strokeStyle='rgba(255,214,168,.16)';x.lineWidth=2.2;x.stroke()}};
 const stroke=P.stroke=(cx,p)=>{cx.beginPath();cx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)cx.lineTo(p[i][0],p[i][1]);cx.stroke()};
 P.pulseAt=(x,y,col,reach=70)=>{const Q={seen:new Set(),heads:[],t:0};
   for(const l of P.lanes){let bi=-1,bd=reach;for(let i=0;i<l.S.length;i++){const d=Math.hypot(l.S[i][0]-x,l.S[i][1]-y);if(d<bd){bd=d;bi=i}}if(bi>=0){Q.seen.add(l.i);const s=l.S[bi][2];Q.heads.push({l,a:s,b:s,da:-1,db:1,col:col||l.col})}}
@@ -76,7 +76,7 @@ function spread(Q,l,end,col){const k=(end?l.p[l.p.length-1]:l.p[0]),key=Math.rou
   for(const[i,e]of list){if(Q.seen.has(i))continue;Q.seen.add(i);const o=P.lanes[i];Q.heads.push(e?{l:o,a:o.L,b:o.L,da:-1,db:0,col}:{l:o,a:0,b:0,da:0,db:1,col})}}
 /* power: the flood runs along the network with a little jitter so it branches instead of forming a ring */
 P.power=(delay=0)=>{const t=performance.now()+delay;for(const l of P.lanes){l.lit=t+l.dist*1.05+Math.pow(R(),2)*700;l.baked=false}for(const c of P.comps)if(c.k==='ic'){c.boot=t+c.dist*1.05+300;c.baked=false}};
-const LIT=.3;
+const LIT=.5;
 const bakeLane=(bx,l)=>{l.baked=true;bx.lineCap='round';bx.lineJoin='round';bx.strokeStyle=hex(l.col,LIT);bx.lineWidth=1.4;stroke(bx,l.p)};
 const bakeIC=(bx,c)=>{c.baked=true;bx.fillStyle=hex(colourAt(c.x,c.y),.5);bx.beginPath();bx.arc(c.x+c.s-6,c.y+c.s-6,1.9,0,7);bx.fill()};
 P.bakeLit=bx=>{for(const l of P.lanes){l.lit=0;bakeLane(bx,l)}for(const c of P.comps)if(c.k==='ic'){c.boot=0;bakeIC(bx,c)}};
