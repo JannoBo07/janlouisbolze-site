@@ -356,7 +356,15 @@ footer .soc a:hover,footer .soc button:hover{border-color:var(--edge)}
 footer .soc svg{stroke:#14090b}
 footer .legal{opacity:1}
 footer .legal a:hover{color:#14090b}
+/* desktop: more air between the core, the switch and the white */
+.board:not(.narrow){height:452px}
+.board:not(.narrow) .lock{top:var(--corey,190px)}
 .board.narrow{margin-top:72px;height:474px}
+@media(min-width:761px){
+  .hero{padding-top:clamp(32px,30vh - 216px,140px)}
+  .board{margin-top:clamp(20px,20vh - 144px,100px)}
+  html:not(.bn) footer{min-height:184px;padding:64px 0 26px}
+}
 .bn .board canvas{clip-path:none;-webkit-mask-image:none;mask-image:none}
 .bn footer{margin-top:32px;min-height:230px;padding:56px 0 32px}
 @media(max-width:700px){.hero{padding:52px 0 36px}}

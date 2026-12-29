@@ -86,10 +86,11 @@ function routeDesk(p,cx,cy,hw){
 }
 function layout(){
   const b=$('#board'),w=b.clientWidth,narrow=w<760;b.classList.toggle('narrow',narrow);narrowB=narrow;document.documentElement.classList.toggle('bn',narrow);const h=b.clientHeight;BW=w;BH=h;
-  const core=$('.core'),pw=$('#power'),cy=narrow?70:h/2,cx=w/2;
-  core.style.top=narrow?'70px':'50%';pw.style.top=narrow?'198px':'calc(50% + 96px)';
+  const core=$('.core'),pw=$('#power'),cy=narrow?70:190,cx=w/2;
+  b.style.setProperty('--corey',cy+'px');
+  core.style.top=cy+'px';pw.style.top=narrow?'198px':cy+170+'px';
   const chips=$$('.chip');
-  const pos=CARDS.map((v,i)=>{const q=narrow?{x:w*v.p[0],y:v.p[1],side:1,o:0}:{x:w*v.d[0],y:h*v.d[1],side:v.d[2],o:v.d[3]};q.hw=chips[i].offsetWidth/2;q.hh=chips[i].offsetHeight/2;q.x=Math.max(q.hw+2,Math.min(w-q.hw-2,q.x));chips[i].style.left=q.x+'px';chips[i].style.top=q.y+'px';return q});
+  const pos=CARDS.map((v,i)=>{const q=narrow?{x:w*v.p[0],y:v.p[1],side:1,o:0}:{x:w*v.d[0],y:cy+h*(v.d[1]-.5),side:v.d[2],o:v.d[3]};q.hw=chips[i].offsetWidth/2;q.hh=chips[i].offsetHeight/2;q.x=Math.max(q.hw+2,Math.min(w-q.hw-2,q.x));chips[i].style.left=q.x+'px';chips[i].style.top=q.y+'px';return q});
   const gap=narrow?5:6;
   routes=pos.map((p,i)=>{const c=narrow?routePhone(i,cx,cy,p,p.hw,p.hh,pos[0].hw):routeDesk(p,cx,cy,p.hw),n=CARDS[i].lanes[narrow?1:0],lanes=[];
     for(let j=0;j<n;j++){const l=offsetPoly(c,(j-(n-1)/2)*gap);l.L=plen(l);lanes.push(l)}
