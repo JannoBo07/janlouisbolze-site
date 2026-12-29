@@ -1,5 +1,5 @@
-/* Silicon layer: a pale die shot with a slow light sweep, drawn by a small WebGL2 shader (one texture read per
-   pixel, reduced resolution, about 20 fps). Nothing is drawn while the paper still covers it.
+/* Silicon layer: a pale die shot, standing still, drawn by a small WebGL2 shader (one texture read per
+   pixel, reduced resolution, drawn once and on resize). Nothing is drawn while the paper still covers it.
    Returns null without WebGL2; the page then stays paper. */
 window.makeSil=function(F,cv){
 const gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'low-power'});if(!gl)return null;
@@ -15,11 +15,6 @@ void main(){
   // calmer behind the greeting, a little clearer towards the edges
   float calm=smoothstep(.08,.5,length((pv-vec2(.5,.25))*vec2(1.,1.5)));
   vec3 col=mix(vec3(1.),c,.2+.12*calm);
-  // one slow, soft light sweep in thin-film colours
-  float a=fract(uT/11.)*1.8-.4,d=(dot(pv,vec2(.912,.41))-a)/.075;
-  float b=exp(-d*d)*.42*smoothstep(.4,.9,l);
-  vec3 film=.5+.5*cos(6.2831*(l*1.6+.2+vec3(0.,.33,.67)));
-  col=mix(col,mix(col,film,.28)+.06,b);
   float inside=step(0.,uv.x)*step(uv.x,1.)*step(0.,uv.y)*step(uv.y,1.);
   col=mix(vec3(1.),col,inside);
   o=vec4(mix(col,vec3(1.),.14),1.);

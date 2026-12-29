@@ -28,7 +28,7 @@ F.loop((dt,t)=>{
   if(!built){build();built=true}
   if(!on){if(!drawn){const age=t-t0,k=it=>cl((age*760-it.d)/300);schem(k);if(age>2.6)drawn=true}return}
   const s=t-T0;
-  if(SIL&&(silAt<0||F.tier<2&&t-silAt>(F.tier?.1:.05))){if(SIL.draw(t))silAt=t}
+  if(SIL&&silAt<0){if(SIL.draw(t))silAt=t}
   if(!flooded&&s>.7){P.power(0);flooded=true}
   if(!gone&&s>1.6){gone=true;sv.width=sv.height=1}// the schematic is out of sight: free its memory
   if(dirty)cx.clearRect(0,0,F.W,F.H);
