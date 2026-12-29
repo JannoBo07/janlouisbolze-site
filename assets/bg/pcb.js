@@ -22,15 +22,24 @@ const sub=P.sub=(p,a,b)=>{a=Math.max(0,a);const o=[pat(p,a)];let c=0;for(let i=1
 function centre(x,y,d0,steps,g){const pts=[[x,y]];let d=d0,run=0;for(let s=0;s<steps;s++){if(run>3&&R()<.14){const nd=(d+(R()<.5?1:7))%8;if(Math.min((nd-d0+8)%8,(d0-nd+8)%8)<=2){d=nd;run=0;pts.push([x,y])}}x+=DIRS[d][0]*g;y+=DIRS[d][1]*g;run++}pts.push([x,y]);
   const o=[pts[0]];for(let i=1;i<pts.length;i++){const a=o[o.length-1],b=pts[i];if(Math.hypot(b[0]-a[0],b[1]-a[1])>.5)o.push(b)}return o}
 const colourAt=P.colourAt=(x,y)=>{let best=null,bd=1e9;for(const c of CH){const a1=Math.atan2(y-CO.y,x-CO.x),a2=Math.atan2(c.y-CO.y,c.x-CO.x);let d=Math.abs(a1-a2);d=Math.min(d,Math.PI*2-d);if(d<bd){bd=d;best=c}}return best?F.resolve(best.c):F.colors.vi};
-function bus(x,y,d,n,sp,steps,src){const c=centre(x,y,d,steps,10);const ls=[];for(let k=0;k<n;k++)ls.push(offsetPoly(c,(k-(n-1)/2)*sp));
+function bus(x,y,d,n,sp,steps,src,pts){const c=pts||centre(x,y,d,steps,10);const ls=[];for(let k=0;k<n;k++)ls.push(offsetPoly(c,(k-(n-1)/2)*sp));
   let f=1;for(const l of ls){const L=plen(l);for(const s of samp(l)){if(s[2]<(src?8:2))continue;if(!free(s[0],s[1])){f=Math.min(f,Math.max(0,(s[2]-7)/L));break}}}
   const out=[];for(const l of ls){const L=plen(l)*f;if(L<36)return[];out.push(cut(l,L))}
   for(const l of out)for(const s of samp(l,3))mark(s[0],s[1],1);
   const ids=out.map(p=>{const L=plen(p),a=p[0],b=p[p.length-1];const da=Math.hypot(a[0]-CO.x,a[1]-CO.y),db=Math.hypot(b[0]-CO.x,b[1]-CO.y);
     const lane={p,L,S:samp(p,6),near:da<db?0:1,dist:Math.min(da,db),col:colourAt((a[0]+b[0])/2,(a[1]+b[1])/2),lit:-1,src,end:R()<.55?'via':'pad'};P.lanes.push(lane);return lane});
   if(src)src.lanes.push(...ids);return ids}
+/* a chip with four buses at a fixed spot; h and v point from the corner towards the middle of the page */
+function corner(x,y,h,v,lab,top,bot){const s=52,c={k:'ic',x,y,s,pins:6,lanes:[],lab,boot:-1};P.comps.push(c);markRect(x-8,y-8,x+s+8,y+s+8);
+  const run=(n,pts)=>bus(0,0,0,n,7,0,c,pts),mx=x+s/2,my=y+s/2,out=h<0?P.W+12:-12,far=v>0?top:bot+24;
+  let a=h<0?x-8:x+s+8;run(4,[[a,my],[a+h*56,my],[a+h*120,my+v*64],[a+h*230,my+v*64]]);
+  a=h<0?x+s+8:x-8;run(4,[[a,my],[a-h*28,my],[a-h*74,my-v*46],[out,my-v*46]]);
+  let b=v>0?y-8:y+s+8;run(3,[[mx,b],[mx,b-v*20],[mx-h*40,b-v*60],[mx-h*40,far]]);
+  b=v>0?y+s+8:y-8;run(3,[[mx,b],[mx,b+v*34],[mx+h*46,b+v*80],[mx+h*46,b+v*124]])}
 function regions(){const out=[],pad=(r,p)=>({x0:r.left-p,y0:r.top-p,x1:r.right+p,y1:r.bottom+p});
-  ['.hey','.line','nav.top','.power'].forEach(s=>{const e=document.querySelector(s);if(e)out.push(pad(F.rect(e),s==='nav.top'?0:26))});
+  ['.hey','.line','nav.top','.power'].forEach(s=>{const e=document.querySelector(s);if(!e)return;const r=pad(F.rect(e),s==='nav.top'?0:26);
+    // the heading blocks span the whole column: on desktop keep only the width of their text free
+    if(!F.mob&&(s==='.hey'||s==='.line')){const m=(r.x0+r.x1)/2,w=s==='.hey'?170:340;r.x0=Math.max(r.x0,m-w);r.x1=Math.min(r.x1,m+w)}out.push(r)});
   out.push({x0:CO.x-CO.w/2-92,y0:CO.y-CO.h/2-92,x1:CO.x+CO.w/2+92,y1:CO.y+CO.h/2+92});
   for(const c of CH){out.push({x0:c.x-c.w/2-56,y0:c.y-c.h/2-56,x1:c.x+c.w/2+56,y1:c.y+c.h/2+56});}
   // keep the corridors of the real board traces free (site.js publishes them on the board element)
@@ -39,6 +48,8 @@ function regions(){const out=[],pad=(r,p)=>({x0:r.left-p,y0:r.top-p,x1:r.right+p
 P.build=()=>{F.seed(opt.seed||42);P.W=F.W;P.H=F.H;cols=Math.ceil(F.W/CS);rows=Math.ceil(F.H/CS);occ=new Uint8Array(cols*rows);P.lanes=[];P.comps=[];P.leds=[];P.pulses=[];P.packets=[];
   CH=F.chips();CO=F.core();P.core=CO;P.chips=CH;for(const b of regions())markRect(b.x0,b.y0,b.x1,b.y1);
   const mob=F.mob,area=F.W*F.H,dens=.5;
+  if(!mob){const e=document.getElementById('edge'),bot=e?F.rect(e).top:F.VH-250;
+    corner(F.W-196,150,-1,1,'U21',72,bot);corner(132,Math.round(bot)-128,1,-1,'U22',72,bot);corner(F.W-196,Math.round(bot)-128,-1,-1,'U23',72,bot)}
   const nIC=Math.round(area/(mob?150000:95000)*dens);
   for(let t=0,made=0;t<400&&made<nIC;t++){const s=Math.round(34+R()*34),x=Math.round(30+R()*(F.W-60-s)),y=Math.round(90+R()*(F.H-120-s));let ok=true;
     for(let yy=y-22;yy<=y+s+22&&ok;yy+=CS)for(let xx=x-22;xx<=x+s+22;xx+=CS)if(!free(xx,yy)){ok=false;break}if(!ok)continue;
