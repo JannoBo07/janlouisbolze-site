@@ -85,7 +85,7 @@ function routeDesk(p,cx,cy,hw){
   const b=sx+s*20;return [[sx,sy],[b,sy],[b+s*ady,ey],[ex,ey]];
 }
 function layout(){
-  const b=$('#board'),w=b.clientWidth,narrow=w<760;b.classList.toggle('narrow',narrow);narrowB=narrow;const h=b.clientHeight;BW=w;BH=h;
+  const b=$('#board'),w=b.clientWidth,narrow=w<760;b.classList.toggle('narrow',narrow);narrowB=narrow;document.documentElement.classList.toggle('bn',narrow);const h=b.clientHeight;BW=w;BH=h;
   const core=$('.core'),pw=$('#power'),cy=narrow?70:h/2,cx=w/2;
   core.style.top=narrow?'70px':'50%';pw.style.top=narrow?'146px':'calc(50% + 96px)';
   const chips=$$('.chip');
