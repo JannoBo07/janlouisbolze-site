@@ -1,7 +1,7 @@
 {
 /* ---------- content ---------- */
 /* the line next to the name: types itself, holds, deletes, next one */
-const LINES=["Ich baue Dinge.","Tüftle wahrscheinlich gerade an was.","Algorithmus & Roboter arbeiten für mich.","+8.814 % Umsatz in einem Monat.","Erster 10.000-$-Monat mit 19.","4,2 Mio. Views in 90 Tagen."];
+const LINES=["Ich baue Dinge.","Tüftle wahrscheinlich gerade an was.","Algorithmus & Roboter arbeiten für mich.","+8.814 % Umsatz in einem Monat."];
 const LOG=["Kern startet…","Scan läuft…","Kern ok"],ONLINE="System online";
 /* two cards: the main one leads to Growth OS, the small one opens the UGC numbers.
    c = colour, lanes = traces to the card (desktop, phone), d = place on desktop [x, y in parts of the board, side, pin offset],
