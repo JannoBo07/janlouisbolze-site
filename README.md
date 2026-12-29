@@ -4,7 +4,7 @@ Personal site of Jan-Louis Bolze. Plain HTML, CSS and JS, no build step.
 
 ## Files
 
-- `index.html` – the site, German only (one clean screen: greeting, circuit board with two cards, footer with the 1:1 application, contact dialog)
+- `index.html` – the site, German only (one clean screen: greeting, circuit board with two cards, footer, contact dialog)
 - `assets/site.js` – texts, cards, numbers, circuit animation, chart
 - `assets/bg/` – animated background: finished layers moved by CSS, adapts to slow devices (see `core.js`)
 - `assets/fonts.css`, `assets/fonts/` – self-hosted fonts (no Google requests)
