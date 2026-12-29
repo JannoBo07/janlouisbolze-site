@@ -7,8 +7,8 @@ const LOG=["Kern startet…","Scan läuft…","Kern ok"],ONLINE="System online";
    c = colour, lanes = traces to the card (desktop, phone), d = place on desktop [x, y in parts of the board, side, pin offset],
    m = place on phones [x in parts, y in px] */
 const CARDS=[
- {id:"build",cls:"lg",n:"Schau, was ich baue",m:"Growth OS · gratis testen",c:"--te",href:"https://app.janlouisbolze.com/",lanes:[3,2],d:[.17,.5,-1,0],p:[.5,262]},
- {id:"ugc",cls:"sm",n:"UGC",m:"4,2 Mio. Views",c:"--cy",lanes:[2,1],d:[.85,.5,1,0],p:[.5,352]}
+ {id:"build",cls:"lg",n:"Schau, was ich baue",m:"Growth OS · gratis testen",c:"--te",href:"https://app.janlouisbolze.com/",lanes:[3,2],d:[.17,.5,-1,0],p:[.5,316]},
+ {id:"ugc",cls:"sm",n:"UGC",m:"4,2 Mio. Views",c:"--cy",lanes:[2,1],d:[.85,.5,1,0],p:[.5,418]}
 ];
 const UGC_TEXT="Ich mache Short-Form-Videos für AI-Brands und werde für die Reichweite bezahlt, die sie bringen. Von null gestartet, heute auf fünf Plattformen.";
 /* cumulative UGC earnings over 30 days (USD), read off the payout app on 7 Dec 2026: payouts + bonuses per day */
@@ -74,7 +74,7 @@ function plen(r){let L=0;for(let i=1;i<r.length;i++)L+=Math.hypot(r[i][0]-r[i-1]
    and runs down beside the main card */
 function routePhone(i,cx,cy,p,hw,hh,lead){
   if(i===0)return [[cx-8,cy+66],[cx-8,p.y-hh]];
-  const x=cx+lead+13,y=cy+98,sx=cx+24;return [[sx,cy+66],[sx,y],[x-26,y],[x,y+26],[x,p.y-12],[x-12,p.y],[p.x+hw,p.y]];
+  const x=cx+lead+13,y=cy+148,sx=cx+24;return [[sx,cy+66],[sx,y],[x-26,y],[x,y+26],[x,p.y-12],[x-12,p.y],[p.x+hw,p.y]];
 }
 function routeDesk(p,cx,cy,hw){
   const s=p.side,sx=cx+s*66,sy=cy+p.o,ex=p.x-s*(hw+3),ey=p.y,dy=ey-sy,ady=Math.abs(dy),sg=Math.sign(dy)||1,span=Math.abs(ex-sx);
@@ -87,7 +87,7 @@ function routeDesk(p,cx,cy,hw){
 function layout(){
   const b=$('#board'),w=b.clientWidth,narrow=w<760;b.classList.toggle('narrow',narrow);narrowB=narrow;document.documentElement.classList.toggle('bn',narrow);const h=b.clientHeight;BW=w;BH=h;
   const core=$('.core'),pw=$('#power'),cy=narrow?70:h/2,cx=w/2;
-  core.style.top=narrow?'70px':'50%';pw.style.top=narrow?'146px':'calc(50% + 96px)';
+  core.style.top=narrow?'70px':'50%';pw.style.top=narrow?'198px':'calc(50% + 96px)';
   const chips=$$('.chip');
   const pos=CARDS.map((v,i)=>{const q=narrow?{x:w*v.p[0],y:v.p[1],side:1,o:0}:{x:w*v.d[0],y:h*v.d[1],side:v.d[2],o:v.d[3]};q.hw=chips[i].offsetWidth/2;q.hh=chips[i].offsetHeight/2;q.x=Math.max(q.hw+2,Math.min(w-q.hw-2,q.x));chips[i].style.left=q.x+'px';chips[i].style.top=q.y+'px';return q});
   const gap=narrow?5:6;
