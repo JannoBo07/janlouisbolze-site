@@ -18,7 +18,7 @@
 <link rel="preload" href="/assets/fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
 <style>
-/* IDEA: the site is a circuit board; Jan-Louis is the core chip. One main card (what he builds), one small card (UGC).
+/* IDEA: the site is a circuit board; Jan-Louis is the core chip. One card (what he builds).
    Everything else sits in the footer: Instagram, YouTube, mail. German only, no sound. */
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
@@ -120,16 +120,9 @@ nav.top .wrap{display:grid;place-items:center;height:72px}
 .chip.lg .m{font-size:11.5px;margin-top:4px;letter-spacing:.03em;white-space:nowrap}
 .chip .ar{position:absolute;right:18px;bottom:26px;font-size:18px;line-height:1;color:var(--mute);transition:color .4s}
 .chip.on .ar{color:var(--c);animation:nudge 3.2s cubic-bezier(.45,0,.2,1) infinite}
-/* the UGC card: small and quiet */
-.chip.sm{width:124px;padding:9px 11px 8px;border-radius:8px}
-.chip.sm .n{font-size:13px}.chip.sm .m{font-size:10px;letter-spacing:.02em;margin-top:1px;white-space:nowrap}
-.chip.sm .pin{width:5px;height:5px;top:9px;right:9px}
-.chip.sm .cb{display:none}
-.chip.sm.on{border-color:color-mix(in srgb,var(--c) 26%,transparent);background:rgba(30,13,14,.94);box-shadow:0 8px 18px -14px color-mix(in srgb,var(--c) 60%,transparent)}
-.chip.sm.on .hl{opacity:.4}
-.chip.sm.on .n{text-shadow:none}
-.chip.sm.on .pin{box-shadow:none}
-.chip.sm.on:hover,.chip.sm[aria-expanded="true"]{border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+/* one flicker, like a tube that catches: three short dips, then it stays on */
+.chip.flick{animation:flick 1.1s linear 1}
+@keyframes flick{0%,5%,13%,24%,38%,50%,100%{opacity:1}7%{opacity:.15}11%{opacity:.75}17%{opacity:.08}21%{opacity:.5}42%{opacity:.3}46%{opacity:.85}}
 .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:132px;height:132px;border:1px solid var(--line2);border-radius:14px;background:var(--bg3);display:grid;place-items:center}
 .cin{position:absolute;inset:0;border-radius:13px;overflow:hidden}
 .die{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -159,45 +152,10 @@ nav.top .wrap{display:grid;place-items:center;height:72px}
 @keyframes logIn{from{opacity:0;transform:translateY(3px)}}
 .powered .power .hint:not(.flash){animation:none}
 @keyframes blink{50%{opacity:.4}}
-/* chip detail popover */
-.pop{position:absolute;z-index:20;width:300px;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 5%,rgba(30,13,14,.96)),rgba(30,13,14,.97));border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:10px;padding:18px;text-align:left;box-shadow:0 24px 50px -18px rgba(0,0,0,.22);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .2s}
-.pop.open{opacity:1;transform:none;pointer-events:auto}
-/* boot: scan line builds the card from the top, rows count in */
-.pop.boot{animation:popScan .55s cubic-bezier(.3,.7,.2,1) both}
-.pop.boot::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--c);box-shadow:0 0 14px var(--c),0 0 2px var(--c);border-radius:2px;animation:popBeam .55s cubic-bezier(.3,.7,.2,1) both;pointer-events:none}
-.pop.boot p{animation:popIn .4s ease-out .35s both}
-.pop.boot .st>div,.pop.boot .eg{animation:popRow .38s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.3s + var(--i,0) * 55ms)}
-.pop.boot .st>div:nth-child(2){--i:1}.pop.boot .st>div:nth-child(3){--i:2}.pop.boot .st>div:nth-child(4){--i:3}.pop.boot .eg{--i:5}
-@keyframes popScan{from{clip-path:inset(0 0 100% 0 round 10px)}to{clip-path:inset(0 0 0 0 round 10px)}}
-@keyframes popBeam{0%{transform:translateY(0);opacity:1}90%{opacity:1}100%{transform:translateY(var(--ph,420px));opacity:0}}
-@keyframes popIn{from{opacity:0}}
-@keyframes popRow{from{opacity:0;transform:translateX(-6px)}}
-
-.pop .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.pop .role{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.pop .role i{width:8px;height:8px;border-radius:2px;background:var(--c)}
-.pop .x{width:44px;height:44px;margin:-12px -12px -12px 0;display:grid;place-items:center;color:var(--mute)}
-.pop .x:hover{color:var(--ink)}
-.pop h3{font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
-.pop p{color:var(--mute);font-size:14px}
 @keyframes nudge{0%,70%,100%{transform:translateX(0)}82%{transform:translateX(5px)}}
-.st{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:12px}
-.st div{background:var(--bg3);padding:10px 12px}
-.st b{display:block;font-size:22px;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
-.st span{display:block;font-size:11px;line-height:1.35;color:var(--mute);margin-top:3px}
-.eg{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg3);padding:10px 12px 10px}
-.eg .eh{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
-.eg .eh b{font-family:var(--sans);font-size:15px;letter-spacing:-.01em;text-transform:none;color:var(--ink)}
-.eg svg{display:block;width:100%;height:auto;overflow:visible}
-.eg-dot{filter:drop-shadow(0 0 6px var(--am))}
-.eg .ex{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--mute);margin-top:4px}
-.eg .el{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--mute);margin-top:8px}
-.eg .el i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:6px;vertical-align:0}
 /* narrow board layout is switched by JS (board narrower than 700px) so CSS and canvas routing always agree */
 
 .board.narrow{height:392px}
-@media (max-width:900px){
-  .pop{position:fixed;left:12px!important;right:12px;top:auto!important;bottom:12px;width:auto;max-height:70svh;overflow:auto}}
 .line .mb{display:none}
 @media (max-width:700px){.line{min-height:3.2em;font-size:min(15px,3.75vw)}.line .mb{display:inline}}
 @media (max-width:700px){.hero{padding:34px 0 20px}}
@@ -216,7 +174,6 @@ nav.top .wrap{display:grid;place-items:center;height:72px}
         <div class="core"><div class="cin" aria-hidden="true"><svg class="die" id="die" viewBox="0 0 132 132"></svg><span class="scan"></span><span class="load"><i></i></span></div><svg class="rx" viewBox="-80 -80 160 160" aria-hidden="true"><defs><radialGradient id="rxw" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="67"><stop offset=".52" stop-color="#a88bff" stop-opacity=".9"/><stop offset=".8" stop-color="#6d4dea" stop-opacity=".42"/><stop offset="1" stop-color="#6d4dea" stop-opacity="0"/></radialGradient><radialGradient id="rxc"><stop offset="0" stop-color="#261a44"/><stop offset=".7" stop-color="#170f2b"/><stop offset="1" stop-color="#0e0919"/></radialGradient></defs><circle r="76" fill="#170c0b" stroke="url(#seam)" stroke-width="2.6"/><circle r="72" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="2"/><g class="spin"><circle r="68.5" fill="none" stroke="#e0a23a" stroke-opacity=".6" stroke-width="3.4" stroke-dasharray="1.2 5.974"/></g><circle class="wash" r="67" fill="url(#rxw)"/><g class="coil" style="--i:0"><path d="M-13.64 -61.51A63 63 0 0 1 13.64 -61.51L9.74 -43.93A45 45 0 0 0 -9.74 -43.93Z" fill="#2b1710" stroke="url(#seam)" stroke-width="1.2"/><path d="M-6.07 -46.10L-8.03 -60.97M-2.03 -46.46L-2.68 -61.44M2.03 -46.46L2.68 -61.44M6.07 -46.10L8.03 -60.97" stroke="#e8a948" stroke-width="1.7" stroke-linecap="round" fill="none"/></g><g class="coil" style="--i:1"><path d="M25.12 -57.77A63 63 0 0 1 47.18 -41.75L33.70 -29.82A45 45 0 0 0 17.94 -41.27Z" fill="#2b1710" stroke="url(#seam)" stroke-width="1.2"/><path d="M22.19 -40.86L29.35 -54.05M25.67 -38.78L33.94 -51.28M28.95 -36.39L38.28 -48.13M32.01 -33.73L42.33 -44.61" stroke="#e8a948" stroke-width="1.7" stroke-linecap="round" fill="none"/></g><g class="coil" style="--i:2"><path d="M54.28 -31.97A63 63 0 0 1 62.71 -6.04L44.79 -4.31A45 45 0 0 0 38.77 -22.84Z" fill="#2b1710" stroke="url(#seam)" stroke-width="1.2"/><path d="M41.97 -20.02L55.51 -26.48M43.56 -16.28L57.61 -21.54M44.81 -12.43L59.26 -16.44M45.72 -8.47L60.47 -11.21" stroke="#e8a948" stroke-width="1.7" stroke-linecap="round" fill="none"/></g><g class="coil" style="--i:3"><path d="M62.71 6.04A63 63 0 0 1 54.28 31.97L38.77 22.84A45 45 0 0 0 44.79 4.31Z" fill="#2b1710" stroke="url(#seam)" stroke-width="1.2"/><path d="M45.72 8.47L60.47 11.21M44.81 12.43L59.26 16.44M43.56 16.28L57.61 21.54M41.97 20.02L55.51 26.48" stroke="#e8a948" stroke-width="1.7" stroke-linecap="round" fill="none"/></g><g class="coil" style="--i:4"><path d="M47.18 41.75A63 63 0 0 1 25.12 57.77L17.94 41.27A45 45 0 0 0 33.70 29.82Z" fill="#2b1710" stroke="url(#seam)" stroke-width="1.2"/><path d="M32.01 33.73L42.33 44.61M28.95 36.39L38.28 48.13M25.67 38.78L33.94 51.28M22.19 40.86L29.35 54.05" stroke="#e8a948" stroke-width="1.7" stroke-linecap="round" fill="none"/></g><g class="coil" style="--i:5"><path d="M13.64 61.51A63 63 0 0 1 -13.64 61.51L-9.74 43.93A45 45 0 0 0 9.74 43.93Z" fill="#2b1710" stroke="url(#seam)" stroke-width="1.2"/><path d="M6.07 46.10L8.03 60.97M2.03 46.46L2.68 61.44M-2.03 46.46L-2.68 61.44M-6.07 46.10L-8.03 60.97" stroke="#e8a948" stroke-width="1.7" stroke-linecap="round" fill="none"/></g><g class="coil" style="--i:6"><path d="M-25.12 57.77A63 63 0 0 1 -47.18 41.75L-33.70 29.82A45 45 0 0 0 -17.94 41.27Z" fill="#2b1710" stroke="url(#seam)" stroke-width="1.2"/><path d="M-22.19 40.86L-29.35 54.05M-25.67 38.78L-33.94 51.28M-28.95 36.39L-38.28 48.13M-32.01 33.73L-42.33 44.61" stroke="#e8a948" stroke-width="1.7" stroke-linecap="round" fill="none"/></g><g class="coil" style="--i:7"><path d="M-54.28 31.97A63 63 0 0 1 -62.71 6.04L-44.79 4.31A45 45 0 0 0 -38.77 22.84Z" fill="#2b1710" stroke="url(#seam)" stroke-width="1.2"/><path d="M-41.97 20.02L-55.51 26.48M-43.56 16.28L-57.61 21.54M-44.81 12.43L-59.26 16.44M-45.72 8.47L-60.47 11.21" stroke="#e8a948" stroke-width="1.7" stroke-linecap="round" fill="none"/></g><g class="coil" style="--i:8"><path d="M-62.71 -6.04A63 63 0 0 1 -54.28 -31.97L-38.77 -22.84A45 45 0 0 0 -44.79 -4.31Z" fill="#2b1710" stroke="url(#seam)" stroke-width="1.2"/><path d="M-45.72 -8.47L-60.47 -11.21M-44.81 -12.43L-59.26 -16.44M-43.56 -16.28L-57.61 -21.54M-41.97 -20.02L-55.51 -26.48" stroke="#e8a948" stroke-width="1.7" stroke-linecap="round" fill="none"/></g><g class="coil" style="--i:9"><path d="M-47.18 -41.75A63 63 0 0 1 -25.12 -57.77L-17.94 -41.27A45 45 0 0 0 -33.70 -29.82Z" fill="#2b1710" stroke="url(#seam)" stroke-width="1.2"/><path d="M-32.01 -33.73L-42.33 -44.61M-28.95 -36.39L-38.28 -48.13M-25.67 -38.78L-33.94 -51.28M-22.19 -40.86L-29.35 -54.05" stroke="#e8a948" stroke-width="1.7" stroke-linecap="round" fill="none"/></g><circle r="39.5" fill="url(#rxc)"/><circle class="ring" r="39.5" fill="none" stroke-width="4.2"/><g class="bf" fill="#fff" transform="scale(1.3) translate(-16 -15.6)"><path d="M15 15.5C12.5 9 7.6 5.2 4.6 6.6 1.7 8 3.4 15 9.6 16.4 5.3 17.8 4 22.4 6.4 24.6c2.6 2.4 7-1 8.6-7.4z" transform="translate(-.45 0)"/><path d="M17 15.5C19.5 9 24.4 5.2 27.4 6.6c2.9 1.4 1.2 8.4-5 9.8 4.3 1.4 5.6 6 3.2 8.2-2.6 2.4-7-1-8.6-7.4z" transform="translate(.45 0)"/><path d="M16 10v12" stroke="#fff" stroke-width="1" stroke-linecap="round"/></g></svg></div>
     <div id="chips"></div>
     <button type="button" class="power" id="power" aria-pressed="false"><span class="sw"></span><span class="hint">Strom an</span></button>
-    <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="popTitle"></div>
   </div>
 </div></header>
 </main>
@@ -270,7 +227,14 @@ footer .soc a,footer .soc button{width:44px;height:44px;border:1px solid var(--l
 footer .soc a:hover,footer .soc button:hover{border-color:var(--ink)}
 footer .soc svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.8}
 footer .legal{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:11px;letter-spacing:.02em;opacity:.8}
-footer .legal a:hover{color:var(--ink)}
+footer .legal a:hover,footer .more summary:hover{color:var(--ink)}
+footer .more{display:inline-flex}
+footer .more summary{list-style:none;cursor:pointer;position:relative;padding-right:14px;-webkit-tap-highlight-color:transparent}
+footer .more summary::-webkit-details-marker{display:none}
+footer .more summary::before{content:"";position:absolute;inset:-14px -10px}
+footer .more summary::after{content:"";position:absolute;right:1px;top:.42em;width:4px;height:4px;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:rotate(45deg);transition:transform .25s}
+footer .more[open] summary::after{transform:translateY(2px) rotate(225deg)}
+footer .more span{display:inline-flex;gap:16px;margin-left:12px}
 </style>
 <footer><svg class="edge" id="edge" aria-hidden="true"><defs><linearGradient id="edk" gradientUnits="userSpaceOnUse" x1="0" y1="-60" x2="0" y2="-6"><stop offset="0" stop-color="#0d0708" stop-opacity="0"/><stop offset="1" stop-color="#0d0708" stop-opacity=".96"/></linearGradient><linearGradient id="egA" class="eg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0"><stop offset=".28" stop-color="#f0b64a"/><stop offset=".72" stop-color="#7a5af0"/></linearGradient><linearGradient id="egB" class="eg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0"><stop offset=".28" stop-color="#ffc65c"/><stop offset=".72" stop-color="#9a80ff"/></linearGradient><linearGradient id="egC" class="eg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0"><stop offset=".28" stop-color="#ffe7ae"/><stop offset=".72" stop-color="#ded3ff"/></linearGradient><linearGradient id="edmg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="edm" maskUnits="userSpaceOnUse" x="-900" y="-80" width="7000" height="220"><rect x="-900" y="-80" width="7000" height="220" fill="url(#edmg)"/></mask><filter id="eb1" filterUnits="userSpaceOnUse" x="-900" y="-80" width="7000" height="900"><feGaussianBlur stdDeviation="5"/></filter><filter id="eb2" filterUnits="userSpaceOnUse" x="-900" y="-80" width="7000" height="900"><feGaussianBlur stdDeviation="14"/></filter></defs><path class="d" fill="url(#edk)"/><path class="w" fill="#fff"/><path class="l" fill="none" stroke="url(#egA)" stroke-width="18" stroke-opacity=".34" filter="url(#eb2)"/><path class="l" fill="none" stroke="url(#egB)" stroke-width="6" stroke-opacity=".8" filter="url(#eb1)"/><path class="l" fill="none" stroke="url(#egC)" stroke-width="2"/></svg><div class="wrap">
   <div class="soc">
@@ -278,7 +242,7 @@ footer .legal a:hover{color:var(--ink)}
     <a href="https://www.youtube.com/@janlouis_business" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
     <button type="button" id="openContact" aria-label="Nachricht schreiben" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
   </div>
-  <div class="legal"><span>© <span id="yr">2026</span> Jan-Louis Bolze</span><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div>
+  <div class="legal"><span>© <span id="yr">2026</span> Jan-Louis Bolze</span><details class="more"><summary aria-label="Mehr: Impressum und Datenschutz">Mehr</summary><span><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></span></details></div>
 </div></footer>
 
 <style>
@@ -340,7 +304,6 @@ nav.top .edge{position:absolute;left:0;top:calc(100% - 1px);overflow:visible;poi
 .power:focus-visible{outline:0;background:#fff}
 .power .sw::after,.powered .power .sw::after{background:#fff4e2}
 .powered .power .sw{background:#7a5af0}
-.pop{background:linear-gradient(170deg,#241112,#140a0b);border-color:rgba(168,139,255,.45);box-shadow:0 24px 60px -18px rgba(0,0,0,.85)}
 dialog.contact{background:#170c0d;border-color:rgba(240,182,74,.4);box-shadow:0 40px 90px -24px rgba(0,0,0,.9)}
 dialog.contact::backdrop{background:rgba(6,2,2,.66)}
 .btn.primary{background:linear-gradient(180deg,#cf2431,#8f0f1b);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,214,140,.45)}
