@@ -7,7 +7,7 @@ const LOG=["Kern startet…","Scan läuft…","Kern ok"],ONLINE="System online";
    c = colour, lanes = traces to the card (desktop, phone), d = place on desktop [x, y in parts of the board, side, pin offset],
    m = place on phones [x in parts, y in px] */
 const CARDS=[
- {id:"build",cls:"lg",n:"Schau, was ich baue",m:"Growth OS · gratis testen",c:"--te",href:"https://app.janlouisbolze.com/",lanes:[3,2],d:[.17,.5,-1,0],p:[.5,316]},
+ {id:"build",cls:"lg",n:"Schau, was ich baue",c:"--te",href:"https://app.janlouisbolze.com/",lanes:[3,2],d:[.17,.5,-1,0],p:[.5,316]},
  {id:"ugc",cls:"sm",n:"UGC",m:"4,2 Mio. Views",c:"--cy",lanes:[2,1],d:[.85,.5,1,0],p:[.5,418]}
 ];
 const UGC_TEXT="Ich mache Short-Form-Videos für AI-Brands und werde für die Reichweite bezahlt, die sie bringen. Von null gestartet, heute auf fünf Plattformen.";
@@ -57,7 +57,7 @@ async function rotate(){
 let powered=false,powerT=0,routes=[],deco=[],BW=0,BH=0,narrowB=false,openId=null;
 const litSet=new Set(),LOAD=1250;
 function renderChips(){
-  $('#chips').innerHTML=CARDS.map(v=>{const on=litSet.has(v.id)?' on':'',inner=`<span class="hl" aria-hidden="true"></span><span class="pin"></span><span class="n">${esc(v.n)}</span><span class="m">${esc(v.m)}</span>${v.href?'<span class="ar" aria-hidden="true">→</span>':''}<i class="cb a"></i><i class="cb b"></i>`;
+  $('#chips').innerHTML=CARDS.map(v=>{const on=litSet.has(v.id)?' on':'',inner=`<span class="hl" aria-hidden="true"></span><span class="pin"></span><span class="n">${esc(v.n)}</span>${v.m?`<span class="m">${esc(v.m)}</span>`:''}${v.href?'<span class="ar" aria-hidden="true">→</span>':''}<i class="cb a"></i><i class="cb b"></i>`;
     return v.href?`<a class="chip ${v.cls}${on}" style="--c:var(${v.c})" data-id="${v.id}" href="${v.href}" target="_blank" rel="noopener">${inner}</a>`
       :`<button type="button" class="chip ${v.cls}${on}" style="--c:var(${v.c})" data-id="${v.id}" aria-expanded="false" aria-controls="pop">${inner}</button>`}).join('');
   $$('button.chip').forEach(c=>c.addEventListener('click',e=>{e.stopPropagation();const id=c.dataset.id;if(openId===id)closePop();else openPop(id,true)}));
