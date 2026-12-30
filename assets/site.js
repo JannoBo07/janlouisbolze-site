@@ -8,7 +8,7 @@ const LOG=["Kern startet…","Scan läuft…","Kern ok"],ONLINE="System online";
    m = place on phones [x in parts, y in px] */
 const CARDS=[
  {id:"build",cls:"lg",n:"Schau, was ich baue",c:"--te",href:"https://app.janlouisbolze.com/",lanes:[3,2],d:[.17,.5,-1,0],p:[.5,316]},
- {id:"yt",cls:"sm",n:"Scheck mein YouTube",m:"@janlouis_business",c:"--cy",href:"https://www.youtube.com/@janlouis_business",lanes:[2,1],d:[.85,.5,1,0],p:[.5,418]}
+ {id:"yt",cls:"sm",n:"Mehr auf YouTube entdecken",c:"--cy",href:"https://www.youtube.com/@janlouis_business",lanes:[2,1],d:[.85,.5,1,0],p:[.5,418]}
 ];
 const shot=location.search.includes('shot');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -149,11 +149,10 @@ function powerOn(){if(powered)return;powered=true;powerT=performance.now();const
   setTimeout(()=>{b.classList.add('lit');ld.classList.remove('on');bootLog(LOG[2])},LOAD)}
 $('#power').addEventListener('click',powerOn);
 
-/* ---------- contact dialog: opened by the mail button in the footer and by /#contact ---------- */
+/* ---------- contact dialog: opened only by /#contact ---------- */
 const dlg=$('#contact'),rest=v=>window.FX&&FX.pause&&FX.pause(v);
 const openDlg=()=>{if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');rest(true)};
 const closeDlg=()=>{if(dlg.close)dlg.close();else{dlg.removeAttribute('open');rest(false)}};
-$('#openContact').addEventListener('click',()=>{openDlg();if(matchMedia('(hover:hover)').matches)setTimeout(()=>$('#f-name').focus(),50)});
 $('#closeContact').addEventListener('click',closeDlg);
 dlg.addEventListener('close',()=>rest(false));
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});

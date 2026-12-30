@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <style>
 /* IDEA: the site is a circuit board; Jan-Louis is the core chip. One main card (what he builds), one small card (YouTube).
-   Everything else sits in the footer: Instagram, YouTube, mail. German only, no sound. */
+   Everything else sits in the footer: Instagram, YouTube. The contact form only opens via /#contact. German only, no sound. */
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
 :root{color-scheme:dark;--bg:#0d0708;--bg2:#160b0c;--bg3:#1d0f10;--ink:#fff3e4;--mute:#c3a294;--line:rgba(255,196,140,.06);--line2:rgba(255,200,140,.2);
@@ -121,7 +121,7 @@ nav.top .wrap{display:grid;place-items:center;height:72px}
 .chip .ar{position:absolute;right:18px;bottom:26px;font-size:18px;line-height:1;color:var(--mute);transition:color .4s}
 .chip.on .ar{color:var(--c);animation:nudge 3.2s cubic-bezier(.45,0,.2,1) infinite}
 /* the YouTube card: small and quiet */
-.chip.sm{display:block;width:172px;padding:9px 11px 8px;border-radius:8px}
+.chip.sm{display:block;width:216px;padding:12px 14px 12px 13px;border-radius:8px}
 .chip.sm .n{font-size:13px;white-space:nowrap}.chip.sm .m{font-size:10px;letter-spacing:.02em;margin-top:1px;white-space:nowrap}
 .chip.sm .pin{width:5px;height:5px;top:9px;right:9px}
 .chip.sm .cb,.chip.sm .ar{display:none}
@@ -250,7 +250,6 @@ footer .more span{display:inline-flex;gap:16px;margin-left:12px}
   <div class="soc">
     <a href="https://www.instagram.com/raw_jano/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></a>
     <a href="https://www.youtube.com/@janlouis_business" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
-    <button type="button" id="openContact" aria-label="Nachricht schreiben" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
   </div>
   <div class="legal"><span>© <span id="yr">2026</span> Jan-Louis Bolze</span><details class="more"><summary aria-label="Mehr: Impressum und Datenschutz">Mehr</summary><span><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></span></details></div>
 </div></footer>
