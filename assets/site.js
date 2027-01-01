@@ -137,10 +137,12 @@ function bootLog(s){const h=$('#power .hint');h.textContent=s;h.classList.remove
 function lightChip(i){const id=CARDS[i].id;if(litSet.has(id))return;litSet.add(id);
   const c=$(`.chip[data-id="${id}"]`);if(c)c.classList.add('on');
   if(litSet.size===CARDS.length){$('#board').classList.add('done');bootLog(ONLINE)}}
-/* the card flickers once after 5 s on the page, but never before it is lit */
-let flicked=false;
-function flicker(){const c=$('.chip.lg.on');if(flicked)return;if(!c||document.hidden){setTimeout(flicker,700);return}flicked=true;c.classList.add('flick');c.addEventListener('animationend',e=>{if(e.animationName==='flick')c.classList.remove('flick')})}
-if(!shot)setTimeout(flicker,5000);
+/* the card flickers after 5, 10 and 20 s on the page, never before it is lit, and not while someone is on it */
+const FLICKS=[5000,5000,10000];
+function flicker(n){const c=$('.chip.lg.on');if(!c||document.hidden){setTimeout(flicker,700,n);return}
+  if(!c.matches(':hover,:focus-visible')){c.classList.add('flick');setTimeout(()=>c.classList.remove('flick'),1200)}
+  if(n+1<FLICKS.length)setTimeout(flicker,FLICKS[n+1],n+1)}
+if(!shot)setTimeout(flicker,FLICKS[0],0);
 function powerOn(){if(powered)return;powered=true;powerT=performance.now();const b=$('#board');b.classList.add('powered','cpu');$('#power').setAttribute('aria-pressed','true');
   const sc=$('.core .scan'),ld=$('.core .load');
   if(sc.animate){sc.animate([{transform:'translateY(-34px)',opacity:0},{opacity:.8,offset:.15},{opacity:.8,offset:.85},{transform:'translateY(132px)',opacity:0}],{duration:LOAD-60,easing:'cubic-bezier(.45,0,.55,1)'});
