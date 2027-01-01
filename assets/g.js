@@ -4,6 +4,9 @@
 function m(){d.querySelectorAll('a.em').forEach(function(a){var e=o+c(64)+b;a.href='mailto:'+e;if(!a.querySelector('svg'))a.textContent=e});
 d.querySelectorAll('form[data-fs]').forEach(function(f){var t=Date.now();f.addEventListener('submit',function(ev){var x=f.querySelector('[name=message]'),s=x?x.value:'';if(Date.now()-t<3000||(s.match(/https?:\/\//g)||[]).length>2||(f._honey&&f._honey.value)){ev.preventDefault();location.href='/danke';return}f.action='https://formsubmit.co/'+o+c(64)+b},true)})}
 d.readyState!=='loading'?m():d.addEventListener('DOMContentLoaded',m);
+/* Rechtsklick: kein Kontextmenü mit der Maus, außer in Feldern, in die man schreibt (Einfügen). Langes Drücken am Handy bleibt, wie es ist. */
+var P='mouse';d.addEventListener('pointerdown',function(e){P=e.pointerType||'mouse'},true);
+d.addEventListener('contextmenu',function(e){var t=e.target;if(P==='mouse'&&!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]')))e.preventDefault()},true);
 var k=h===D||h==='www.'+D||h==='localhost'||h==='127.0.0.1'||/^([a-z0-9-]+--)?janlouis[a-z0-9-]*\.netlify\.app$/.test(h);if(k)return;
 /* Kopie auf fremder Domain: Suchmaschinen auf das Original verweisen, Herkunft zeigen, Effekte nach kurzer Zeit abschalten */
 r.classList.add('jlb-c');var L=function(n,a){var e=d.createElement(n);for(var i in a)e.setAttribute(i,a[i]);d.head.appendChild(e)};
